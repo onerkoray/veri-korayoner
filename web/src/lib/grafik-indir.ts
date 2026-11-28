@@ -63,7 +63,7 @@ export function kaynakliSvg(grafik: SVGSVGElement, baslik: string, donem: string
   ekle("title", {}, baslik);
   ekle("rect", { width: W, height: H, fill: renk("--yuzey") });
   const metin = { x: 24, fill: renk("--metin"), "font-family": "system-ui, sans-serif", "font-size": 13 };
-  ust.forEach((s, i) => ekle("text", { ...metin, y: 31 + 24 * i, "font-size": 21, "font-weight": 700 }, s));
+  ust.forEach((s, i) => ekle("text", { ...metin, y: 31 + 24 * i, "font-family": "Georgia, serif", "font-size": 21, "font-weight": 700 }, s));
   ekle("text", { ...metin, y: y - 11 }, donem);
   cizim.querySelectorAll(".g-imlec, .g-ipucu, .izci, [data-izci]").forEach((el) => el.remove());
   cizim.setAttribute("x", String((W - w) / 2));

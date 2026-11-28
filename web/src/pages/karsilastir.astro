@@ -3,14 +3,14 @@
 // Sunucuda: her göstergenin son karşılaştırma satırı (JS'siz okunur, dizinlenir).
 // Tarayıcıda: ../scripts/karsilastir.ts yalnız API izinli /api/v1/emsal ve /api/v1/seri dosyalarını okur.
 import Taban from "../layouts/Taban.astro";
-import { seriler, emsal, TEMA, TEMA_SIRA, ULKE, ulkeAdi } from "../lib/veri";
+import { seriler, emsal, TEMA, TEMA_SIRA, ULKE, ulkeAdi, grafikKaynagi } from "../lib/veri";
 import { donemAdi, tarihselKiyas } from "../lib/okuma.ts";
 import { emsalSatirlari } from "../lib/turetilmis";
 import { KISI_REF } from "../lib/kimlik";
 
 const ss = seriler().filter((s) => s.izin.api && emsal(s.id));
 const kisa = (k: string) => k.replace(/\s*\(.*\)$/, "").replace("Uluslararası Ödemeler Bankası", "BIS").replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO");
-const katalog = ss.map((s) => ({ id: s.id, baslik: s.baslik, birim: s.birim, siklik: s.siklik, tema: s.tema, kaynak: kisa(s.kaynak.kurum), indir: s.izin.indirme }));
+const katalog = ss.map((s) => ({ id: s.id, baslik: s.baslik, birim: s.birim, siklik: s.siklik, tema: s.tema, kaynak: kisa(s.kaynak.kurum), atif: grafikKaynagi(s), indir: s.izin.indirme }));
 const gruplar = TEMA_SIRA.map((t) => ({ ad: TEMA[t], liste: katalog.filter((k) => k.tema === t) })).filter((g) => g.liste.length);
 const ulkeler = [...new Set(ss.flatMap((s) => Object.keys(emsal(s.id)!.ulkeler)))].filter((k) => k !== "EUU");
 const satirlar = emsalSatirlari().filter((r) => r.href.startsWith("/gosterge/"));
@@ -27,7 +27,7 @@ const jsonld = {
     <header class="k-bas">
       <p class="etiket">Emsal karşılaştırması · {ss.length} gösterge · {ulkeler.length} ülke</p>
       <h1>Ülke karşılaştırması</h1>
-      <p class="ozet">Türkiye'yi sık karşılaştırıldığı ekonomilerle yan yana koyun. Her ülkenin değeri Türkiye'yle aynı kurumdan, aynı seri tanımıyla çekilir. Bir dönem, Türkiye'nin değeri ve emsallerin en az %60'ının değeri varsa karşılaştırılır; verisi olmayan ülke sıfır sayılmaz, adıyla yazılır. Sıra yüksekten düşüğe bir dizilimdir, başarı puanı değildir: yüksek enflasyon ile yüksek büyüme aynı anlamı taşımaz. <a href="/yontem#emsal">Neden bu ülkeler</a></p>
+      <p class="ozet">Her karşılaştırma aynı kurumun aynı seri tanımını kullanır. Türkiye ve seçili emsallerin en az %60’ı için gözlem gerekir. Sıra, değerleri yüksekten düşüğe dizer. <a href="/yontem#emsal">Emsal seçimi</a></p>
     </header>
 
     <form class="k-kontrol" id="k-form" aria-label="Karşılaştırma ayarları" data-katalog={JSON.stringify({ katalog, ulke: ULKE, varsayilan: VARSAYILAN })}>
@@ -81,9 +81,11 @@ const jsonld = {
 <style is:global>
   .karsi { display: grid; gap: 1.1rem; padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
   .k-bas { display: grid; gap: .7rem; }
-  .k-kontrol { display: grid; gap: 1rem; background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem 1.1rem; }
-  .k-satir { display: grid; gap: .8rem 1.2rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-  @media (max-width: 40rem) { .k-satir { grid-template-columns: minmax(0, 1fr); } }
+  .k-kontrol { display: grid; gap: 1rem; border-block: 1px solid var(--cizgi); padding: .85rem 0; }
+  .k-satir { display: grid; gap: .8rem 1.2rem; grid-template-columns: var(--sutunlar); }
+  .k-satir > :first-child { grid-column: span 8; }
+  .k-satir > :last-child { grid-column: span 4; }
+  @media (max-width: 40rem) { .k-satir > :nth-child(n) { grid-column: 1 / -1; } }
   .k-alan { display: grid; gap: .35rem; min-width: 0; }
   .k-alan > span, .k-ulkeler legend { font: 600 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); }
   .k-alan select { font: .92rem var(--font); padding: .5rem .6rem; min-height: 2.6rem; width: 100%; background: var(--bg); color: var(--metin); border: 1px solid var(--cizgi); }
@@ -98,16 +100,12 @@ const jsonld = {
   .k-durum { margin: 0; font-size: .85rem; color: var(--soluk); min-height: 1.2em; }
   .k-cikti { display: grid; gap: 1rem; }
   .k-cikti[data-bekle] { min-height: 40rem; }
-  .k-panel { background: var(--yuzey); border: 1px solid var(--cizgi); padding: .9rem 1rem .6rem; min-width: 0; }
+  .k-panel { border-top: 1px solid var(--cizgi); padding: .9rem 0 .6rem; min-width: 0; }
   .k-panel h2 { font-size: 1.05rem; margin: 0 0 .3rem; }
   .k-panel .k-cumle { margin: 0 0 .6rem; font-size: .92rem; }
   .k-panel .g-not { font-size: .75rem; color: var(--soluk); margin: .3rem 0 0; }
   .k-tuval svg { display: block; max-width: 100%; height: auto; overflow: visible; }
-  .k-lejant { list-style: none; margin: 0 0 .4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .8rem; color: var(--soluk); }
-  .k-lejant li { display: inline-flex; align-items: center; gap: .4rem; }
-  .k-ornek { display: inline-block; width: 1.1rem; height: 3px; }
-  .k-ornek.bant { height: .7rem; opacity: .35; }
-  .k-ornek.kesik { background: repeating-linear-gradient(90deg, var(--metin) 0 4px, transparent 4px 7px) !important; }
+  .k-emsal-cubuk rect:hover { fill-opacity: 1; }
   .k-bos { border-style: dashed; display: grid; gap: .5rem; }
   .k-bos p { margin: 0; font-size: .88rem; }
   .g-eylem-d { justify-self: start; font: 600 .78rem/1 var(--mono); padding: .6rem .9rem; min-height: 2.5rem; background: none; color: var(--metin); border: 1px solid var(--metin); cursor: pointer; }

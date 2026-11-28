@@ -2,7 +2,7 @@
 // Seri grafiği: sunucuda çizilen SVG (JS'siz tam), üstüne Observable Plot adası
 // (imleç, ipucu, dönem seçimi). Ada yalnız seçim düğmeleri ve imleç ekler;
 // veri aynı sayfadaki <table>'dan değil, data- özniteliğindeki JSON'dan okunur.
-import { dolu, deger, sayi, donemTarihi, birimAdi, type Seri } from "../lib/veri";
+import { dolu, deger, sayi, donemTarihi, birimAdi, grafikKaynagi, type Seri } from "../lib/veri";
 import { ardisikDonem } from "../lib/okuma";
 interface Props { seri: Seri; disari?: { kaynak: string; adres: string } }
 const { seri, disari } = Astro.props;
@@ -11,7 +11,7 @@ const d = dolu(seri).map((g, i, tum) => {
   if (i && !ardisikDonem(tum[i - 1].donem, g.donem, seri.siklik)) parca++;
   return { donem: g.donem, v: Number(g.deger), parca };
 });
-const W = 960, H = 340, sol = 64, sag = 18, ust = 16, alt = 30;
+const W = 960, H = 340, sol = 64, sag = 118, ust = 16, alt = 30;
 const oran = seri.birim.startsWith("yuzde");
 const lo0 = Math.min(...d.map((p) => p.v)), hi0 = Math.max(...d.map((p) => p.v));
 const sifirdan = oran || seri.birim === "USD";
@@ -29,7 +29,8 @@ const y0 = Number(d[0]?.donem.slice(0, 4)), y1 = Number(d.at(-1)?.donem.slice(0,
 const aralik = y1 - y0 > 30 ? 10 : y1 - y0 > 12 ? 5 : y1 - y0 > 5 ? 2 : 1;
 const yillar = [] as (readonly [string, number])[];
 for (let yy = Math.ceil(y0 / aralik) * aralik; yy <= y1; yy += aralik) yillar.push([String(yy), xt(String(yy))] as const);
-const etiket = `${seri.baslik}, ${d[0]?.donem}–${d.at(-1)?.donem}. Son değer ${deger(seri, d.at(-1)?.v ?? null)}.`;
+const sonDeger = deger(seri, d.at(-1)?.v ?? null);
+const etiket = `${seri.baslik}, ${d[0]?.donem}–${d.at(-1)?.donem}. Son değer ${sonDeger}.`;
 const veri = JSON.stringify({ birim: seri.birim, carpan: seri.carpan, d });
 const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [20, "20 yıl"], [10, "10 yıl"]]
   : [[0, "Tümü"], [10, "10 yıl"], [5, "5 yıl"], [1, "1 yıl"]];
@@ -48,10 +49,11 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
       {yillar.map(([dn, px]) => <text x={px} y={H - 8} text-anchor="middle">{dn}</text>)}
       <path d={yol} class="cizgi" />
       {tek.filter((i) => i < d.length - 1).map((i) => <circle cx={x(i)} cy={y(d[i].v)} r="3" class="son" />)}
-      {d.length > 0 && <circle cx={x(d.length - 1)} cy={y(d[d.length - 1].v)} r="4" class="son" />}
+      {d.length > 0 && <g><circle cx={x(d.length - 1)} cy={y(d[d.length - 1].v)} r="3" class="son" />
+        <text x={x(d.length - 1) + 9} y={y(d[d.length - 1].v) + 4}>Türkiye {sonDeger}</text></g>}
     </svg>
   </div>
-  <figcaption><slot /></figcaption>
+  <figcaption><slot /><p class="grafik-kaynak">Kaynak · {grafikKaynagi(seri)}</p></figcaption>
   <label class="grafik-donem-sec" hidden>
     <span>Grafikte dönem seç</span>
     <input type="range" min="0" step="1" aria-label="Grafikte dönem seç" />
@@ -65,7 +67,7 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
 </figure>
 <script>
   import * as Plot from "@observablehq/plot";
-  import { izciTanimla } from "../lib/hareket";
+  import { ucEtiketleri } from "../lib/grafik-etiket";
   import { grafikIndir, kaynakliSvg } from "../lib/grafik-indir";
   import { donemAdi } from "../lib/bicim";
   const bicim = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
@@ -110,38 +112,35 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
       donemSec.hidden = g.length < 2;
       aralik = { ilk: g[0].donem, son: g.at(-1)!.donem };
       const veri = g.map((p) => ({ ...p, yil: tarihOf(p.donem) }));
+      const width = tuval.clientWidth || 960, sag = width < 410 ? 100 : 132;
       const plot = Plot.plot({
-        width: tuval.clientWidth || 960, height: 340, marginLeft: 64,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+        width, height: 320, marginLeft: 58, marginRight: sag,
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
         x: { type: "utc", label: null, ticks: Math.max(3, Math.floor((tuval.clientWidth || 960) / 110)) },
-        y: { grid: true, label: null, nice: true, zero: oran || birim === "USD", tickFormat: (v: number) => yaz(v).replace(" trilyon $", "T").replace(" milyar $", "B").replace(" TL", "").replace(" puan", "") },
+        y: { label: null, nice: true, zero: oran || birim === "USD", tickFormat: (v: number) => yaz(v).replace(" trilyon $", "T").replace(" milyar $", "B").replace(" TL", "").replace(" puan", "") },
         marks: [
-          Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: oran ? 0.8 : 0 }),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          Plot.ruleY(oran ? [0] : [], { stroke: "var(--cizgi)" }),
           Plot.lineY(veri, { x: "yil", y: "v", z: "parca", stroke: "var(--dv-1)", strokeWidth: 2 }),
           Plot.dot(veri.filter((p, i) => i < veri.length - 1 && veri[i - 1]?.parca !== p.parca && veri[i + 1]?.parca !== p.parca), { x: "yil", y: "v", fill: "var(--dv-1)", r: 3 }),
           Plot.dot(veri.slice(-1), { x: "yil", y: "v", fill: "var(--dv-1)", r: 4 }),
           Plot.ruleX(veri, Plot.pointerX({ className: "g-imlec", x: "yil", stroke: "var(--soluk)", strokeDasharray: "3 3" })),
-          Plot.dot(veri, Plot.pointerX({ className: "g-imlec", x: "yil", y: "v", fill: "var(--dv-2)", r: 5 })),
+          Plot.dot(veri, Plot.pointerX({ className: "g-imlec", x: "yil", y: "v", fill: "var(--dv-1)", r: 5 })),
           Plot.tip(veri, Plot.pointerX({ className: "g-ipucu", x: "yil", y: "v", title: (p: { donem: string; v: number }) => `${p.donem}\n${yaz(p.v)}` })),
         ],
       });
       plot.setAttribute("aria-hidden", "true");
-      /* Çizim sırasında çizginin ucunda değeri sayan izci: değer, ölçeğin
-         tersinden okunur; bitişte izci kaybolur, son nokta yerinde kalır. */
+      const sn = veri.at(-1)!;
+      ucEtiketleri(plot, [{ t: sn.yil, v: sn.v, ad: `Türkiye ${yaz(sn.v)}`, renk: "var(--dv-1)" }], 320, sag);
       const ys = plot.scale("y");
       const xs = plot.scale("x");
       isaretle = undefined;
       if (ys && plot instanceof SVGSVGElement) {
-        const [d0, d1] = ys.domain as number[], [r0, r1] = ys.range as number[];
-        izciTanimla(plot, {
-          ters: (py) => d0 + ((py - r0) * (d1 - d0)) / (r1 - r0 || 1), bicim: yaz,
-          yol: (svg) => svg.querySelector<SVGPathElement>('g[stroke="var(--dv-1)"] path'),
-        });
         if (xs) {
           const nokta = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           nokta.setAttribute("class", "g-imlec");
           nokta.setAttribute("fill", "var(--yuzey)");
-          nokta.setAttribute("stroke", "var(--dv-2)");
+          nokta.setAttribute("stroke", "var(--dv-1)");
           nokta.setAttribute("stroke-width", "3");
           nokta.setAttribute("r", "6");
           isaretle = (p) => {
@@ -192,7 +191,7 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
   }
 </script>
 <style>
-  .grafik { margin: 1.5rem 0; background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem 1rem .75rem; }
+  .grafik { margin: 1.5rem 0; border-block: 1px solid var(--cizgi); padding: 1rem 0 .75rem; }
   .grafik-ust { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
   .donem { display: inline-flex; border: 1px solid var(--cizgi); }
   .donem button { font: 600 .72rem/1 var(--mono); letter-spacing: .05em; padding: .5rem .7rem; background: none; border: 0; color: var(--soluk); cursor: pointer; }

@@ -219,16 +219,16 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
 </script>
 <style>
   .metin { padding-block: clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; max-width: 1120px; }
-  .api-bas { display: grid; gap: .7rem; padding-bottom: 1rem; border-bottom: 2px solid var(--metin); }
+  .api-bas { display: grid; gap: .7rem; padding-bottom: 1rem; border-bottom: 1px solid var(--metin); }
   .api-bas h1 { font: 650 clamp(2.3rem, 4.4vw, 3.8rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
   .api-kunye { color: var(--soluk); font-size: .82rem; }
   .api-gecis { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; font-weight: 650; }
   .api-katalog { display: grid; gap: .65rem; }
   .api-katalog > p { color: var(--soluk); font-size: .88rem; }
   .k-filtreler:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: .65rem;
-    border: 1px solid var(--cizgi); border-radius: .45rem; padding: .75rem; background: var(--yuzey-2); }
+    border-block: 1px solid var(--cizgi); padding: .75rem 0; }
   .k-filtre-ozet { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .45rem; flex-wrap: wrap; }
-  .k-tablo { max-height: 25rem; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  .k-tablo { max-height: 25rem; border-bottom: 1px solid var(--cizgi); }
   .k-tablo[hidden], .k-tablo tr[hidden] { display: none; }
   .k-tablo table { min-width: 34rem; font-size: .83rem; }
   .k-tablo thead { position: sticky; top: 0; background: var(--yuzey-2); z-index: 1; }
@@ -237,7 +237,7 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
   .k-adresler { display: flex; flex-wrap: wrap; gap: .2rem .55rem; align-items: center; }
   .k-dene { display: none; }
   .k-dene[data-hazir], .k-adresler a { display: inline-flex; align-items: center; min-height: 2rem; padding: .14rem .38rem;
-    border: 1px solid var(--cizgi); border-radius: .23rem; background: var(--yuzey); color: var(--vurgu); font: 650 .72rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+    border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--vurgu); font: 650 .72rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
   .k-dene[data-hazir]:hover, .k-adresler a:hover { border-color: var(--soluk); background: var(--yuzey-2); }
   .d-eylem a[hidden] { display: none; }
   .d-eylem a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .8rem; }
@@ -256,9 +256,9 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
   h3 { font-size: .95rem; margin: .4rem 0 0; }
   p, ul { margin: 0; max-width: 70ch; }
   ul { padding-left: 1.2rem; display: grid; gap: .3rem; }
-  pre { background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem; overflow-x: auto; margin: 0; }
+  pre { border-block: 1px solid var(--cizgi); padding: 1rem 0; overflow-x: auto; margin: 0; }
   code { font: .85rem/1.5 var(--mono); }
-  .dene { display: grid; gap: .8rem; background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem; }
+  .dene { display: grid; gap: .8rem; border-block: 1px solid var(--cizgi); padding: 1rem 0; }
   .d-seri:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: .65rem; }
   @media (max-width: 37rem) { .d-seri:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
   .d-eylem { display: flex; flex-wrap: wrap; gap: .5rem; }

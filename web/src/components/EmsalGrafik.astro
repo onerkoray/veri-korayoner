@@ -3,8 +3,8 @@
 // Türkiye vurgulu. Sunucuda SVG (son 20 yıl); Plot adası imleç ipucu ve dönem seçimi ekler.
 import { zaman, TOPLAM, type Nokta } from "../lib/okuma.ts";
 import { sayi, ulkeAdi } from "../lib/veri";
-interface Props { tr: Nokta[]; ulkeler: Record<string, Nokta[]>; birim: string; baslik: string }
-const { tr, ulkeler, birim, baslik } = Astro.props;
+interface Props { tr: Nokta[]; ulkeler: Record<string, Nokta[]>; birim: string; baslik: string; atif: string }
+const { tr, ulkeler, birim, baslik, atif } = Astro.props;
 const oran = birim.startsWith("yuzde");
 const sonT = zaman(tr.at(-1)!.donem), basT = sonT - 20 * 365.25 * 864e5;
 const kes = (d: Nokta[]) => d.filter((p) => zaman(p.donem) >= basT && zaman(p.donem) <= sonT);
@@ -48,10 +48,11 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
       ))}
     </svg>
   </div>
-  <figcaption><span class="lej tr"></span> Türkiye <span class="lej emsal"></span> emsal ülkeler{Object.keys(ulkeler).some((k) => TOPLAM.has(k)) && <> <span class="lej toplam"></span> AB-27</>}. Üzerine gelince ülke ve değer görünür.<slot /></figcaption>
+  <figcaption class="grafik-kaynak">Kaynak · {atif}</figcaption>
 </figure>
 <script>
   import * as Plot from "@observablehq/plot";
+  import { ucEtiketleri } from "../lib/grafik-etiket";
   const bir = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const tam = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
   const tarih = (dn: string) => {
@@ -72,20 +73,24 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
       const g = tum.filter((p) => +p.t >= bas && +p.t <= sonT);
       const plot = Plot.plot({
         width: tuval.clientWidth || 960, height: 360, marginLeft: 56, marginRight: 92,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
         x: { type: "utc", label: null, ticks: Math.max(3, Math.floor((tuval.clientWidth || 960) / 110)) },
-        y: { grid: true, label: null, nice: true, zero: oran, tickFormat: (v: number) => (puan ? (v < 0 ? "−" : "") : oran ? (v < 0 ? "−%" : "%") : "") + tam.format(Math.abs(v)) },
+        y: { label: null, nice: true, zero: oran, tickFormat: (v: number) => (puan ? (v < 0 ? "−" : "") : oran ? (v < 0 ? "−%" : "%") : "") + tam.format(Math.abs(v)) },
         marks: [
-          Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: oran ? 0.8 : 0 }),
-          Plot.line(g.filter((p) => p.k !== "TUR" && p.k !== "EUU"), { x: "t", y: "v", z: "k", stroke: "var(--soluk)", strokeOpacity: 0.45, strokeWidth: 1.2 }),
-          Plot.line(g.filter((p) => p.k === "EUU"), { x: "t", y: "v", stroke: "var(--metin)", strokeWidth: 1.5, strokeDasharray: "5 4" }),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          Plot.ruleY(oran ? [0] : [], { stroke: "var(--cizgi)" }),
+          Plot.line(g.filter((p) => p.k !== "TUR" && p.k !== "EUU"), { x: "t", y: "v", z: "k", stroke: "var(--dv-2)", strokeOpacity: 0.55, strokeWidth: 1.1 }),
+          Plot.line(g.filter((p) => p.k === "EUU"), { x: "t", y: "v", stroke: "var(--dv-2)", strokeWidth: 1.5, strokeDasharray: "5 4" }),
           Plot.line(g.filter((p) => p.k === "TUR"), { x: "t", y: "v", stroke: "var(--dv-1)", strokeWidth: 2.5 }),
-          Plot.text(g.filter((p) => p.k === "TUR" || p.k === "EUU"), Plot.selectLast({ x: "t", y: "v", z: "k", text: "ad", dx: 8, textAnchor: "start", fill: (p: { k: string }) => (p.k === "TUR" ? "var(--dv-1)" : "var(--metin)") })),
           Plot.dot(g, Plot.pointer({ x: "t", y: "v", r: 4, fill: (p: { k: string }) => (p.k === "TUR" ? "var(--dv-1)" : "var(--metin)") })),
           Plot.tip(g, Plot.pointer({ x: "t", y: "v", title: (p: { ad: string; donem: string; v: number }) => `${p.ad}\n${p.donem}: ${yaz(p.v)}` })),
         ],
       });
       plot.setAttribute("aria-hidden", "true");
+      ucEtiketleri(plot, ["TUR", "EUU"].flatMap((k) => {
+        const p = g.findLast((n) => n.k === k);
+        return p ? [{ ...p, renk: k === "TUR" ? "var(--dv-1)" : "var(--dv-2)" }] : [];
+      }), 360, 92);
       tuval.querySelector("svg.canli, figure.canli")?.remove();
       plot.classList.add("canli");
       tuval.appendChild(plot);
@@ -103,7 +108,7 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
   }
 </script>
 <style>
-  .grafik { margin: 1rem 0; background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem 1rem .75rem; }
+  .grafik { margin: 1rem 0; border-block: 1px solid var(--cizgi); padding: 1rem 0 .75rem; }
   .grafik-ust { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
   .donem { display: inline-flex; border: 1px solid var(--cizgi); }
   .donem button { font: 600 .72rem/1 var(--mono); letter-spacing: .05em; padding: .5rem .7rem; background: none; border: 0; color: var(--soluk); cursor: pointer; }
@@ -115,12 +120,9 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
   svg text { fill: var(--soluk); font: 12px var(--font); font-variant-numeric: tabular-nums; }
   .izgara { stroke: var(--izgara); } .sifir { stroke: var(--soluk); }
   path { fill: none; stroke-linejoin: round; }
-  path.emsal { stroke: var(--soluk); stroke-opacity: .45; stroke-width: 1.2; }
-  path.toplam { stroke: var(--metin); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  path.emsal { stroke: var(--dv-2); stroke-opacity: .55; stroke-width: 1.1; }
+  path.toplam { stroke: var(--dv-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
   path.tr { stroke: var(--dv-1); stroke-width: 2.5; }
-  text.uc.tr { fill: var(--dv-1); font-weight: 700; } text.uc.toplam { fill: var(--metin); }
+  text.uc.tr { fill: var(--metin); font-weight: 700; } text.uc.toplam { fill: var(--soluk); }
   figcaption { color: var(--soluk); font-size: .82rem; margin-top: .5rem; }
-  .lej { display: inline-block; width: 1.4rem; height: 0; vertical-align: middle; margin-left: .3rem; }
-  .lej.tr { border-top: 3px solid var(--dv-1); } .lej.emsal { border-top: 1.5px solid var(--soluk); opacity: .6; }
-  .lej.toplam { border-top: 2px dashed var(--metin); }
 </style>

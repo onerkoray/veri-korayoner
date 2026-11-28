@@ -3,7 +3,7 @@ import Taban from "../layouts/Taban.astro";
 import { temalar } from "../lib/temalar";
 const liste = temalar();
 ---
-<Taban baslik="Türkiye veri konuları | Türkiye Verisi" aciklama="Enflasyon, büyüme, işgücü, kamu maliyesi ve diğer temalara göre Türkiye göstergelerini keşfedin." yol="/temalar">
+<Taban baslik="Türkiye veri konuları | Türkiye Verisi" aciklama="Türkiye göstergelerinin konu dizini. Enflasyon, büyüme, işgücü, kamu maliyesi ve diğer veri grupları." yol="/temalar">
   <article class="sar metin">
     <h1>Veri konuları</h1>
     <ul class="tema-dizini">
@@ -12,8 +12,11 @@ const liste = temalar();
   </article>
 </Taban>
 <style>
-  .tema-dizini { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-  .tema-dizini li { padding: 1rem; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  article { padding-top: 2rem; }
+  .tema-dizini { list-style: none; padding: 0; display: grid; gap: 0 1.6rem; grid-template-columns: var(--sutunlar); }
+  .tema-dizini li { grid-column: span 4; padding: 1rem 0; border-top: 1px solid var(--cizgi); }
+  @media (max-width: 58rem) { .tema-dizini li { grid-column: span 6; } }
+  @media (max-width: 36rem) { .tema-dizini li { grid-column: 1 / -1; } }
   .tema-dizini h2 { margin: 0; font-size: 1.15rem; }
   .tema-dizini span { font: .8rem var(--mono); color: var(--soluk); }
 </style>

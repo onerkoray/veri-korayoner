@@ -3,49 +3,23 @@
 import * as Plot from "@observablehq/plot";
 import { tarih, adresParcasi, donemSirasi } from "../lib/gezgin-cekirdek.ts";
 import { aralikBaslangici, genisTablo, type AnaSeri } from "../lib/ana-grafik-cekirdek.ts";
-import { dosyaIndir, grafikIndir } from "../lib/grafik-indir.ts";
+import { dosyaIndir, grafikIndir, kaynakliSvg } from "../lib/grafik-indir.ts";
+import { ucEtiketleri } from "../lib/grafik-etiket.ts";
 
-const RENK: Record<string, string> = { faiz: "var(--dv-1)", enf: "var(--dv-2)", reel: "var(--metin)" };
+const RENK = "var(--dv-1)";
+const STIL: Record<string, string> = { enf: "6 3", reel: "2 3" };
+const KISA: Record<string, string> = { faiz: "Politika faizi", enf: "Yıllık TÜFE", reel: "Reel faiz" };
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 const n1 = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const n0 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const yuzde = (v: number, f = n1) => (v < 0 ? "−%" : "%") + f.format(Math.abs(v));
 const donemAdi = (d: string) => `${AY[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
-const svgNS = "http://www.w3.org/2000/svg";
-
-function grafikBelgesi(grafik: SVGSVGElement, seriler: AnaSeri[], ilk: string, son: string) {
-  const stil = getComputedStyle(grafik), gen = Math.max(320, grafik.width.baseVal.value), boy = grafik.height.baseVal.value;
-  const ust = 58 + 17 * seriler.length, kok = document.createElementNS(svgNS, "svg");
-  const ekle = (etiket: string, alanlar: Record<string, string | number>, metin = "") => {
-    const n = document.createElementNS(svgNS, etiket);
-    for (const [k, v] of Object.entries(alanlar)) n.setAttribute(k, String(v));
-    if (metin) n.textContent = metin;
-    kok.append(n);
-  };
-  for (const [k, v] of [["width", gen], ["height", boy + ust], ["viewBox", `0 0 ${gen} ${boy + ust}`]]) kok.setAttribute(String(k), String(v));
-  const renk = (token: string) => stil.getPropertyValue(token).trim();
-  ekle("rect", { width: gen, height: boy + ust, fill: renk("--yuzey") });
-  const metin = { x: 14, fill: renk("--metin"), "font-family": "system-ui, sans-serif", "font-size": 12 };
-  ekle("text", { ...metin, y: 22, "font-size": 15, "font-weight": 700 }, "Türkiye · enflasyon ve politika faizi");
-  ekle("text", { ...metin, y: 41 }, `${donemAdi(ilk)} – ${donemAdi(son)} · yüzde`);
-  seriler.forEach((s, i) => {
-    const y = 60 + i * 17;
-    ekle("line", { x1: 14, x2: 31, y1: y - 4, y2: y - 4, stroke: RENK[s.k], "stroke-width": 2, "stroke-dasharray": s.turetilmis ? "5 3" : "none" });
-    ekle("text", { ...metin, x: 37, y }, `${s.ad} · ${s.turetilmis ? "BIS verileriyle Fisher hesabı" : "Kaynak: BIS"}`);
-  });
-  const cizim = grafik.cloneNode(true) as SVGSVGElement;
-  cizim.querySelectorAll(".g-ipucu, .g-imlec").forEach((x) => x.remove());
-  cizim.setAttribute("y", String(ust));
-  kok.append(cizim);
-  return new XMLSerializer().serializeToString(kok).replace(/var\((--[a-z0-9-]+)\)/g, (_, token: string) => renk(token));
-}
-
 const tuval = document.querySelector<HTMLElement>("[data-ana-grafik]");
 if (tuval) kur(tuval);
 
 function kur(tuval: HTMLElement) {
   const bolum = tuval.closest("section")!;
-  const { seriler } = JSON.parse(tuval.dataset.anaGrafik!) as { seriler: AnaSeri[] };
+  const { seriler, atif } = JSON.parse(tuval.dataset.anaGrafik!) as { seriler: AnaSeri[]; atif: string };
   const durumP = bolum.querySelector<HTMLElement>(".ana-durum")!;
   const aralikD = [...bolum.querySelectorAll<HTMLButtonElement>(".ana-aralik button")];
   const seriD = [...bolum.querySelectorAll<HTMLButtonElement>(".ana-seri button")];
@@ -71,7 +45,8 @@ function kur(tuval: HTMLElement) {
     if (!tablo.length) { durumP.textContent = "Bu aralıkta seçili serilerin gözlemi yok; daha uzun bir aralık seçin."; return; }
     const ilk = tablo[0].donem, son = tablo.at(-1)!.donem;
     durumP.textContent = `${donemAdi(ilk)} – ${donemAdi(son)} · ${tablo.length} ay`;
-    const gen = tuval.clientWidth - 16 || 900;
+    const gen = tuval.clientWidth || 900;
+    const sag = gen < 530 ? 96 : 128, boy = gen < 520 ? 260 : 320;
     const uzun = gorunen.flatMap((s) => {
       const dolu = tablo.filter((r) => r.v[s.k] != null);
       let parca = 0;
@@ -81,17 +56,18 @@ function kur(tuval: HTMLElement) {
       });
     });
     const p = Plot.plot({
-      width: gen, height: gen < 520 ? 260 : 320, marginLeft: 48, marginRight: 14, marginTop: 14,
-      style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+      width: gen, height: boy, marginLeft: 48, marginRight: sag, marginTop: 14,
+      style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
       x: { type: "utc", label: null, ticks: Math.max(3, Math.floor(gen / 120)) },
-      y: { grid: true, nice: true, label: null, tickFormat: (v: number) => yuzde(v, n0) },
+      y: { nice: true, label: null, tickFormat: (v: number) => yuzde(v, n0) },
       marks: [
-        Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: 0.8 }),
+        Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+        Plot.ruleY([0], { stroke: "var(--cizgi)" }),
         ...gorunen.flatMap((s) => {
           const veri = uzun.filter((x) => x.k === s.k);
           const tek = veri.filter((x, i) => veri[i - 1]?.parca !== x.parca && veri[i + 1]?.parca !== x.parca);
-          return [Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: RENK[s.k], strokeWidth: 2, strokeDasharray: s.turetilmis ? "5 3" : undefined }),
-            Plot.dot(tek, { x: "t", y: "v", fill: RENK[s.k], r: 3 })];
+          return [Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: RENK, strokeWidth: 2, strokeDasharray: STIL[s.k] }),
+            Plot.dot(tek, { x: "t", y: "v", fill: RENK, r: 3 })];
         }),
         Plot.ruleX(tablo, Plot.pointerX({ className: "g-imlec", x: (r: { donem: string }) => tarih(r.donem), stroke: "var(--soluk)", strokeDasharray: "3 3" })),
         Plot.tip(tablo, Plot.pointerX({
@@ -110,6 +86,10 @@ function kur(tuval: HTMLElement) {
     p.setAttribute("role", "img");
     const sonSatir = tablo.at(-1)!;
     p.setAttribute("aria-label", `Enflasyon ve politika faizi, ${donemAdi(ilk)}–${donemAdi(son)}. ${gorunen.map((s) => `${s.ad} son: ${sonSatir.v[s.k] == null ? "yok" : yuzde(sonSatir.v[s.k]!)}`).join("; ")}.`);
+    ucEtiketleri(p, gorunen.flatMap((s) => {
+      const n = uzun.findLast((x) => x.k === s.k);
+      return n ? [{ ...n, ad: KISA[s.k], renk: RENK }] : [];
+    }), boy, sag);
     tuval.append(p);
   }
 
@@ -127,7 +107,7 @@ function kur(tuval: HTMLElement) {
     const grafik = tuval.querySelector("svg");
     if (!grafik || !tablo.length) { durumP.textContent = "İndirilecek grafik yok."; return; }
     const ilk = tablo[0].donem, son = tablo.at(-1)!.donem;
-    const svg = grafikBelgesi(grafik, seriler.filter((s) => acik.has(s.k)), ilk, son);
+    const svg = kaynakliSvg(grafik, "Türkiye · Enflasyon ve politika faizi", `${donemAdi(ilk)} – ${donemAdi(son)} · yüzde`, atif, "veri.korayoner.dev");
     const ad = `turkiye-faiz-enflasyon-${ilk}-${son}.${tur}`;
     try {
       await grafikIndir(svg, tur, ad);

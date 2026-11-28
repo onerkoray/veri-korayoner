@@ -2,12 +2,13 @@
 // Türkiye ile emsal medyanı. Yalnız API izinli /api/v1/emsal ve /api/v1/seri dosyalarını okur.
 // Durum adresin # kısmında; her değişiklik geçmişe yazılır (geri/ileri çalışır).
 import * as Plot from "@observablehq/plot";
+import { ucEtiketleri } from "../lib/grafik-etiket.ts";
 import { yaz, donemAdi } from "../lib/bicim.ts";
 import { tarih, adresParcasi } from "../lib/gezgin-cekirdek.ts";
 import { uygunDonemler, siralaDonem, medyanSerisi, esik } from "../lib/karsilastir-cekirdek.ts";
 import { tarihselKiyas, type Nokta } from "../lib/okuma.ts";
 
-interface Kalem { id: string; baslik: string; birim: string; siklik: string; tema: string; kaynak: string; indir: boolean }
+interface Kalem { id: string; baslik: string; birim: string; siklik: string; tema: string; kaynak: string; atif: string; indir: boolean }
 interface Veri { tr: Nokta[]; ulkeler: Record<string, Nokta[]>; kaynakKod: string }
 interface Durum { g: string; d: string; x: string[] }
 
@@ -22,6 +23,7 @@ function baslat(form: HTMLFormElement) {
   const cikti = document.getElementById("k-cikti")!, durumP = document.getElementById("k-durum")!;
   const csvDugmesi = document.getElementById("k-csv") as HTMLButtonElement;
   const el = <K extends keyof HTMLElementTagNameMap>(a: K, o: Partial<HTMLElementTagNameMap[K]> = {}, ...c: (Node | string)[]) => { const x = Object.assign(document.createElement(a), o); x.append(...c); return x; };
+  const atif = (k: Kalem) => el("p", { className: "grafik-kaynak", textContent: "Kaynak · " + k.atif });
   const sayi = (v: number) => (Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(12))));
 
   const onbellek = new Map<string, Promise<Veri>>();
@@ -126,24 +128,24 @@ function baslat(form: HTMLFormElement) {
     const tuval1 = el("div", { className: "k-tuval" });
     const tablo = el("table", {},
       el("caption", { textContent: `${k.baslik} · ${donemAdi(donem)}` }),
-      el("thead", {}, el("tr", {}, ...["Sıra", "Ülke", "Değer"].map((x) => el("th", { scope: "col", textContent: x })))),
-      el("tbody", {}, ...s.satirlar.map((r, i) => el("tr", {}, el("td", { textContent: String(i + 1) }),
-        el("th", { scope: "row", textContent: ad(r.kod) }), el("td", { textContent: y(r.v) })))));
+      el("thead", {}, el("tr", {}, ...["Sıra", "Ülke", "Değer"].map((x) => el("th", { scope: "col", textContent: x, className: x === "Ülke" ? "" : "n" })))),
+      el("tbody", {}, ...s.satirlar.map((r, i) => el("tr", {}, el("td", { textContent: String(i + 1), className: "n" }),
+        el("th", { scope: "row", textContent: ad(r.kod) }), el("td", { textContent: y(r.v), className: "n" })))));
     const veriTablosu = el("details", {}, el("summary", { textContent: "Sıralama tablosunu aç" }), tablo);
-    cikti.append(el("section", { className: "k-panel" }, el("h2", { textContent: "Sıralama" }), el("p", { className: "k-cumle", textContent: cumle }), tuval1,
+    cikti.append(el("section", { className: "k-panel" }, el("h2", { textContent: "Sıralama" }), el("p", { className: "k-cumle", textContent: cumle }), tuval1, atif(k),
       el("p", { className: "g-not", textContent: `Seçili emsallerin ${s.toplam - 1}/${sayiUlke} tanesi bu dönemde mevcut. Kesikli çizgi emsal medyanı (Türkiye hariç)${s.toplamlar.length ? ", noktalı çizgi AB-27 (sıraya girmez)" : ""}. Kaynak kodu: ${v.kaynakKod}.` }), veriTablosu));
     const satirlar = s.satirlar.map((r) => ({ ...r, ad: ad(r.kod), tr: r.kod === "TUR" }));
     const gen1 = tuval1.clientWidth || 800;
     const p1 = Plot.plot({
       width: gen1, height: 34 * satirlar.length + 40, marginLeft: 104, marginRight: 64,
-      style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
-      x: { grid: true, label: null, tickFormat: (x: number) => yaz(k.birim, x, "eksen"), ticks: Math.max(3, Math.floor(gen1 / 140)) },
+      style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
+      x: { label: null, tickFormat: (x: number) => yaz(k.birim, x, "eksen"), ticks: Math.max(3, Math.floor(gen1 / 140)) },
       y: { label: null, domain: satirlar.map((r) => r.ad) },
       marks: [
         // Türkiye vurgu renginde; emsaller nötr gri (değer etiketi her çubukta, renk tek taşıyıcı değil).
-        Plot.barX(satirlar.filter((r) => !r.tr), { x: "v", y: "ad", fill: "var(--soluk)", fillOpacity: 0.5, insetTop: 5, insetBottom: 5 }),
+        Plot.barX(satirlar.filter((r) => !r.tr), { className: "k-emsal-cubuk", x: "v", y: "ad", fill: "var(--dv-2)", fillOpacity: 0.58, insetTop: 5, insetBottom: 5 }),
         Plot.barX(satirlar.filter((r) => r.tr), { x: "v", y: "ad", fill: "var(--dv-1)", insetTop: 5, insetBottom: 5 }),
-        Plot.ruleX([0], { stroke: "var(--soluk)" }),
+        Plot.ruleX([0], { stroke: "var(--cizgi)" }),
         Plot.ruleX([s.medyan], { stroke: "var(--metin)", strokeDasharray: "5 3", strokeWidth: 1.5 }),
         ...s.toplamlar.map((t) => Plot.ruleX([t.v], { stroke: "var(--metin)", strokeDasharray: "1 3", strokeWidth: 1.5 })),
         // fontWeight, dx ve textAnchor Plot'ta sabit seçenek (kanal değil): vurgu ve işarete göre dört katman.
@@ -160,23 +162,21 @@ function baslat(form: HTMLFormElement) {
     if (ms.length >= 2) {
       const ilk = ms[0].donem, trS = v.tr.filter((p) => p.donem >= ilk);
       const tuval2 = el("div", { className: "k-tuval" });
-      const lejant = el("ul", { className: "k-lejant" },
-        el("li", {}, el("span", { className: "k-ornek", style: "background: var(--dv-1)" } as Partial<HTMLSpanElement>), "Türkiye"),
-        el("li", {}, el("span", { className: "k-ornek kesik" }), "Emsal medyanı"),
-        el("li", {}, el("span", { className: "k-ornek bant", style: "background: var(--soluk)" } as Partial<HTMLSpanElement>), "Emsallerin en düşüğü – en yükseği"));
-      cikti.append(el("section", { className: "k-panel" }, el("h2", { textContent: "Zaman içinde" }), lejant, tuval2,
-        el("p", { className: "g-not", textContent: `Yalnız karşılaştırılabilir dönemler (Türkiye'nin değeri ve emsallerin en az %60'ı). Medyan ve bant Türkiye'yi içermez; seçili ülkelerle hesaplanır.` })));
+      cikti.append(el("section", { className: "k-panel" }, el("h2", { textContent: "Zaman içinde" }), tuval2, atif(k),
+        el("p", { className: "g-not", textContent: "Gri bant seçili emsallerin en düşük ve en yüksek değerlerini gösterir. Emsal grubuna Türkiye girmez." })));
       const gen2 = tuval2.clientWidth || 800;
+      const boy = gen2 < 520 ? 230 : 280, sag = gen2 < 480 ? 94 : 125;
       const msT = ms.map((m) => ({ ...m, t: tarih(m.donem) })), trT = trS.map((p) => ({ ...p, t: tarih(p.donem) }));
       const medyanOf = new Map(ms.map((m) => [m.donem, m.medyan]));
       const p2 = Plot.plot({
-        width: gen2, height: gen2 < 520 ? 230 : 280, marginLeft: 56, marginRight: 12,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+        width: gen2, height: boy, marginLeft: 56, marginRight: sag,
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
         x: { type: "utc", label: null, ticks: Math.max(3, Math.floor(gen2 / 110)) },
-        y: { grid: true, nice: true, label: null, tickFormat: (x: number) => yaz(k.birim, x, "eksen") },
+        y: { nice: true, label: null, tickFormat: (x: number) => yaz(k.birim, x, "eksen") },
         marks: [
-          Plot.areaY(msT, { x: "t", y1: "lo", y2: "hi", fill: "var(--soluk)", fillOpacity: 0.14 }),
-          Plot.lineY(msT, { x: "t", y: "medyan", stroke: "var(--metin)", strokeDasharray: "5 3", strokeWidth: 1.5 }),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          Plot.areaY(msT, { x: "t", y1: "lo", y2: "hi", fill: "var(--dv-2)", fillOpacity: 0.10 }),
+          Plot.lineY(msT, { x: "t", y: "medyan", stroke: "var(--dv-2)", strokeDasharray: "5 3", strokeWidth: 1.5 }),
           Plot.lineY(trT, { x: "t", y: "v", stroke: "var(--dv-1)", strokeWidth: 2.2 }),
           Plot.ruleX(trT, Plot.pointerX({ x: "t", stroke: "var(--soluk)", strokeDasharray: "3 3" })),
           Plot.tip(trT, Plot.pointerX({ x: "t", y: "v", title: (p: { donem: string; v: number }) =>
@@ -184,6 +184,11 @@ function baslat(form: HTMLFormElement) {
         ],
       });
       etiketle(p2, `${k.baslik}: Türkiye ve emsal medyanı, ${donemAdi(ms[0].donem)}–${donemAdi(ms.at(-1)!.donem)}. Son karşılaştırılabilir dönemde Türkiye ${y(trV)}, medyan ${y(s.medyan)}.`);
+      const tSon = trT.at(-1)!, mSon = msT.at(-1)!;
+      ucEtiketleri(p2, [
+        { ...tSon, ad: "Türkiye", renk: "var(--dv-1)" },
+        { t: mSon.t, v: mSon.medyan, ad: "Emsal medyanı", renk: "var(--dv-2)" },
+      ], boy, sag);
       tuval2.append(p2);
     }
   }

@@ -82,6 +82,11 @@ export function noktalar(s: Seri): Nokta[] { return dolu(s).map((g) => ({ donem:
 export function asilKaynak(s: Pick<Seri, "kaynak_not">): string {
   return (s.kaynak_not ?? "").split(/[;\n]/)[0].replace(/,?\s*uri:.*$/, "").trim();
 }
+export function grafikKaynagi(s: Pick<Seri, "kaynak" | "kaynak_kod" | "kaynak_guncelleme" | "cekildi" | "kaynak_not">): string {
+  const asil = asilKaynak(s);
+  const guncel = s.kaynak_guncelleme ? `Kaynak güncellemesi ${tarih(s.kaynak_guncelleme)}` : `Sitede son veri değişikliği ${tarih(s.cekildi)}`;
+  return [s.kaynak.kurum, s.kaynak_kod, asil, guncel].filter(Boolean).join(" · ");
+}
 
 export const ULKE: Record<string, string> = {
   TUR: "Türkiye", BRA: "Brezilya", MEX: "Meksika", ZAF: "Güney Afrika", POL: "Polonya", HUN: "Macaristan",

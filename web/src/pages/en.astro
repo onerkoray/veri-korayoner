@@ -20,7 +20,7 @@ const aciklama = "Browse economic and social indicators for Türkiye by topic, o
     <header>
       <p class="etiket">Research data catalogue</p>
       <h1>Economic data for Türkiye</h1>
-      <p class="ozet">Explore {sayi} time series from {new Intl.ListFormat("en").format(kurumlar)}. Each series page links to its source, licence, chart and observation history.</p>
+      <p class="ozet">{sayi} time series from {new Intl.ListFormat("en").format(kurumlar)}.</p>
       <p><a href="/api/v1/openapi.json">OpenAPI specification</a> · <a href="/api/v1/seriler.json">JSON catalogue</a> · <a href="/api/v1/manifest.json">Release manifest</a></p>
     </header>
     <nav aria-label="Data topics"><ul>{konular.map((t) => <li><a href={`#${t.id}`}>{adlar[t.id]}</a></li>)}</ul></nav>

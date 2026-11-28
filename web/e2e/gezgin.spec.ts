@@ -165,7 +165,7 @@ test.describe("Gezgin 2", () => {
     const hata = hataTopla(page);
     await page.goto(`/gezgin#g=${NUF},${GSYH},${TUFE}&s=yillik&d=ort&b=2000&e=2025&v=grafik&o=endeks`);
     await expect(page.locator(".g-ortak-bas")).toContainText("2000 = 100");
-    await expect(page.locator(".g-lejant li")).toHaveCount(2);
+    await expect(page.locator(".g-tuval .grafik-uc-etiketleri text")).toHaveCount(2);
     await expect(page.locator(".g-bos").first()).toContainText("uygun değil");
     await page.locator('input[name="v"][value="tablo"]').check({ force: true });
     await expect(page.locator(".g-tablo tbody tr").last()).toContainText("100,0");   // dönem azalan: son satır baz yılı
@@ -363,9 +363,12 @@ test.describe("Tema ve başlık", () => {
     await expect(d).toBeVisible();
     await expect(d).toHaveAttribute("data-tema", "auto");
     await d.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    const vurgu = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--dv-1").trim());
+    const acikVurgu = await vurgu();
     await d.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const zemin = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(zemin).toBe("rgb(11, 18, 32)");
+    expect(zemin).toBe("rgb(33, 31, 28)");
+    expect(await vurgu()).toBe(acikVurgu);
     await page.goto("/gezgin");                                    // başka sayfada da ilk boyamadan koyu
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.locator("#tema-dugme").click();
@@ -440,8 +443,8 @@ test.describe("Konum şeridi ve grafik hareketi", () => {
     expect(new URL(page.url()).hash).toBe("");
   });
 
-  test("hareketi azalt açıkken grafikler ilk karede tam çizilidir", async ({ page }) => {
-    // playwright.config: reducedMotion "reduce"
+  test("hareket tercihinden bağımsız olarak grafikler ilk karede tam çizilidir", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/gosterge/bis-politika-faizi-tr");
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
     const gizli = await page.evaluate(() => [...document.querySelectorAll<SVGPathElement>("main svg path")]
@@ -547,10 +550,23 @@ test("Panorama grafiği kaynaklı SVG ve PNG olarak iner", async ({ page }) => {
     if (tur === "PNG") expect(veri.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
     else {
       const metin = veri.toString("utf-8");
-      expect(metin).toContain("Kaynak: BIS");
+      expect(metin).toContain("Uluslararası Ödemeler Bankası (BIS)");
+      expect(metin).toContain("WS_LONG_CPI/1.0/M.TR.771");
       expect(metin).not.toMatch(/<script\b|var\(--/);
     }
   }
+});
+
+test("Panorama grafiği masaüstünde sekiz sütun tutar ve veri uçlarını etiketler", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const tuval = page.locator(".ana-tuval");
+  await expect(tuval.locator(".grafik-uc-etiketleri > text")).toHaveCount(3);
+  await expect(tuval.locator(".grafik-uc-etiketleri > text").first()).toHaveAttribute("text-anchor", "start");
+  const genislik = await tuval.evaluate((t) => t.clientWidth / t.closest(".pano-izgara")!.clientWidth);
+  expect(genislik).toBeGreaterThan(0.6);
+  expect(genislik).toBeLessThan(0.7);
+  await expect(page.locator(".ana .grafik-kaynak")).toContainText(/WS_LONG_CPI.*(?:Kaynak güncellemesi|Sitede son veri değişikliği)/);
 });
 
 test("masaüstünde ayar paneli ekran boyunda kalır, kısa sonuçların altında boşluk açmaz", async ({ page, isMobile }) => {

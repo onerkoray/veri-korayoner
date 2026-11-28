@@ -161,8 +161,10 @@ const jsonld = {
   .giris { font-size: 1.12rem; margin: 0; max-width: 66ch; }
   h2 { margin-bottom: 1rem; }
   h3 { font-size: .95rem; margin-bottom: .5rem; }
-  .isler { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-  .isler li { background: var(--yuzey); border: 1px solid var(--cizgi); padding: 1rem 1.1rem; display: grid; gap: .4rem; align-content: start; }
+  .isler { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 1.25rem; grid-template-columns: var(--sutunlar); }
+  .isler li { grid-column: span 4; border-top: 1px solid var(--cizgi); padding: 1rem 0; display: grid; gap: .4rem; align-content: start; }
+  @media (max-width: 48rem) { .isler li { grid-column: span 6; } }
+  @media (max-width: 32rem) { .isler li { grid-column: 1 / -1; } }
   .isler p { margin: 0; font-size: .9rem; color: var(--soluk); }
   .is-bas { font-weight: 700; text-decoration: none; }
   .is-bas:hover { text-decoration: underline; }

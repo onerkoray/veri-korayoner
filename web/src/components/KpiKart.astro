@@ -3,7 +3,7 @@
 // değişim, küçük çizgi ve kaynak. Değer yalnız yayımlanmış seriden gelir; dönem kaynağın
 // dönemidir, çekim zamanı değil. Gecikme ve başarısız son çekim ayrı işaretlenir.
 import Kivilcim from "./Kivilcim.astro";
-import { deger, degerTuru, degisim, son, onceki, tarih, type Seri, type SeriDurumu } from "../lib/veri";
+import { deger, degerTuru, degisim, son, onceki, tarih, grafikKaynagi, type Seri, type SeriDurumu } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
 
 interface Props { seri: Seri; ad: string; href: string; kaynak: string; hesap?: boolean; durum?: SeriDurumu; not?: string }
@@ -22,7 +22,7 @@ const n = seri.siklik === "aylik" ? 36 : seri.siklik === "ceyreklik" ? 20 : 15;
         <span class="kpi-deg sayi">{dg.metin}<span class="kpi-onceki"> · {donemAdi(on.donem)}: <span class="kpi-nw">{deger(seri, on.deger, true)}</span></span></span>
       )}
       <Kivilcim seri={seri} n={n} />
-      <span class="kpi-kaynak">{kaynak}{hesap && " · bu sitenin hesabı"}</span>
+      <span class="kpi-kaynak">Kaynak · {grafikKaynagi(seri)}{hesap && " · bu sitenin hesabı"}</span>
       {not && <span class="kpi-not">{not}</span>}
       {durum?.gecikti && <span class="hap hap--uyari">tahmini eşik aşıldı</span>}
       {durum && durum.ardisik_hata > 0 && (
@@ -32,10 +32,11 @@ const n = seri.siklik === "aylik" ? 36 : seri.siklik === "ceyreklik" ? 20 : 15;
   </li>
 )}
 <style>
-  .kpi { background: var(--yuzey); min-width: 0; }
-  .kpi--hesap { background: color-mix(in srgb, var(--yuzey) 93%, var(--marka)); }
-  .kpi a { position: relative; display: grid; gap: .3rem; border-radius: inherit; align-content: start; padding: .9rem 1rem 1rem; height: 100%; text-decoration: none; color: inherit; box-sizing: border-box; }
-  .kpi a:hover { background: var(--yuzey-2); color: inherit; }
+  .kpi { min-width: 0; grid-column: span 6; border-bottom: 1px solid var(--cizgi); }
+  @media (min-width: 36rem) { .kpi { grid-column: span 4; } }
+  @media (min-width: 70rem) { .kpi { grid-column: span 2; } }
+  .kpi a { position: relative; display: grid; gap: .3rem; align-content: start; padding: .9rem 1rem 1rem; height: 100%; text-decoration: none; color: inherit; box-sizing: border-box; }
+  .kpi a:hover .kpi-ad { text-decoration: underline; }
   .kpi-ok { position: absolute; inset: .85rem .85rem auto auto; color: var(--soluk); opacity: .8; }
   .kpi-ad { padding-right: .9rem; font-size: .82rem; font-weight: 600; color: var(--soluk); line-height: 1.3; min-height: 2.6em; }
   .kpi-deger { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 740; letter-spacing: -.035em; line-height: 1.05; }
@@ -43,7 +44,7 @@ const n = seri.siklik === "aylik" ? 36 : seri.siklik === "ceyreklik" ? 20 : 15;
   .kpi-deg { font-size: .78rem; font-weight: 600; }
   .kpi-onceki { font-weight: 400; color: var(--soluk); }
   .kpi-nw { white-space: nowrap; }
-  .kpi-kaynak { font: .64rem/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--soluk); }
+  .kpi-kaynak { font: .69rem/1.4 var(--font); overflow-wrap: anywhere; color: var(--soluk); }
   .kpi-not { font-size: .72rem; color: var(--soluk); line-height: 1.35; }
   @media (max-width: 27rem) { .kpi a { padding-inline: .7rem; } .kpi-ok { inset-inline-end: .65rem; } }
   .kpi .hap { justify-self: start; }

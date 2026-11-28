@@ -4,7 +4,7 @@ import SeriGrafik from "../../components/SeriGrafik.astro";
 import Atif from "../../components/Atif.astro";
 import EmsalGrafik from "../../components/EmsalGrafik.astro";
 import Serit from "../../components/Serit.astro";
-import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, asilKaynak, type Seri } from "../../lib/veri";
+import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, asilKaynak, grafikKaynagi, type Seri } from "../../lib/veri";
 import { oku, sirala, siraCumlesi, donemAdi, zaman, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
 import { SECIM_AZAMI } from "../../lib/gezgin-cekirdek";
@@ -152,7 +152,7 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       </section>
     )}
 
-    <SeriGrafik seri={s} disari={s.izin.indirme ? { kaynak: `Kaynak: ${s.kaynak.kurum}, ${s.kaynak_kod}${asil ? `. Asıl kaynak: ${asil}` : ""}`, adres: new URL(kanonik).host + yol } : undefined}>Kaynak: {s.kaynak.kurum}, <a href={kaynakAdresi}>{s.kaynak_kod}</a>. Değerler kaynağın yayımladığı hâliyle.</SeriGrafik>
+    <SeriGrafik seri={s} disari={s.izin.indirme ? { kaynak: `Kaynak · ${grafikKaynagi(s)}`, adres: new URL(kanonik).host + yol } : undefined}><a href={kaynakAdresi}>Kurumun veri kaydı</a></SeriGrafik>
     {api && csv && d.length > 0 && <details class="gom">
       <summary>Grafiği sitenize gömün</summary>
       <label><span>HTML kodu</span><textarea readonly rows="3">{`<iframe src="${new URL(`/embed/${s.id}`, Astro.site).href}" title="${s.baslik.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")}" width="100%" height="520" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>`}</textarea></label>
@@ -165,8 +165,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
         <h2 id="em">Emsallerle</h2>
         {sn && tarihselKiyas(sn.donem, sira.donem) && <p><span class="hap hap--uyari">Güncel emsal verisi yetersiz</span> Aşağıdaki tarihsel karşılaştırma {donemAdi(sira.donem)} dönemine ait. Türkiye'nin son verisi {donemAdi(sn.donem)}.</p>}
         <p class="ozet">{siraCumlesi(sira, yaz, ulkeAdi, noktalar(s).at(-1))} Emsal kümesi, Türkiye'yle sık karşılaştırılan yükselen ekonomilerdir{Object.keys(emN).includes("EUU") ? "; Eurostat serilerinde AB üyeleri ve AB-27 toplamı" : ""}. <a href="/yontem#emsal">Neden bu ülkeler</a></p>
-        <Serit sira={sira} yaz={yaz} />
-        <EmsalGrafik tr={noktalar(s)} ulkeler={emN} birim={s.birim} baslik={s.baslik} />
+        <Serit sira={sira} yaz={yaz} atif={grafikKaynagi(s)} />
+        <EmsalGrafik tr={noktalar(s)} ulkeler={emN} birim={s.birim} baslik={s.baslik} atif={grafikKaynagi(s)} />
         <div class="kaydir">
           <table class="sira">
             <caption class="gizli">{donemAdi(sira.donem)} itibarıyla ülkeler, yüksekten düşüğe</caption>
@@ -255,7 +255,7 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
 </Taban>
 <style>
   .gom summary { cursor: pointer; font-weight: 650; }
-  .gom { border: 1px solid var(--cizgi); padding: .75rem 1rem; margin: 1rem 0; }
+  .gom { border-block: 1px solid var(--cizgi); padding: .75rem 0; margin: 1rem 0; }
   .gom label { display: grid; gap: .3rem; margin-top: .55rem; }
   .gom textarea { width: 100%; background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi); padding: .55rem; font: .8rem/1.5 var(--mono); }
   .gom p { margin-bottom: 0; font-size: .85rem; }
@@ -282,8 +282,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   .olaylar .hap { margin-right: .3rem; }
   .buyuk { margin: .4rem 0 0; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.4rem); font-weight: 750; letter-spacing: -.02em; line-height: 1; }
   .buyuk span { font-size: 1rem; font-weight: 500; color: var(--soluk); letter-spacing: 0; }
-  .okuma { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid var(--dv-1); background: var(--yuzey); }
-  .okuma h2 { font-size: .75rem; font: 600 .7rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soluk); margin-bottom: .6rem; }
+  .okuma { margin-top: 1.5rem; padding: 1rem 0; border-block: 1px solid var(--cizgi); }
+  .okuma h2 { font-size: 1.18rem; margin-bottom: .6rem; }
   .okuma ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; max-width: 70ch; }
   .okuma li { font-size: 1.02rem; }
   .kucuk { font-size: .8rem; color: var(--soluk); margin: .6rem 0 0; }

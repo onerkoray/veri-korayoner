@@ -21,7 +21,7 @@ const aciklama = `${h.baslik}. ${donemAdi(son.donem)} döneminde ${deger(s, son.
       <h1>{h.baslik}</h1>
       <p class="son sayi">{deger(s, son.deger)} <small>{donemAdi(son.donem)}</small></p>
     </header>
-    <SeriGrafik seri={s}>{h.formul} Kaynak: {s.kaynak.kurum}.</SeriGrafik>
+    <SeriGrafik seri={s}>{h.formul}</SeriGrafik>
     <section>
       <h2>Hesap ve veri kapsamı</h2>
       <p>{h.yontem}</p>
@@ -32,7 +32,7 @@ const aciklama = `${h.baslik}. ${donemAdi(son.donem)} döneminde ${deger(s, son.
     <details class="veriler">
       <summary>Gözlem tablosu ({d.length})</summary>
       <div class="kaydir" tabindex="0" role="region" aria-label="Hesaplanmış gözlemler"><table>
-        <thead><tr><th scope="col">Dönem</th><th scope="col">Değer</th></tr></thead>
+        <thead><tr><th scope="col">Dönem</th><th scope="col" class="n">Değer</th></tr></thead>
         <tbody>{[...d].reverse().map((g) => <tr><th scope="row">{donemAdi(g.donem)}</th><td class="sayi">{deger(s, g.deger)}</td></tr>)}</tbody>
       </table></div>
     </details>

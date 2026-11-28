@@ -51,8 +51,8 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta name="theme-color" content="#0e7c66" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
   <script is:inline src="/tema-erken.js"></script>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
 </head>
@@ -100,15 +100,14 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
     </div>
   </footer>
   <script>
-    import { grafikHareketi, konumSeridi } from "../lib/hareket";
-    grafikHareketi();
+    import { konumSeridi } from "../lib/hareket";
     konumSeridi();
   </script>
 </body>
 </html>
 <style>
   .atla { position: absolute; z-index: 50; inset: .5rem auto auto .5rem; transform: translateY(-150%);
-    padding: .55rem .8rem; border-radius: .4rem; background: var(--metin); color: var(--bg); }
+    padding: .55rem .8rem; background: var(--metin); color: var(--bg); }
   .atla:focus { transform: none; }
   .atla:hover { color: var(--bg); }
   main:focus { outline: none; }
@@ -121,17 +120,17 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   .ust-arac { order: 3; display: flex; align-items: center; gap: .5rem; }
   nav { order: 2; min-width: 0; }
   nav ul { display: flex; gap: .3rem; list-style: none; margin: 0; padding: 0; }
-  nav a { text-decoration: none; color: var(--soluk); display: inline-flex; align-items: center; min-height: 2.25rem; font-size: .9rem; padding: .3rem .55rem; border-radius: .45rem; white-space: nowrap; }
-  nav a[aria-current="page"] { color: var(--metin); background: var(--yuzey-2); font-weight: 700; }
+  nav a { text-decoration: none; color: var(--soluk); display: inline-flex; align-items: center; min-height: 2.25rem; font-size: .9rem; padding: .3rem .55rem; white-space: nowrap; }
+  nav a[aria-current="page"] { color: var(--marka); font-weight: 700; text-decoration: underline; }
   nav a:hover { background: var(--yuzey-2); color: var(--metin); }
   .ust-durum { display: inline-flex; align-items: center; gap: .4rem; font: 600 .7rem/1 var(--mono); letter-spacing: .03em; color: var(--soluk);
-    text-decoration: none; padding: .45rem .6rem; border: 1px solid var(--cizgi); border-radius: .45rem; white-space: nowrap; }
+    text-decoration: none; padding: .45rem .6rem; border: 1px solid var(--cizgi); white-space: nowrap; }
   .ust-durum:hover { color: var(--metin); border-color: var(--metin); }
   .nokta { width: .5rem; height: .5rem; border-radius: 50%; }
   .nokta--iyi { background: var(--dv-iyi); }
   .nokta--uyari { background: var(--dv-kotu); }
   .tema-dugme { visibility: hidden; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .6rem;
-    font: 600 .7rem/1 var(--mono); color: var(--soluk); background: none; border: 1px solid var(--cizgi); border-radius: .45rem; cursor: pointer; }
+    font: 600 .7rem/1 var(--mono); color: var(--soluk); background: none; border: 1px solid var(--cizgi); cursor: pointer; }
   .tema-dugme:hover { color: var(--metin); border-color: var(--metin); }
   .tema-dugme svg circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
   .tema-dugme svg path { fill: currentColor; }
@@ -141,7 +140,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
     .ust-arac { order: 2; margin-left: auto; }
     nav { order: 3; flex-basis: 100%; }
     nav ul { overflow-x: auto; scrollbar-width: none; gap: .25rem; padding: .18rem .15rem .5rem;
-      mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
+    }
     nav ul::-webkit-scrollbar { display: none; }
     nav li:last-child { padding-right: 2rem; }
   }

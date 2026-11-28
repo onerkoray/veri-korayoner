@@ -2,6 +2,7 @@
 // geniş tablo, CSV ve metaveri. Durum yalnız adresin # kısmında (sorgu dizesi kurulmaz).
 // Saf hesaplar ../lib/gezgin-cekirdek.ts içinde ve test/gezgin.test.ts ile sınanır.
 import * as Plot from "@observablehq/plot";
+import { ucEtiketleri } from "../lib/grafik-etiket.ts";
 import { yaz, donemAdi, n0, n1 } from "../lib/bicim.ts";
 import { medyanSerisi } from "../lib/karsilastir-cekirdek.ts";
 import { uygunMu, ortakSiklik, yilAraligi, kapsam, tarih, zamanAlani, olcek, eslesir, csvMetni, metaveri, olcekUygun, ortakBaz, donustur, sirala, adresParcasi, ORTAK_AZAMI, SECIM_AZAMI,
@@ -18,7 +19,7 @@ const YONTEM_SAYFASI = "https://veri.korayoner.dev/yontem";
 const OLCEK_ADI: Record<Olcek, string> = { deger: "değer", ortak: "aynı eksen", endeks: "endeks (baz = 100)", fark: "baz döneme göre fark (puan)" };
 const GORUNUM_BASLIK = { grafik: "Zaman serileri", isi: "Dönem profili", tablo: "Veri tablosu", analiz: "İstatistik ve ilişkiler" };
 const R_BICIM = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const KAT = ["var(--kat-1)", "var(--kat-2)", "var(--kat-3)", "var(--kat-4)"];
+const TR = "var(--dv-1)", EMSAL = "var(--dv-2)";
 
 const el = <K extends keyof HTMLElementTagNameMap>(ad: K, ozellik: Partial<HTMLElementTagNameMap[K]> = {}, ...cocuk: (Node | string)[]) => {
   const x = Object.assign(document.createElement(ad), ozellik); x.append(...cocuk); return x;
@@ -36,6 +37,8 @@ function baslat(form: HTMLFormElement) {
   const altAd = [document.getElementById("g-p-ad")!, document.getElementById("g-q-ad")!];
   const hizli = [...form.querySelectorAll<HTMLButtonElement>("[data-g-yil]")];
   const kutular = [...form.querySelectorAll<HTMLInputElement>('input[name="g"]')];
+  const atiflar = new Map(kutular.map((k) => [k.value, k.dataset.atif!]));
+  const atif = (tanimlar: Tanim[]) => el("p", { className: "grafik-kaynak", textContent: "Kaynak · " + tanimlar.map((t) => atiflar.get(t.id)).join(" / ") });
   const siklikOf = (id: string) => kutular.find((k) => k.value === id)?.closest<HTMLElement>("label")?.dataset.siklik ?? "yillik";
   const adOf = (id: string) => kutular.find((k) => k.value === id)?.closest("label")?.querySelector("span")?.textContent ?? id;
   const yilSec = [form.querySelector<HTMLSelectElement>("#g-b")!, form.querySelector<HTMLSelectElement>("#g-e")!];
@@ -306,15 +309,17 @@ function baslat(form: HTMLFormElement) {
     const secim = el("select", { id: "g-iliski-cift" }, ...ciftler.map((c) => el("option", { value: c.id, textContent: `${c.a.baslik} / ${c.b.baslik}` })));
     const grafikAlani = el("div", { className: "g-iliski-grafik" });
     const grafikNotu = el("p", { className: "g-not", ariaLive: "polite" });
+    const grafikKaynak = el("p", { className: "grafik-kaynak", hidden: true });
     cikti.append(el("section", { className: "g-panel g-istatistik-panel" },
       el("h3", { textContent: "Dönem farklarının dağılımı" }),
       el("label", { htmlFor: secim.id, className: "g-iliski-etiket" }, "Seri çifti"), secim,
-      grafikAlani, grafikNotu));
+      grafikAlani, grafikNotu, grafikKaynak));
     secim.value = ciftler.some((c) => c.id === seciliCift) ? seciliCift : (ciftler.find((c) => c.eslesme.length >= 2) ?? ciftler[0]).id;
     const cizIliski = () => {
       const c = ciftler.find((x) => x.id === secim.value)!;
       seciliCift = c.id;
       grafikAlani.replaceChildren();
+      grafikKaynak.hidden = c.n < 2;
       if (c.n < 2) {
         grafikNotu.textContent = "Dağılım grafiği için en az iki eşleşen fark gerekir.";
         return;
@@ -325,12 +330,13 @@ function baslat(form: HTMLFormElement) {
       const g = Plot.plot({
         ariaLabel: `${c.a.baslik} ve ${c.b.baslik}: aynı döneme ait ${c.n} gözlenen değişim çifti.`,
         width: gen, height: gen < 520 ? 235 : 300, marginLeft: 55, marginRight: 20, marginBottom: 32, marginTop: 10,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
-        x: { grid: true, nice: true, zero: true, label: null, ticks: Math.max(3, Math.floor(gen / 110)), tickFormat: (v: number) => farkYaz(c.a, v, "eksen") },
-        y: { grid: true, nice: true, zero: true, label: null, tickFormat: (v: number) => farkYaz(c.b, v, "eksen") },
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
+        x: { nice: true, zero: true, label: null, ticks: Math.max(3, Math.floor(gen / 110)), tickFormat: (v: number) => farkYaz(c.a, v, "eksen") },
+        y: { nice: true, zero: true, label: null, tickFormat: (v: number) => farkYaz(c.b, v, "eksen") },
         marks: [
-          Plot.ruleX([0], { stroke: "var(--soluk)", strokeOpacity: .65 }),
-          Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: .65 }),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          Plot.ruleX([0], { stroke: "var(--cizgi)" }),
+          Plot.ruleY([0], { stroke: "var(--cizgi)" }),
           Plot.dot(c.eslesme, { x: "x", y: "y", r: 3.7, fill: "var(--dv-1)", fillOpacity: .65 }),
           Plot.tip(c.eslesme, Plot.pointer({ className: "g-ipucu", x: "x", y: "y",
             title: (p: { donem: string; x: number; y: number }) => `${donemAdi(p.donem)}
@@ -342,6 +348,7 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
       new MutationObserver(temizle).observe(g, { childList: true, subtree: true });
       temizle();
       grafikAlani.append(g);
+      grafikKaynak.textContent = atif([c.a, c.b]).textContent;
       grafikNotu.textContent = `X: ${c.a.baslik} (${farkBirim(c.a)}). Y: ${c.b.baslik} (${farkBirim(c.b)}). Her nokta aynı dönemin iki değişimini gösterir.`;
     };
     secim.addEventListener("change", cizIliski);
@@ -386,9 +393,9 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
         return { ...g, t: tarih(g.donem), parca: emsalParca };
       });
       const aciklama = karsilastirma.length ? el("p", { className: "g-not g-emsal-etiket" },
-        "Kesikli çizgi: emsal medyanı. Türkiye hariç, en az %60 kapsam. ",
+        "Emsal medyanı, Türkiye hariç. En az %60 emsal kapsamı. ",
         el("a", { href: `/karsilastir#g=${t.id}`, textContent: "Emsal değerlerini incele" })) : null;
-      cikti.append(el("section", { className: "g-panel" }, baslik(t, satir[t.id], i, d), tuval, not(t, d), ...(aciklama ? [aciklama] : [])));
+      cikti.append(el("section", { className: "g-panel" }, baslik(t, satir[t.id], i, d), tuval, not(t, d), ...(aciklama ? [aciklama] : []), atif([t])));
       let parca = 0;
       const gecerli = satir[t.id].filter((r) => r[i].trim() && Number.isFinite(Number(r[i])));
       const veri = gecerli.map((r, j) => {
@@ -400,24 +407,26 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
       for (const v of veri) adet.set(v.parca, (adet.get(v.parca) ?? 0) + 1);
       const oran = t.birim.startsWith("yuzde");
       const gen = tuval.clientWidth || 900;
+      const sag = gen < 430 ? 92 : 126;
       const p = Plot.plot({
-        width: gen, height: 210, marginLeft: 58, marginRight: 12,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+        width: gen, height: 220, marginLeft: 58, marginRight: sag,
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
         x: { type: "utc", domain: alan, label: null, ticks: Math.max(3, Math.floor(gen / 110)) },
-        y: { grid: true, nice: true, label: null, zero: oran || t.birim === "USD", tickFormat: (v: number) => yaz(t.birim, v, "eksen") },
+        y: { nice: true, label: null, zero: oran || t.birim === "USD", tickFormat: (v: number) => yaz(t.birim, v, "eksen") },
         marks: [
-          Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: oran ? 0.7 : 0 }),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          Plot.ruleY(oran ? [0] : [], { stroke: "var(--cizgi)" }),
           Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: "var(--dv-1)", strokeWidth: 1.8 }),
           ...(emsalCizgi.length ? [
-            Plot.lineY(emsalCizgi, { x: "t", y: "medyan", z: "parca", stroke: "var(--dv-2)", strokeWidth: 2, strokeDasharray: "6 4" }),
+            Plot.lineY(emsalCizgi, { x: "t", y: "medyan", z: "parca", stroke: EMSAL, strokeWidth: 1.55, strokeDasharray: "6 4" }),
             Plot.dot(emsalCizgi.filter((p, k) => emsalCizgi[k - 1]?.parca !== p.parca && emsalCizgi[k + 1]?.parca !== p.parca),
-              { x: "t", y: "medyan", r: 3, fill: "var(--dv-2)" }),
+              { x: "t", y: "medyan", r: 3, fill: EMSAL }),
           ] : []),
           // Tek gözlemde çizgi görünmez: her noktayı küçük işaretle göster.
           Plot.dot(veri.filter((x) => x.tam && adet.get(x.parca) === 1), { x: "t", y: "v", r: 3.5, fill: "var(--dv-1)" }),
           Plot.dot(veri.filter((x) => !x.tam), { x: "t", y: "v", r: 3.5, fill: "var(--yuzey)", stroke: "var(--dv-1)", strokeWidth: 1.5 }),
           Plot.ruleX(veri, Plot.pointerX({ className: "g-imlec", x: "t", stroke: "var(--soluk)", strokeDasharray: "3 3" })),
-          Plot.dot(veri, Plot.pointerX({ className: "g-imlec", x: "t", y: "v", r: 4, fill: "var(--dv-2)" })),
+          Plot.dot(veri, Plot.pointerX({ className: "g-imlec", x: "t", y: "v", r: 4, fill: TR })),
           Plot.tip(veri, Plot.pointerX({ className: "g-ipucu", x: "t", y: "v", title: (x: { donem: string; v: number; tam: boolean }) => {
             const m = medyan.get(x.donem);
             return `${donemAdi(x.donem)}\n${yaz(t.birim, x.v)}${x.tam ? "" : "\neksik dönem"}${m ? `\nEmsal medyanı: ${yaz(t.birim, m.medyan)} (n=${m.n})` : ""}`;
@@ -433,6 +442,11 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
       temizle();
       p.setAttribute("role", "img");
       p.setAttribute("aria-label", `${t.baslik}, ${d.b}–${d.e}; ${satir[t.id].length} dönem, son değer ${donemAdi(sn[0])}: ${yaz(t.birim, Number(sn[i]))}. Değerlerin tamamı Tablo görünümünde.`);
+      const tSon = veri.at(-1), mSon = emsalCizgi.at(-1);
+      ucEtiketleri(p, [
+        ...(tSon ? [{ ...tSon, ad: "Türkiye", renk: TR }] : []),
+        ...(mSon ? [{ t: mSon.t, v: mSon.medyan, ad: "Emsal medyanı", renk: EMSAL }] : []),
+      ], 220, sag);
       tuval.append(p);
     }
   }
@@ -466,18 +480,13 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
     for (let k = 0; k < ciz_.length; k += ORTAK_AZAMI) {
       const grup = ciz_.slice(k, k + ORTAK_AZAMI);
       const tuval = el("div", { className: "g-tuval" });
-      const lejant = el("ul", { className: "g-lejant" }, ...grup.map((x, j) => {
-        const sn = x.n.at(-1);
-        return el("li", {}, el("span", { className: "g-ornek", style: `background:${KAT[j]}` } as Partial<HTMLSpanElement>),
-          el("a", { href: `/gosterge/${x.t.id}`, textContent: x.t.baslik }),
-          el("span", { className: "g-lejant-v", textContent: sn ? ` ${degerYaz(sn.v)} · ${donemAdi(sn.donem)}` : "" }));
-      }));
       const baslikP = el("p", { className: "g-ortak-bas" }, el("strong", { textContent: baslik }),
         ` · ${SIKLIK[d.s]} · ${d.d === "ort" ? "dönem ortalaması" : "dönem sonu"}${ciz_.length > ORTAK_AZAMI ? ` · panel ${k / ORTAK_AZAMI + 1}/${Math.ceil(ciz_.length / ORTAK_AZAMI)}` : ""}`);
-      cikti.append(el("section", { className: "g-panel" }, baslikP, lejant, tuval, el("p", { className: "g-not",
+      cikti.append(el("section", { className: "g-panel" }, baslikP, tuval, el("p", { className: "g-not",
         textContent: ham ? "Serilerin değerleri aynı birimde, ölçek dönüşümü uygulanmadan çiziliyor. Veri boşluklarında çizgi kesilir."
-          : `Ortak baz: bütün serilerin değeri olan ilk dönem (${bazAdi}). CSV ham değerleri verir.${ciz_.length > ORTAK_AZAMI ? ` Bir panelde en çok ${ORTAK_AZAMI} seri.` : ""}` })));
+          : `Ortak baz: bütün serilerin değeri olan ilk dönem (${bazAdi}). CSV ham değerleri verir.${ciz_.length > ORTAK_AZAMI ? ` Bir panelde en çok ${ORTAK_AZAMI} seri.` : ""}` }), atif(grup.map((x) => x.t))));
       const gen = tuval.clientWidth || 900;
+      const boy = gen < 520 ? 240 : 300, sag = gen < 520 ? 105 : 164;
       const uzun = grup.flatMap((x, j) => {
         let parca = 0;
         return x.n.map((p, k) => {
@@ -486,17 +495,18 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
         });
       });
       const p = Plot.plot({
-        width: gen, height: gen < 520 ? 240 : 300, marginLeft: 52, marginRight: 12,
-        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px" },
+        width: gen, height: boy, marginLeft: 52, marginRight: sag,
+        style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
         x: { type: "utc", label: null, ticks: Math.max(3, Math.floor(gen / 110)) },
-        y: { grid: true, nice: true, label: null, tickFormat: (v: number) => degerYaz(v, true) },
+        y: { nice: true, label: null, tickFormat: (v: number) => degerYaz(v, true) },
         marks: [
-          ...(ham ? [] : [Plot.ruleY([d.o === "endeks" ? 100 : 0], { stroke: "var(--soluk)", strokeOpacity: 0.8 })]),
+          Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
+          ...(ham ? [] : [Plot.ruleY([d.o === "endeks" ? 100 : 0], { stroke: "var(--cizgi)" })]),
           ...grup.flatMap((_, j) => {
             const noktalar = uzun.filter((x) => x.j === j);
             const tekler = noktalar.filter((x, k) => noktalar[k - 1]?.parca !== x.parca && noktalar[k + 1]?.parca !== x.parca);
-            return [Plot.lineY(noktalar, { x: "t", y: "v", z: "parca", stroke: KAT[j], strokeWidth: 2, strokeDasharray: [undefined, "7 3", "3 2", "9 3 2 3"][j] }),
-              Plot.dot(tekler, { x: "t", y: "v", fill: KAT[j], r: 3 })];
+            return [Plot.lineY(noktalar, { x: "t", y: "v", z: "parca", stroke: TR, strokeWidth: 2, strokeDasharray: [undefined, "7 3", "3 2", "9 3 2 3"][j] }),
+              Plot.dot(tekler, { x: "t", y: "v", fill: TR, r: 3 })];
           }),
           Plot.tip(uzun, Plot.pointer({ className: "g-ipucu", x: "t", y: "v", title: (x: { ad: string; donem: string; v: number }) => `${x.ad}\n${donemAdi(x.donem)}: ${degerYaz(x.v)}` })),
         ],
@@ -506,6 +516,10 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
       temizle();
       p.setAttribute("role", "img");
       p.setAttribute("aria-label", `${baslik}: ${grup.map((x) => `${x.t.baslik} son ${degerYaz(x.n.at(-1)?.v ?? NaN)}`).join("; ")}. Değerler Tablo görünümünde.`);
+      ucEtiketleri(p, grup.flatMap((g, j) => {
+        const p = uzun.findLast((x) => x.j === j);
+        return p ? [{ ...p, ad: g.t.baslik, renk: TR }] : [];
+      }), boy, sag);
       tuval.append(p);
     }
   }

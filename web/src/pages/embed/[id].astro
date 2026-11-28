@@ -2,7 +2,7 @@
 import "../../styles/taban.css";
 import manifest from "../../../../yayin/api/v1/manifest.json";
 import SeriGrafik from "../../components/SeriGrafik.astro";
-import { asilKaynak, dolu, seriler, type Seri } from "../../lib/veri";
+import { dolu, seriler, type Seri } from "../../lib/veri";
 
 export function getStaticPaths() {
   return seriler().filter((s) => s.izin.api && s.izin.indirme && dolu(s).length)
@@ -10,7 +10,6 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Seri };
 const adres = new URL(`/gosterge/${s.id}`, Astro.site).href;
-const asil = asilKaynak(s);
 ---
 <!doctype html>
 <html lang="tr">
@@ -26,7 +25,7 @@ const asil = asilKaynak(s);
 <body>
   <main aria-label="Türkiye Verisi grafiği">
     <h1>{s.baslik}</h1>
-    <SeriGrafik seri={s}>Kaynak: {s.kaynak.kurum} · {s.kaynak_kod}{asil ? ` · ${asil}` : ""}.</SeriGrafik>
+    <SeriGrafik seri={s} />
     <p><a href={adres} target="_blank" rel="noopener noreferrer">Türkiye Verisi · Gösterge, tablo ve lisans ↗</a></p>
   </main>
 </body>

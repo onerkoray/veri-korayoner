@@ -3,7 +3,7 @@ import Taban from "../../layouts/Taban.astro";
 import SeriGrafik from "../../components/SeriGrafik.astro";
 import EmsalGrafik from "../../components/EmsalGrafik.astro";
 import Serit from "../../components/Serit.astro";
-import { deger, ulkeAdi, tarih, sayi, kaynaklar } from "../../lib/veri";
+import { deger, ulkeAdi, tarih, sayi, kaynaklar, grafikKaynagi } from "../../lib/veri";
 import { reelPaket, isaretSuresi } from "../../lib/turetilmis";
 import { oku, sirala, siraCumlesi, donemAdi, ek } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
@@ -43,14 +43,14 @@ const jsonld = {
 
     {okuma.length > 0 && <section class="okuma" aria-labelledby="ok"><h2 id="ok">Veri ne söylüyor</h2><ul>{okuma.map((c) => <li>{c}</li>)}</ul></section>}
 
-    <SeriGrafik seri={p.seri}>Hesap: (1 + politika faizi) ÷ (1 + yıllık TÜFE) − 1. Kaynak: BIS, <a href="/gosterge/bis-politika-faizi-tr">politika faizi</a> ve <a href="/gosterge/bis-tufe-yillik-tr">yıllık TÜFE</a>.</SeriGrafik>
+    <SeriGrafik seri={p.seri}>(1 + <a href="/gosterge/bis-politika-faizi-tr">politika faizi</a>) ÷ (1 + <a href="/gosterge/bis-tufe-yillik-tr">yıllık TÜFE</a>) − 1.</SeriGrafik>
 
     {sira && p.emsal && (
       <section class="emsal" aria-labelledby="em">
         <h2 id="em">Emsallerle</h2>
         <p class="ozet">{siraCumlesi(sira, yaz, ulkeAdi, p.r.at(-1))} Her ülkenin reel faizi aynı formülle, BIS'in o ülke için yayımladığı politika faizi ve TÜFE serilerinden hesaplanır.</p>
-        <Serit sira={sira} yaz={yaz} />
-        <EmsalGrafik tr={p.r} ulkeler={p.emsal} birim="yuzde" baslik="Reel politika faizi" />
+        <Serit sira={sira} yaz={yaz} atif={grafikKaynagi(p.seri)} />
+        <EmsalGrafik tr={p.r} ulkeler={p.emsal} birim="yuzde" baslik="Reel politika faizi" atif={grafikKaynagi(p.seri)} />
       </section>
     )}
 
@@ -67,8 +67,8 @@ const jsonld = {
   .bas { display: grid; gap: .6rem; padding-block: 1rem 0; }
   .buyuk { margin: .4rem 0 0; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.4rem); font-weight: 750; letter-spacing: -.02em; line-height: 1; }
   .buyuk span { font-size: 1rem; font-weight: 500; color: var(--soluk); letter-spacing: 0; }
-  .okuma { margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid var(--dv-1); background: var(--yuzey); }
-  .okuma h2 { font: 600 .7rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soluk); margin-bottom: .6rem; }
+  .okuma { margin-top: 1.5rem; padding: 1rem 0; border-block: 1px solid var(--cizgi); }
+  .okuma h2 { font-size: 1.18rem; margin-bottom: .6rem; }
   .okuma ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; max-width: 70ch; }
   .emsal { margin: 2rem 0; display: grid; gap: .5rem; }
   .emsal .ozet { margin: 0 0 .5rem; }
