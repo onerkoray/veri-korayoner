@@ -10,8 +10,13 @@ const menu = [["/", "Panorama"], ["/gezgin", "Veri gezgini"], ["/karsilastir", "
 const etkin = (h: string) => (h === "/" ? yol === "/" : yol.startsWith(h));
 // Veri durumu derlemede durum.json'dan (site her veri commit'inde yeniden derlenir).
 const d = durum();
-const sorun = d ? d.ozet.hatali + d.ozet.geciken : 0;
+const sorun = d?.seriler.filter((s) => s.ardisik_hata > 0 || s.gecikti).length ?? 0;
 const sonKontrol = d?.last_attempt_at === undefined ? d?.son_kontrol ?? null : d.last_attempt_at;
+const durumBasligi = [
+  `Son veri kontrolü ${tarih(sonKontrol)}`,
+  d?.ozet.hatali ? `${d.ozet.hatali} serinin son çekimi başarısız` : "",
+  d?.ozet.geciken ? `${d.ozet.geciken} seride son gözlem beklenen süreden eski` : "",
+].filter(Boolean).join(" · ");
 const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
 ---
 <!doctype html>
@@ -24,6 +29,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <title>{baslik}</title>
   <meta name="description" content={aciklama}>
   <link rel="canonical" href={kanonik}>
+  <link rel="alternate" type="application/rss+xml" title="Türkiye Verisi — Veri değişiklikleri" href="/feed.xml">
   <meta property="og:site_name" content="Türkiye Verisi">
   <meta property="og:type" content="website">
   <meta property="og:title" content={baslik}>
@@ -37,7 +43,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <meta name="theme-color" content="#0e7c66" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
   <script is:inline src="/tema-erken.js"></script>
-  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
 </head>
 <body>
   <a class="atla" href="#ana">İçeriğe geç</a>
@@ -49,7 +55,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
       </a>
       <div class="ust-arac">
         {d && (
-          <a class="ust-durum" href="/kaynaklar" title={`Son veri kontrolü ${tarih(sonKontrol)} · ${d.ozet.yayinda}/${d.ozet.seri} seri yayında`}>
+          <a class="ust-durum" href="/kaynaklar#s-baslik" title={durumBasligi}>
             <span class:list={["nokta", sorun ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>
             <span>Veri {kisaTarih}{sorun > 0 && <span class="ust-sorun"> · {sorun} uyarı</span>}</span>
           </a>
@@ -72,6 +78,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
         <ul aria-label="Site bağlantıları">
           <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
           <li><a href="https://github.com/onerkoray/veri-korayoner">Kaynak kod</a></li>
+          <li><a href="/feed.xml">Veri değişiklikleri (RSS)</a></li>
           <li><a href="/gizlilik">Gizlilik ve KVKK</a></li>
         </ul>
       </div>

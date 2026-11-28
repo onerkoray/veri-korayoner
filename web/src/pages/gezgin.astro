@@ -7,6 +7,7 @@ import "../styles/secim.css";
 import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
 import { KISI_REF } from "../lib/kimlik";
+import { KATALOG } from "../lib/katalog-kimligi";
 
 const ss = seriler();
 const SIRA = ["gunluk", "haftalik", "aylik", "ceyreklik", "yariyillik", "yillik"];
@@ -28,6 +29,7 @@ const jsonld = {
   url: `${site}/gezgin`, inLanguage: "tr", isAccessibleForFree: true,
   temporalCoverage: `${ilkYil}/${sonYil}`, spatialCoverage: { "@type": "Country", name: "Türkiye" },
   creator: KISI_REF, maintainer: KISI_REF,
+  includedInDataCatalog: KATALOG,
   // Tek lisans yok: her seri kendi kaynağının şartlarıyla yayımlanır; tablo hepsini listeler.
   license: `${site}/kaynaklar#lisanslar`,
   isBasedOn: panelKaynak.map((k) => k.adres),

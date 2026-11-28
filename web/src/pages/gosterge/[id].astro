@@ -4,8 +4,10 @@ import SeriGrafik from "../../components/SeriGrafik.astro";
 import EmsalGrafik from "../../components/EmsalGrafik.astro";
 import Serit from "../../components/Serit.astro";
 import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, type Seri } from "../../lib/veri";
-import { oku, sirala, siraCumlesi, donemAdi, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
+import { oku, sirala, siraCumlesi, donemAdi, zaman, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
+import { SECIM_AZAMI } from "../../lib/gezgin-cekirdek";
+import { KATALOG } from "../../lib/katalog-kimligi";
 
 export function getStaticPaths() {
   return seriler().map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -53,28 +55,47 @@ const karsiAdres = s.izin.api && emsal(s.id) ? `/karsilastir#g=${s.id}` : null;
 const bg = baglamlar().get(s.id);
 const tum = seriler();
 const iliskili = (bg?.iliskili ?? []).map((i) => tum.find((x) => x.id === i)).filter((x): x is Seri => !!x);
-const birlikte = [s, ...iliskili].filter((x) => x.izin.indirme).slice(0, 6);
+const birlikte = [s, ...iliskili].filter((x) => x.izin.indirme).slice(0, SECIM_AZAMI);
 const SKL = ["aylik", "ceyreklik", "yillik"];
 const ortakS = SKL[Math.max(...birlikte.map((x) => Math.max(0, SKL.indexOf(x.siklik === "yariyillik" ? "yillik" : x.siklik))))];
 const birlikteAdres = birlikte.length > 1 ? `/gezgin#g=${birlikte.map((x) => x.id).join(",")}${ortakS === "aylik" ? "" : `&s=${ortakS}`}` : null;
-const jsonld = {
-  "@context": "https://schema.org", "@type": "Dataset",
-  name: `${s.baslik} — Türkiye`, description: `${s.baslik}, ${d[0]?.donem}–${sn?.donem}. Kaynak: ${s.kaynak.kurum} (${s.kaynak_kod}). ${okuma[0] ?? ""}`.trim(),
-  url: new URL(yol, Astro.site).href, isAccessibleForFree: true, inLanguage: "tr",
-  temporalCoverage: `${d[0]?.donem}/${sn?.donem}`, spatialCoverage: { "@type": "Country", name: "Türkiye" },
+const kanonik = new URL(yol, Astro.site).href;
+const isoDonem = (p: string) => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(p) ? p : new Date(zaman(p)).toISOString().slice(0, 10);
+const tema = TEMA[s.tema] ?? s.tema;
+const model = degerTuru(s);
+const sonBilgi = sn ? `${donemAdi(sn.donem)}: ${deger(s, sn.deger)}${model ? ` (${model.toLocaleLowerCase("tr")})` : ""}. ` : "";
+const aciklama = `${s.baslik}. ${sonBilgi}${s.kaynak.kurum} kaynaklı ${siklikAdi(s.siklik).toLocaleLowerCase("tr")} seri. Grafik ve tablo${csv ? ", CSV" : ""}${api ? ", JSON" : ""}.`;
+const kisaBaslik = `${s.baslik} — Türkiye`;
+const donemliBaslik = `${kisaBaslik} (${sn ? donemAdi(sn.donem) : ""})`;
+const baslik = `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik} | Türkiye Verisi`;
+const veriKumesi = {
+  "@type": "Dataset", "@id": `${kanonik}#veri`,
+  name: `${s.baslik} — Türkiye`, description: aciklama,
+  url: kanonik, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
+  ...(sn && d[0] ? { temporalCoverage: `${isoDonem(d[0].donem)}/${isoDonem(sn.donem)}` } : {}),
+  spatialCoverage: { "@type": "Country", name: "Türkiye" },
+  variableMeasured: { "@type": "PropertyValue", name: s.baslik, unitText: birimAdi(s.birim) },
+  keywords: [tema, "Türkiye", s.kaynak_kod],
   ...(s.kaynak.lisans_kanit ? { license: s.kaynak.lisans_kanit } : {}),
   creator: { "@type": "Organization", name: s.kaynak.kurum, url: s.kaynak.adres },
   isBasedOn: kaynakAdresi,
-  maintainer: KISI_REF, includedInDataCatalog: { "@type": "DataCatalog", name: "Türkiye Verisi", url: "https://veri.korayoner.dev/" },
+  publisher: KISI_REF, maintainer: KISI_REF, includedInDataCatalog: KATALOG,
   ...(s.kaynak_guncelleme ? { dateModified: s.kaynak_guncelleme } : {}),
   ...(api ? { distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: new URL(api, Astro.site).href },
     ...(csv ? [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: new URL(csv, Astro.site).href }] : [])] } : {}),
 };
-const aciklama = `${s.baslik}: ${sn ? donemAdi(sn.donem) : ""} ${deger(s, sn?.deger ?? null)}. ${okuma[0] ?? ""} Kaynak ${s.kaynak.kurum}.`.replace(/\s+/g, " ").trim();
+const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Panorama", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Gösterge kataloğu", item: KATALOG.url },
+    { "@type": "ListItem", position: 3, name: s.baslik, item: kanonik },
+  ],
+}] };
 ---
-<Taban baslik={`${s.baslik} — Türkiye | Türkiye Verisi`} aciklama={aciklama} yol={yol} jsonld={jsonld}>
+<Taban baslik={baslik} aciklama={aciklama} yol={yol} jsonld={jsonld}>
   <article class="sar">
-    <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › {TEMA[s.tema] ?? s.tema}</nav>
+    <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › <a href="/#gostergeler">Gösterge kataloğu</a> <span>· {tema}</span></nav>
     <header class="bas">
       <p class="etiket">{s.kaynak.kurum} · {s.kaynak_kod} · {siklikAdi(s.siklik)}</p>
       <h1>{s.baslik}</h1>
@@ -84,7 +105,7 @@ const aciklama = `${s.baslik}: ${sn ? donemAdi(sn.donem) : ""} ${deger(s, sn?.de
       <p class="guncellik">
         <span>Kaynağın son güncellemesi: {s.kaynak_guncelleme ? tarih(s.kaynak_guncelleme) : "bilinmiyor"}</span>
         {sd && <span>Son başarılı kontrol: {sd.son_basarili_kontrol ? tarih(sd.son_basarili_kontrol) : "bilinmiyor"}</span>}
-        {sd?.gecikti && <span class="hap hap--uyari">tahmini eşik aşıldı</span>}
+        {sd?.gecikti && <span class="hap hap--uyari" title="Eldeki son gözlem serinin yayın sıklığından türetilen tahmini güncellik eşiğini aştı">yeni gözlem bekleniyor</span>}
         {sd && sd.ardisik_hata > 0 && <span class="hap hap--uyari" title="Son çekim başarısız; önceki veri gösteriliyor">son çekim başarısız</span>}
       </p>
       {(gezginAdres || karsiAdres) && (
@@ -132,7 +153,7 @@ const aciklama = `${s.baslik}: ${sn ? donemAdi(sn.donem) : ""} ${deger(s, sn?.de
     {sira && emN && (
       <section class="emsal" aria-labelledby="em">
         <h2 id="em">Emsallerle</h2>
-        {sn && tarihselKiyas(sn.donem, sira.donem) && <p><span class="hap hap--uyari">Tarihsel karşılaştırma</span> Emsallerle ortak son dönem {donemAdi(sira.donem)}. Türkiye'nin son verisi {donemAdi(sn.donem)}.</p>}
+        {sn && tarihselKiyas(sn.donem, sira.donem) && <p><span class="hap hap--uyari">Güncel emsal verisi yetersiz</span> Aşağıdaki tarihsel karşılaştırma {donemAdi(sira.donem)} dönemine ait. Türkiye'nin son verisi {donemAdi(sn.donem)}.</p>}
         <p class="ozet">{siraCumlesi(sira, yaz, ulkeAdi, noktalar(s).at(-1))} Emsal kümesi, Türkiye'yle sık karşılaştırılan yükselen ekonomilerdir{Object.keys(emN).includes("EUU") ? "; Eurostat serilerinde AB üyeleri ve AB-27 toplamı" : ""}. <a href="/yontem#emsal">Neden bu ülkeler</a></p>
         <Serit sira={sira} yaz={yaz} />
         <EmsalGrafik tr={noktalar(s)} ulkeler={emN} birim={s.birim} baslik={s.baslik} />

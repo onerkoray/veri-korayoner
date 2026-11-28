@@ -20,6 +20,7 @@ function baslat(form: HTMLFormElement) {
   const gSec = document.getElementById("k-gosterge") as HTMLSelectElement, dSec = document.getElementById("k-donem") as HTMLSelectElement;
   const kutular = [...form.querySelectorAll<HTMLInputElement>('input[name="u"]')];
   const cikti = document.getElementById("k-cikti")!, durumP = document.getElementById("k-durum")!;
+  const csvDugmesi = document.getElementById("k-csv") as HTMLButtonElement;
   const el = <K extends keyof HTMLElementTagNameMap>(a: K, o: Partial<HTMLElementTagNameMap[K]> = {}, ...c: (Node | string)[]) => { const x = Object.assign(document.createElement(a), o); x.append(...c); return x; };
   const sayi = (v: number) => (Number.isInteger(v) ? String(v) : String(Number(v.toPrecision(12))));
 
@@ -67,6 +68,8 @@ function baslat(form: HTMLFormElement) {
   let son: { k: Kalem; s: NonNullable<ReturnType<typeof siralaDonem>> } | null = null;
   async function ciz() {
     const d = durum, k = katalog.find((x) => x.id === d.g)!;
+    son = null; csvDugmesi.disabled = true;
+    if (!cikti.childElementCount) cikti.dataset.bekle = "";
     gSec.value = d.g;
     (document.getElementById("k-gosterge-bag") as HTMLAnchorElement).href = `/gosterge/${d.g}`;
     durumP.textContent = "Yükleniyor…";
@@ -82,8 +85,11 @@ function baslat(form: HTMLFormElement) {
     // Bu göstergede verisi hiç olmayan ülkeler seçilemez; kullanıcının çıkardıkları süzülür.
     kutular.forEach((u) => { const var_ = !!v.ulkeler[u.value]?.length; u.disabled = !var_; u.checked = var_ && !d.x.includes(u.value); u.closest("label")!.title = var_ ? "" : "Bu göstergede verisi yok"; });
     const ulkeler = Object.fromEntries(Object.entries(v.ulkeler).filter(([u]) => u === "EUU" || !d.x.includes(u)));
-    const donemler = uygunDonemler(v.tr, ulkeler);
-    dSec.replaceChildren(...donemler.map((x) => el("option", { value: x, textContent: donemAdi(x) })));
+    const donemler = uygunDonemler(v.tr, ulkeler), trSon = v.tr.at(-1);
+    const eski = !!trSon && !!donemler.length && tarihselKiyas(trSon.donem, donemler[0]);
+    enYeni = eski ? "" : donemler[0] ?? "";
+    dSec.replaceChildren(...(eski ? [el("option", { value: "", textContent: "Güncel dönem yok" })] : []),
+      ...donemler.map((x) => el("option", { value: x, textContent: donemAdi(x) })));
     dSec.disabled = !donemler.length;
     cikti.replaceChildren(); delete cikti.dataset.bekle;
     const sayiUlke = Object.keys(ulkeler).filter((u) => u !== "EUU").length;
@@ -94,23 +100,29 @@ function baslat(form: HTMLFormElement) {
         dugme("Bütün ülkeleri seç", () => yerlestir({ x: [] }))));
       return;
     }
-    const donem = donemler.includes(d.d) ? d.d : donemler[0];
+    const donem = donemler.includes(d.d) ? d.d : enYeni;
     dSec.value = donem;
-    enYeni = donemler[0];
     if (donem !== d.d) durum = { ...d, d: donem };
     history.replaceState(null, "", hashMetni(durum) || location.pathname);
+    if (!donem && trSon) {
+      durumP.textContent = `${k.baslik} · Güncel emsal verisi yetersiz`;
+      cikti.append(bildirim(`Türkiye'nin son gözlemi ${donemAdi(trSon.donem)}: ${yaz(k.birim, trSon.v)}. Seçili ülkelerle son ortak dönem ${donemAdi(donemler[0])}.`,
+        dugme(`${donemAdi(donemler[0])} tarihsel sıralamasını göster`, () => yerlestir({ d: donemler[0] }))));
+      return;
+    }
     const s = siralaDonem(v.tr, ulkeler, donem)!;
     son = { k, s };
-    const trV = s.satirlar.find((r) => r.kod === "TUR")!.v, trSon = v.tr.at(-1)!;
+    csvDugmesi.disabled = !k.indir;
+    const trV = s.satirlar.find((r) => r.kod === "TUR")!.v;
     const y = (x: number) => yaz(k.birim, x);
     durumP.textContent = `${k.baslik} · ${donemAdi(donem)} · ${s.toplam} ülke · kaynak ${k.kaynak}` +
-      (tarihselKiyas(trSon.donem, donem) ? " · Tarihsel karşılaştırma" : "");
+      (trSon && tarihselKiyas(trSon.donem, donem) ? " · Tarihsel karşılaştırma" : "");
 
     // 1) Sıralı çubuklar
     const cumle = `${donemAdi(donem)}: Türkiye ${y(trV)}, yüksekten düşüğe ${s.toplam} ülke içinde ${s.sira}. sırada; emsal medyanı ${y(s.medyan)}` +
       (s.toplamlar.length ? `; ${s.toplamlar.map((t) => `${ad(t.kod)} ${y(t.v)}`).join(", ")}` : "") + "." +
       (s.eksik.length ? ` Bu dönemde verisi olmayan: ${s.eksik.map(ad).join(", ")}.` : "") +
-      (trSon.donem !== donem ? ` Türkiye'nin en son verisi ${donemAdi(trSon.donem)}: ${y(trSon.v)}.` : "");
+      (trSon && trSon.donem !== donem ? ` Türkiye'nin en son verisi ${donemAdi(trSon.donem)}: ${y(trSon.v)}.` : "");
     const tuval1 = el("div", { className: "k-tuval" });
     const tablo = el("table", {},
       el("caption", { textContent: `${k.baslik} · ${donemAdi(donem)}` }),
@@ -183,7 +195,7 @@ function baslat(form: HTMLFormElement) {
   const adrestenKur = () => { const y = oku(); if (hashMetni(y) === hashMetni(durum)) return; durum = y; ciz(); };
   addEventListener("popstate", adrestenKur);
   addEventListener("hashchange", adrestenKur);
-  document.getElementById("k-csv")!.addEventListener("click", () => {
+  csvDugmesi.addEventListener("click", () => {
     if (!son) { durumP.textContent = "İndirilecek karşılaştırma yok."; return; }
     if (!son.k.indir) { durumP.textContent = "Bu göstergenin kaynağı indirmeye izin vermiyor."; return; }
     const sat = ["ulke_kodu,ulke,donem,deger,sira", ...son.s.satirlar.map((r, i) => `${r.kod},${ad(r.kod)},${son!.s.donem},${sayi(r.v)},${i + 1}`),

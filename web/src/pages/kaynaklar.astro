@@ -22,6 +22,7 @@ const saat = (iso: string | null) => (iso ? `${tarih(iso)}, ${iso.slice(11, 16)}
     <section class="sar saglik" aria-labelledby="s-baslik">
       <h2 id="s-baslik">Veri sağlığı</h2>
       <p class="ozet">Hat her iş günü sabah çalışır. Bir kaynak o sabah okunamazsa serinin önceki verisi yerinde kalır ve burada sayılır; üç ardışık başarısızlık ya da yedi günden eski başarılı kontrol bakım kaydı açar. Seri bazında ayrıntı: <a href="/api/v1/durum.json">durum.json</a>.</p>
+      {d.ozet.geciken > 0 && <p class="ozet">Güncellik uyarısı, eldeki gözlemin serinin beklenen yayın aralığını aştığını gösterir. Kurumun takvimi bilinmediğinde veya çekim başarısız olduğunda gecikmenin kaynağı kesinleşmez.</p>}
       <dl class="s-ozet">
         <div><dt>Veri yayımlayan kurum</dt><dd class="sayi">{yayimlayan.length}</dd></div>
         <div><dt>Yayında seri</dt><dd class="sayi">{d.ozet.yayinda}/{d.ozet.seri}</dd></div>
@@ -40,7 +41,9 @@ const saat = (iso: string | null) => (iso ? `${tarih(iso)}, ${iso.slice(11, 16)}
                 <td class="n">{k.seri}</td>
                 <td class="kucuk">{saat(k.son_basarili_kontrol)}</td>
                 <td>{k.hatali.length ? <><span class="hap hap--uyari">{k.hatali.length} seri</span><span class="alt"> {k.hatali.map(seriAdi).join(", ")}; önceki veri gösteriliyor</span></> : <span class="hap hap--iyi">yok</span>}</td>
-                <td>{k.geciken.length ? <><span class="hap hap--uyari">{k.geciken.length} seri</span><span class="alt"> {k.geciken.map(seriAdi).join(", ")}</span></> : <span class="hap hap--iyi">yok</span>}</td>
+                <td>{k.geciken.length ? <><span class="hap hap--uyari">{k.geciken.length} seri</span><ul class="uyari-listesi">{k.geciken.map((id) => (
+                  <li><a href={`/gosterge/${id}`}>{seriAdi(id)}</a><span class="alt"> · {k.hatali.includes(id) ? "Son çekim başarısız" : "Başarılı kontrolde yeni gözlem bulunmadı"}</span></li>
+                ))}</ul></> : <span class="hap hap--iyi">yok</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -76,6 +79,7 @@ const saat = (iso: string | null) => (iso ? `${tarih(iso)}, ${iso.slice(11, 16)}
 <style>
   .giris { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; display: grid; gap: 1rem; }
   .alt { color: var(--soluk); font-size: .8rem; }
+  .uyari-listesi { margin: .35rem 0 0; padding-left: 1.1rem; }
   .dip { margin-top: 1.5rem; font-size: .88rem; }
   .saglik { display: grid; gap: .8rem; padding-bottom: 2rem; }
   .saglik .ozet { margin: 0; font-size: .92rem; }

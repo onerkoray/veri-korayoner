@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 const WEB = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(WEB, "dist");
 const hatalar = [];
+const manifest = JSON.parse(readFileSync(join(DIST, "api", "v1", "manifest.json"), "utf8"));
 function gez(d, out = []) {
   for (const a of readdirSync(d)) { const y = join(d, a); statSync(y).isDirectory() ? gez(y, out) : out.push(y); }
   return out;
@@ -35,6 +36,12 @@ for (const y of sayfalar) {
         const n = (d.description || "").length;
         if (n < 50 || n > 5000) hatalar.push(ad + ": Dataset description " + n + " karakter (50-5000 olmalı)");
         if (!d.license) hatalar.push(ad + ": Dataset license yok");
+        for (const dagitim of d.distribution ?? []) {
+          const url = new URL(dagitim.contentUrl);
+          if (url.origin === "https://veri.korayoner.dev" && !existsSync(join(DIST, url.pathname))) {
+            hatalar.push(ad + ": Dataset dağıtım dosyası yok " + url.pathname);
+          }
+        }
       }
       continue;
     }
@@ -52,6 +59,7 @@ for (const y of sayfalar) {
   if (ad !== "404.html") {
     if ((s.match(/<h1\b/g) || []).length !== 1) hatalar.push(ad + ": tek <h1> değil");
     if (!/<link rel="canonical"/.test(s)) hatalar.push(ad + ": canonical yok");
+    if (!s.includes(`<meta name="veri-release" content="${manifest.release_id}"`)) hatalar.push(ad + ": yayın kimliği API manifestiyle farklı");
   }
 }
 const katalog = JSON.parse(readFileSync(join(WEB, "..", "yayin", "site-veri", "seriler.json"), "utf8"));

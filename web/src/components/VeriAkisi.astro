@@ -10,6 +10,11 @@ const kisaAd = (k: string) => k.replace(/\s*\(.*\)$/, "").replace("Uluslararası
   .replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO").replace("Avrupa Merkez Bankası", "ECB");
 const aktif = kaynaklar().filter((k) => ss.some((s) => s.kaynak.id === k.id));
 const d = durum();
+const sonKontrol = d?.last_attempt_at === undefined ? d?.son_kontrol ?? null : d.last_attempt_at;
+const uyarilar = [
+  d?.ozet.hatali ? `${d.ozet.hatali} seride son çekim başarısız` : "",
+  d?.ozet.geciken ? `${d.ozet.geciken} seride yeni gözlem bekleniyor` : "",
+].filter(Boolean);
 const sayi = (n: number) => n.toLocaleString("tr-TR");
 const adimlar = [
   { ad: "Kaynak", deger: `${aktif.length} kurum`, alt: aktif.map((k) => kisaAd(k.kurum)).join(" · ") },
@@ -22,7 +27,7 @@ const adimlar = [
 <figure class:list={["akis", kisa && "akis--kisa"]} aria-labelledby="akis-baslik">
   <figcaption id="akis-baslik">
     {etiket ? <span class="etiket">Veri nasıl geliyor</span> : <span class="gizli">Veri nasıl geliyor</span>}
-    {d && <span class="akis-durum"><span class:list={["nokta", d.ozet.hatali ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>Son kontrol {tarih(d.son_kontrol)} · {d.ozet.hatali ? `${d.ozet.hatali} seride son çekim başarısız, önceki veri yerinde` : `${d.ozet.yayinda}/${d.ozet.seri} seri sağlıklı`}</span>}
+    {d && <span class="akis-durum"><span class:list={["nokta", uyarilar.length ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>Son kontrol {tarih(sonKontrol)} · {uyarilar.length ? uyarilar.join(" · ") : `${d.ozet.yayinda}/${d.ozet.seri} seri yayında`}</span>}
   </figcaption>
   <ol class="akis-adimlar">
     {adimlar.map((a, i) => (

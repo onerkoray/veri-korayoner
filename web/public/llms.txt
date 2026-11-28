@@ -1,0 +1,21 @@
+# Türkiye Verisi
+
+> Türkiye ekonomisi ve toplumu için uluslararası kurumların gözlemlerini, emsal ülke karşılaştırmalarını ve sürümlü açık veri dosyalarını sunan bağımsız portal.
+
+Her serinin kaynak kurumu, seri kodu, birimi ve kullanım izni kendi sayfasında yer alır. API değerleri kaynaktaki hassasiyetiyle metin olarak aktarılır. Eksik gözlem null değeridir. Türetilmiş panel değerleri ayrıca işaretlenir. Atıfta asıl kurum, seri kodu ve dönem belirtilir.
+
+## Veri ve yöntem
+
+- [Gösterge kataloğu](https://veri.korayoner.dev/#gostergeler): Gösterge sayfaları, kaynak tanımları ve HTML gözlem tabloları.
+- [Veri gezgini](https://veri.korayoner.dev/gezgin): Türkiye serilerinin dönem, sıklık ve ölçek seçimi.
+- [Ülke karşılaştırması](https://veri.korayoner.dev/karsilastir): Emsal medyanları, dönem kapsamı ve tarihsel sıralamalar.
+- [Kaynaklar ve lisanslar](https://veri.korayoner.dev/kaynaklar): Yeniden kullanım izinleri ve veri sağlığı.
+- [Yöntem](https://veri.korayoner.dev/yontem): Doğrulama, sıralama ve hesaplama kuralları.
+
+## Makinece okunabilir erişim
+
+- [API açıklaması](https://veri.korayoner.dev/api): Uç noktalar, alan sözlüğü ve örnekler.
+- [Seri kataloğu](https://veri.korayoner.dev/api/v1/seriler.json): API ile yeniden yayına izin verilen seriler.
+- [Yayın manifesti](https://veri.korayoner.dev/api/v1/manifest.json): Yayın kimliği ve dosya özetleri.
+- [Gözlemler (Parquet)](https://veri.korayoner.dev/api/v1/gozlemler.parquet): API kapsamındaki gözlemler.
+- [Veri değişiklikleri (RSS)](https://veri.korayoner.dev/feed.xml): Yeni gözlemler ve revizyonlar.

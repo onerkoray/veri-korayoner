@@ -6,7 +6,7 @@ import Taban from "../layouts/Taban.astro";
 import { KISI } from "../lib/kimlik";
 import { seriler, kaynaklar, uretildi, tarih, deger } from "../lib/veri";
 import { reelPaket, isaretSuresi, emsalSatirlari } from "../lib/turetilmis";
-import { donemAdi, oku } from "../lib/okuma.ts";
+import { donemAdi, oku, tarihselKiyas } from "../lib/okuma.ts";
 import { noktalar } from "../lib/veri";
 
 const ss = seriler();
@@ -17,7 +17,7 @@ const reel = reelPaket();
 const reelSon = reel?.r.at(-1);
 const isr = reel ? isaretSuresi(reel.r) : null;
 const satirlar = emsalSatirlari();
-const enYuksek = satirlar.filter((r) => r.sira.sira === 1);
+const enYuksek = satirlar.filter((r) => r.sira.sira === 1 && !tarihselKiyas(r.trSon, r.sira.donem));
 const cumle = ss.reduce((a, s) => a + oku(noktalar(s), s.siklik, s.birim, (v) => deger(s, v)).length, 0);
 const gozlem = ss.reduce((a, s) => a + s.gozlemler.filter((g) => g.deger != null).length, 0);
 

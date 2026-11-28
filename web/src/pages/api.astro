@@ -2,6 +2,7 @@
 import Taban from "../layouts/Taban.astro";
 import "../styles/secim.css";
 import { seriler, emsal, son, siklikAdi, TEMA, deger, degerTuru } from "../lib/veri";
+import { KATALOG } from "../lib/katalog-kimligi";
 const ss = seriler().filter((s) => s.izin.api);
 const ornek = ss.find((s) => s.izin.indirme && s.id === "bis-tufe-yillik-tr") ?? ss.find((s) => s.izin.indirme)!;
 const kurumAdi = (s: (typeof ss)[number]) => s.kaynak.kurum.match(/\(([^)]+)\)$/)?.[1] ?? s.kaynak.kurum;
@@ -9,6 +10,8 @@ const kurumlar = [...new Set(ss.map(kurumAdi))].sort((a, b) => a.localeCompare(b
 const temalar = Object.entries(TEMA).filter(([id]) => ss.some((s) => s.tema === id));
 const katalog = [...ss].sort((a, b) => a.baslik.localeCompare(b.baslik, "tr"));
 const kok = "https://veri.korayoner.dev";
+const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Türkiye Verisi Açık Veri API’si",
+  url: `${kok}/api`, inLanguage: "tr", mainEntity: KATALOG };
 const secenek = {
   seri: ss.map((s) => [s.id, s.baslik, s.kaynak_kod]),
   csv: ss.filter((s) => s.izin.indirme).map((s) => [s.id, s.baslik, s.kaynak_kod]),
@@ -68,7 +71,7 @@ const DONEM: [string, string, string][] = [
   ["aylik", "YYYY-AA", "2025-09"], ["haftalik", "YYYY-Www", "2025-W38"], ["gunluk", "YYYY-AA-GG", "2025-09-30"],
 ];
 ---
-<Taban baslik="API | Türkiye Verisi" aciklama="Sürümlü, anahtarsız JSON, CSV ve Parquet uç noktaları; curl, Python, JavaScript örnekleri, alan sözlüğü ve tarayıcıda deneme aracı. Yalnız yeniden yayın izni olan seriler." yol="/api">
+<Taban baslik="Açık Veri API’si | Türkiye Verisi" aciklama="Sürümlü, anahtarsız JSON, CSV ve Parquet uç noktaları. curl, Python ve JavaScript örnekleri, alan sözlüğü ve tarayıcıda deneme aracı." yol="/api" jsonld={jsonld}>
   <article class="sar metin">
     <header class="api-bas"><p class="etiket">Türkiye Verisi / Geliştirici</p>
     <h1>Açık veri API’si</h1>

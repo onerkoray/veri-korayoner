@@ -3,7 +3,7 @@
 // Saf hesaplar ../lib/gezgin-cekirdek.ts içinde ve test/gezgin.test.ts ile sınanır.
 import * as Plot from "@observablehq/plot";
 import { yaz, donemAdi, n0, n1 } from "../lib/bicim.ts";
-import { uygunMu, ortakSiklik, yilAraligi, kapsam, tarih, zamanAlani, olcek, eslesir, csvMetni, metaveri, olcekUygun, ortakBaz, donustur, sirala, adresParcasi, ORTAK_AZAMI,
+import { uygunMu, ortakSiklik, yilAraligi, kapsam, tarih, zamanAlani, olcek, eslesir, csvMetni, metaveri, olcekUygun, ortakBaz, donustur, sirala, adresParcasi, ORTAK_AZAMI, SECIM_AZAMI,
   seriOzeti, farkIliskisi, donemSirasi, donemSayisi, KORELASYON_ASGARI, type Satir, type Tanim, type Olcek, type Nokta } from "../lib/gezgin-cekirdek.ts";
 
 interface Panel { siklik: string; yontem: string; seriler: Tanim[]; veri: Record<string, Satir[]> }
@@ -12,7 +12,6 @@ interface Durum { g: string[]; s: "aylik" | "ceyreklik" | "yillik"; d: "ort" | "
 const SIKLIK: Record<string, string> = { aylik: "aylık", ceyreklik: "çeyreklik", yariyillik: "yarıyıllık", yillik: "yıllık", gunluk: "günlük", haftalik: "haftalık" };
 const BIRIM: Record<string, string> = { yuzde: "yüzde", "yuzde-gsyh": "GSYH'ye oran, %", "yuzde-puan": "yüzde puan", USD: "ABD doları", "PPP-2021-USD": "sabit 2021 uluslararası doları (SAGP)", abonelik: "100 kişi başına hat aboneliği", endeks: "endeks", puan: "puan (0–100)", PPS: "PPS", yil: "yıl", kisi: "kişi", ay: "ay", dogum: "kadın başına doğum" };
 const AY = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-const AZAMI = 6;
 const VARSAYILAN = ["bis-tufe-yillik-tr", "bis-politika-faizi-tr", "eurostat-issizlik-aylik-tr"];
 const YONTEM_SAYFASI = "https://veri.korayoner.dev/yontem";
 const OLCEK_ADI: Record<Olcek, string> = { deger: "değer", ortak: "aynı eksen", endeks: "endeks (baz = 100)", fark: "baz döneme göre fark (puan)" };
@@ -76,7 +75,7 @@ function baslat(form: HTMLFormElement) {
     const h = new URLSearchParams(location.hash.slice(1));
     const gecerli = new Set(kutular.filter((k) => !k.disabled).map((k) => k.value));
     const gParam = h.get("g");
-    const g = [...new Set((gParam ?? "").split(",").filter((x) => gecerli.has(x)))].slice(0, AZAMI);
+    const g = [...new Set((gParam ?? "").split(",").filter((x) => gecerli.has(x)))].slice(0, SECIM_AZAMI);
     const sayi = (k: string, v: number) => { const x = Number(h.get(k)); return yillar.includes(x) ? x : v; };
     const sec = <T extends string>(k: string, l: readonly T[], v: T): T => (l.includes(h.get(k) as T) ? (h.get(k) as T) : v);
     const b = sayi("b", 2010), e = sayi("e", yillar.at(-1)!);
@@ -138,15 +137,15 @@ function baslat(form: HTMLFormElement) {
       const lab = k.closest<HTMLElement>("label")!, yok = !uygunMu(lab.dataset.siklik!, durum.s);
       lab.querySelector<HTMLElement>(".g-uygunluk")!.hidden = !yok || k.disabled;
     });
-    sayac.textContent = `· ${durum.g.length}/${AZAMI} seçili`;
+    sayac.textContent = `· ${durum.g.length}/${SECIM_AZAMI} seçili`;
     olcekNotu.textContent = olcekNotlari[durum.o];
     suz();
   };
   const formdanOku = (degisen?: HTMLInputElement) => {
     const g = kutular.filter((k) => k.checked).map((k) => k.value);
-    if (g.length > AZAMI && degisen) {
+    if (g.length > SECIM_AZAMI && degisen) {
       degisen.checked = false;
-      araSonuc.textContent = `En çok ${AZAMI} gösterge seçilebilir.`;
+      araSonuc.textContent = `En çok ${SECIM_AZAMI} gösterge seçilebilir.`;
       return;
     }
     const f = new FormData(form);

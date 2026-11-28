@@ -9,6 +9,7 @@ import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, on
 import { donemAdi, zaman, ek, tarihselKiyas } from "../lib/okuma.ts";
 import { reelPaket, isaretSuresi, emsalSatirlari } from "../lib/turetilmis";
 import { KISI } from "../lib/kimlik";
+import { KATALOG } from "../lib/katalog-kimligi";
 
 const ss = seriler();
 const ks = kaynaklar();
@@ -56,6 +57,8 @@ const jsonld = {
     { "@type": "WebSite", "@id": "https://veri.korayoner.dev/#site", url: "https://veri.korayoner.dev/", name: "Türkiye Verisi",
       description: "Uluslararası kurumların Türkiye serileri, emsal ülke karşılaştırması ve açık API.", inLanguage: "tr",
       author: { "@id": KISI["@id"] }, publisher: { "@id": KISI["@id"] } },
+    { ...KATALOG, description: "Türkiye için ekonomik ve toplumsal göstergeler, veri kaynakları ve yeniden kullanım izinleri.",
+      dataset: ss.map((s) => ({ "@id": `https://veri.korayoner.dev/gosterge/${s.id}#veri` })) },
     KISI,
   ],
 };
@@ -123,7 +126,7 @@ const jsonld = {
           </li>
         ))}
       </ul>
-      <p class="devam"><a href="/karsilastir#k-son">Bütün {tumSatirlar.length} göstergede Türkiye'nin sırası →</a> <span>Emsal kümesi: {["BRA", "MEX", "ZAF", "POL", "HUN", "IND", "IDN", "CHL", "COL"].map(ulkeAdi).join(", ")}; Eurostat'ta AB üyeleri.</span></p>
+      <p class="devam"><a href="/karsilastir#k-son">Emsal karşılaştırmalarını aç →</a> <span>Emsal kümesi: {["BRA", "MEX", "ZAF", "POL", "HUN", "IND", "IDN", "CHL", "COL"].map(ulkeAdi).join(", ")}; Eurostat'ta AB üyeleri.</span></p>
     </section>
   )}
 

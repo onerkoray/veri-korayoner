@@ -231,6 +231,24 @@ test.describe("Karşılaştırma", () => {
     await expect(page.locator(".k-tuval svg")).toHaveCount(2);
   });
 
+  test("eski ortak dönem açıkça seçildiğinde sıralama ve paylaşım çalışır", async ({ page }) => {
+    const id = "wb-gc-dod-totl-gd-zs-tur";
+    const html = await page.request.get("/karsilastir");
+    expect(await html.text()).not.toContain("Emsal verisi alınamadı");
+    await page.goto(`/karsilastir#g=${id}`);
+    await expect(page.locator("#k-durum")).toContainText("Güncel emsal verisi yetersiz");
+    await expect(page.locator(".k-tuval svg")).toHaveCount(0);
+    await expect(page.locator("#k-csv")).toBeDisabled();
+    const dugme = page.getByRole("button", { name: /tarihsel sıralamasını göster/ });
+    const donem = (await dugme.innerText()).match(/^\d{4}/)![0];
+    await dugme.click();
+    await expect(page.locator("#k-durum")).toContainText("Tarihsel karşılaştırma");
+    await expect(page).toHaveURL(new RegExp(`d=${donem}`));
+    await expect(page.locator("#k-csv")).toBeEnabled();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Sıralama", exact: true })).toBeVisible();
+  });
+
   test("başarısız istek yeniden denenir", async ({ page }) => {
     let ilk = true;
     await page.route("**/api/v1/emsal/wb-ny-gdp-mktp-kd-zg-tur.json", (r) => { if (ilk) { ilk = false; return r.fulfill({ status: 502, body: "" }); } return r.continue(); });

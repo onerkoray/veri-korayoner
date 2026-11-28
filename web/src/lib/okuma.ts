@@ -19,9 +19,11 @@ export function zaman(d: string): number {
   return Date.UTC(y, p[1] ? Number(p[1]) - 1 : 0, p[2] ? Number(p[2]) : 1);
 }
 
+export const EMSAL_GUNCELLIK_YILI = 2;
+
 export function tarihselKiyas(son: string, ortak: string): boolean {
   const esik = new Date(zaman(son));
-  esik.setUTCFullYear(esik.getUTCFullYear() - 2);
+  esik.setUTCFullYear(esik.getUTCFullYear() - EMSAL_GUNCELLIK_YILI);
   return zaman(ortak) < +esik;
 }
 
@@ -214,7 +216,7 @@ export function siraCumlesi(s: Sira, yaz: Yaz, ad: (k: string) => string, trSon?
   const ref = s.toplamlar.map((t) => `${ad(t.kod)} ${yaz(t.v)}`).join(", ");
   const tr = s.satirlar.find((r) => r.kod === "TUR")!;
   const ayri = trSon && trSon.donem !== s.donem
-    ? ` Karşılaştırma ${ek(donemAdi(s.donem), "de")} yapılıyor: emsallerin çoğu daha yeni dönemi henüz açıklamadı. Türkiye'nin o dönemdeki değeri ${yaz(tr.v)}, en son değeri ${yaz(trSon.v)} (${donemAdi(trSon.donem)}).`
+    ? ` Karşılaştırma ${ek(donemAdi(s.donem), "de")} yapılıyor. Mevcut emsal verisi daha yeni dönemlerde kapsama eşiğini karşılamıyor. Türkiye'nin o dönemdeki değeri ${yaz(tr.v)}, en son değeri ${yaz(trSon.v)} (${donemAdi(trSon.donem)}).`
     : "";
   return `${ek(donemAdi(s.donem), "de")} Türkiye ${yer}; emsal medyanı ${yaz(s.medyan)}${ref ? `, ${ref}` : ""}.${ayri}`;
 }

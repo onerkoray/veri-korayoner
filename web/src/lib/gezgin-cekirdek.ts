@@ -10,6 +10,7 @@ export interface Tanim {
 
 export const SIRA = ["gunluk", "haftalik", "aylik", "ceyreklik", "yariyillik", "yillik"];
 export const GORUNUM_SIKLIK = ["aylik", "ceyreklik", "yillik"] as const;
+export const SECIM_AZAMI = 6;
 
 /** Seri, istenen görünüm sıklığında var mı? (Yıllık seriden aylık üretilmez.) */
 export function uygunMu(kaynakSiklik: string, gorunum: string): boolean {

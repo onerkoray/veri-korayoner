@@ -44,9 +44,9 @@ const jsonld = {
       </fieldset>
     </form>
     <p class="k-durum" id="k-durum" role="status" aria-live="polite"></p>
-    <div id="k-cikti" class="k-cikti" data-bekle></div>
+    <div id="k-cikti" class="k-cikti"></div>
     <div class="k-eylem">
-      <button type="button" id="k-csv">CSV indir</button>
+      <button type="button" id="k-csv" disabled>CSV indir</button>
       <button type="button" id="k-bagla">Bağlantıyı kopyala</button>
       <a id="k-gosterge-bag" href={`/gosterge/${VARSAYILAN}`}>Gösterge sayfası →</a>
     </div>
@@ -54,18 +54,18 @@ const jsonld = {
 
     <section class="k-ozet-tablo" aria-labelledby="k-son">
       <h2 id="k-son">Her göstergede son karşılaştırma</h2>
-      <p class="ozet">Her satırda karşılaştırılabilir en yeni dönem. Türkiye'nin daha yeni bir verisi varsa parantezde.</p>
+      <p class="ozet">Güncel sıralamalar yeterli emsal verisi bulunan son ortak dönemi gösterir. Eski karşılaştırmalar için tarihsel dönemi açabilirsiniz.</p>
       <div class="kaydir">
         <table>
           <thead><tr><th scope="col">Gösterge</th><th scope="col">Dönem</th><th scope="col" class="n">Türkiye</th><th scope="col" class="n">Emsal medyanı</th><th scope="col">Sıra</th><th scope="col">Kaynak</th></tr></thead>
           <tbody>
-            {satirlar.map((r) => { const tr = r.sira.satirlar.find((x) => x.kod === "TUR")!; return (
+            {satirlar.map((r) => { const tr = r.sira.satirlar.find((x) => x.kod === "TUR")!; const eski = tarihselKiyas(r.trSon, r.sira.donem); return (
               <tr>
                 <th scope="row"><a href={r.href}>{r.baslik}</a></th>
-                <td class="kucuk-h">{donemAdi(r.sira.donem)}{r.trSon !== r.sira.donem && <><br />Türkiye son: {donemAdi(r.trSon)}</>}{tarihselKiyas(r.trSon, r.sira.donem) && <><br /><span class="hap hap--uyari">Tarihsel</span></>}</td>
-                <td class="n sayi">{r.yaz(tr.v)}</td>
-                <td class="n sayi">{r.yaz(r.sira.medyan)}</td>
-                <td class="kucuk-h">{r.sira.toplam} ülke içinde {r.sira.sira}.</td>
+                <td class="kucuk-h">{eski ? `Türkiye son: ${donemAdi(r.trSon)}` : donemAdi(r.sira.donem)}{!eski && r.trSon !== r.sira.donem && <><br />Türkiye son: {donemAdi(r.trSon)}</>}</td>
+                <td class="n sayi">{r.yaz(eski ? r.trSonDeger : tr.v)}</td>
+                <td class="n sayi">{eski ? "—" : r.yaz(r.sira.medyan)}</td>
+                <td class="kucuk-h">{eski ? <><span class="hap hap--uyari">Güncel emsal verisi yetersiz</span><br /><a href={`/karsilastir#g=${r.href.split("/").at(-1)}&d=${r.sira.donem}`}>{donemAdi(r.sira.donem)} tarihsel sıralaması</a></> : `${r.sira.toplam} ülke içinde ${r.sira.sira}.`}</td>
                 <td class="kucuk-h">{kisa(r.kaynak)}</td>
               </tr>
             ); })}
@@ -114,7 +114,8 @@ const jsonld = {
   .g-eylem-d:hover { background: var(--metin); color: var(--bg); }
   .k-eylem { display: flex; flex-wrap: wrap; gap: .5rem; }
   .k-eylem button, .k-eylem a { font: 600 .78rem/1 var(--mono); padding: .6rem .9rem; min-height: 2.5rem; display: inline-flex; align-items: center; background: none; color: var(--metin); border: 1px solid var(--metin); cursor: pointer; text-decoration: none; }
-  .k-eylem button:hover, .k-eylem a:hover { background: var(--metin); color: var(--bg); }
+  .k-eylem button:hover:not(:disabled), .k-eylem a:hover { background: var(--metin); color: var(--bg); }
+  .k-eylem button:disabled { border-color: var(--cizgi); color: var(--soluk); cursor: default; }
   .k-ozet-tablo { display: grid; gap: .6rem; padding-top: 2rem; }
   .k-ozet-tablo th a { text-decoration: none; font-weight: 600; }
   .kucuk-h { font-size: .82rem; color: var(--soluk); }
