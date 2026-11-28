@@ -12,12 +12,14 @@
   document.addEventListener("DOMContentLoaded", function () {
     var b = document.getElementById("tema-dugme");
     if (b) {
-      var AD = { auto: "Sistem", light: "Açık", dark: "Koyu" }, SIRA = ["auto", "light", "dark"];
+      var ing = kok.lang === "en";
+      var AD = ing ? { auto: "System", light: "Light", dark: "Dark" } : { auto: "Sistem", light: "Açık", dark: "Koyu" };
+      var SIRA = ["auto", "light", "dark"];
       var simdi = function () { return kok.getAttribute("data-theme") || "auto"; };
       var yaz = function () {
         var t = simdi();
         b.querySelector(".tema-ad").textContent = AD[t];
-        b.setAttribute("aria-label", "Tema: " + AD[t] + ". Değiştirmek için basın");
+        b.setAttribute("aria-label", ing ? "Theme: " + AD[t] + ". Press to change theme" : "Tema: " + AD[t] + ". Değiştirmek için basın");
         b.setAttribute("data-tema", t);
       };
       b.addEventListener("click", function () {

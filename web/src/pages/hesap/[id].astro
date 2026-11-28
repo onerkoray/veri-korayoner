@@ -1,0 +1,51 @@
+---
+import Taban from "../../layouts/Taban.astro";
+import SeriGrafik from "../../components/SeriGrafik.astro";
+import { ekHesaplar } from "../../lib/turetilmis";
+import { deger, dolu, siklikAdi, TEMA } from "../../lib/veri";
+import { donemAdi } from "../../lib/bicim";
+
+export function getStaticPaths() {
+  return ekHesaplar().map((h) => ({ params: { id: h.id }, props: { h } }));
+}
+const { h } = Astro.props;
+const s = h.seri, d = dolu(s), son = d.at(-1)!;
+const yol = `/hesap/${h.id}`;
+const aciklama = `${h.baslik}. ${donemAdi(son.donem)} döneminde ${deger(s, son.deger)}. ${h.formul}`;
+---
+<Taban baslik={`${h.baslik} | Türkiye Verisi`} aciklama={aciklama} yol={yol}>
+  <article class="sar hesap">
+    <nav aria-label="Konum"><a href="/temalar">Veri konuları</a> › <a href={`/tema/${s.tema}`}>{TEMA[s.tema]}</a></nav>
+    <header>
+      <p class="etiket">Bu sitenin hesabı · {siklikAdi(s.siklik)} · {s.kaynak.kurum}</p>
+      <h1>{h.baslik}</h1>
+      <p class="son sayi">{deger(s, son.deger)} <small>{donemAdi(son.donem)}</small></p>
+    </header>
+    <SeriGrafik seri={s}>{h.formul} Kaynak: {s.kaynak.kurum}.</SeriGrafik>
+    <section>
+      <h2>Hesap ve veri kapsamı</h2>
+      <p>{h.yontem}</p>
+      <p>Hesap {donemAdi(d[0].donem)} ile {donemAdi(son.donem)} arasındaki {d.length} gözlemi kapsıyor. Sonuç kaynak verilerle birlikte yeniden hesaplanır.</p>
+      <ul>{h.girdiler.map((g) => <li><a href={`/gosterge/${g.id}`}>{g.baslik}</a> <small>· {g.kaynak_kod}</small></li>)}</ul>
+      <p><a href={s.kaynak.lisans_kanit ?? "/kaynaklar"}>Kaynağın yeniden kullanım koşulları</a></p>
+    </section>
+    <details class="veriler">
+      <summary>Gözlem tablosu ({d.length})</summary>
+      <div class="kaydir" tabindex="0" role="region" aria-label="Hesaplanmış gözlemler"><table>
+        <thead><tr><th scope="col">Dönem</th><th scope="col">Değer</th></tr></thead>
+        <tbody>{[...d].reverse().map((g) => <tr><th scope="row">{donemAdi(g.donem)}</th><td class="sayi">{deger(s, g.deger)}</td></tr>)}</tbody>
+      </table></div>
+    </details>
+  </article>
+</Taban>
+<style>
+  .hesap { padding-top: 1.4rem; }
+  nav, small { color: var(--soluk); font-size: .85rem; }
+  header { display: grid; gap: .65rem; margin-top: 1rem; }
+  .son { margin: 0; font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; }
+  section { max-width: 76ch; }
+  section h2 { font-size: 1.15rem; }
+  .veriler { max-width: 48rem; margin-top: 1.4rem; }
+  summary { cursor: pointer; padding: .7rem 0; }
+  .veriler .kaydir { max-height: 32rem; overflow: auto; }
+</style>

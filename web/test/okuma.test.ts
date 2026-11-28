@@ -1,6 +1,7 @@
 // node --test test/  (Node ≥ 22.18 tür ayıklamasıyla .ts dosyasını doğrudan koşar)
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { ayniDonemFarki, ortalamadanSapma } from "../src/lib/turetilmis.ts";
 import { ek, donemAdi, konum, oku, sirala, siraCumlesi, reelFaiz, birYilOnce, seri_yon, type Nokta } from "../src/lib/okuma.ts";
 
 const yuzde = (v: number) => "%" + v.toLocaleString("tr-TR", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -119,4 +120,18 @@ test("yıllık değişim: oranda puan, düzeyde yüzde, eşi yoksa yok", () => {
   assert.deepEqual(yillikDegisimler(yil([6, 5]), "yillik", "ay").get("2001"), { fark: -1, ek: "ay" });
   assert.equal(yillikDegisimler([{ donem: "2025-01-02", v: 1 }], "gunluk", "USD").size, 0);
   assert.deepEqual(yillikDegisimler([{ donem: "2024-Q2", v: 4 }, { donem: "2025-Q2", v: 6 }], "ceyreklik", "endeks").get("2025-Q2"), { fark: 50, ek: "%" });
+});
+test("tasarruf ve yatırım hesabı yalnız aynı dönemin gözlemlerini eşleştirir", () => {
+  assert.deepEqual(ayniDonemFarki(
+    [{ donem: "2022", v: 27.5 }, { donem: "2023", v: 25 }],
+    [{ donem: "2021", v: 23 }, { donem: "2022", v: 28.5 }],
+  ), [{ donem: "2022", v: -1 }]);
+});
+
+test("REK referans penceresi cari ayı almadan ilerler ve boş ayda yeniden başlar", () => {
+  const d = [
+    { donem: "2021-11", v: 40 }, { donem: "2021-12", v: 60 }, { donem: "2022-01", v: 100 },
+    { donem: "2022-03", v: 90 }, { donem: "2022-04", v: 110 }, { donem: "2022-05", v: 50 },
+  ];
+  assert.deepEqual(ortalamadanSapma(d, 2), [{ donem: "2022-01", v: 100 }, { donem: "2022-05", v: -50 }]);
 });

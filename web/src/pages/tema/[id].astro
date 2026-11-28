@@ -1,0 +1,47 @@
+---
+import Taban from "../../layouts/Taban.astro";
+import { temalar, ilgiliYazilar } from "../../lib/temalar";
+import { son, deger, siklikAdi } from "../../lib/veri";
+import { donemAdi } from "../../lib/okuma";
+import { ekHesaplar, reelPaket } from "../../lib/turetilmis";
+
+export function getStaticPaths() {
+  return temalar().map((tema) => ({ params: { id: tema.id }, props: { tema } }));
+}
+const { tema } = Astro.props as { tema: ReturnType<typeof temalar>[number] };
+const yol = `/tema/${tema.id}`;
+const yazilar = [...new Map(tema.seriler.flatMap((s) => ilgiliYazilar(s.id)).map((y) => [y.href, y])).values()];
+const hesaplar = ekHesaplar().filter((h) => h.seri.tema === tema.id).map((h) => ({ id: h.id, baslik: h.baslik }));
+if (tema.id === "para-politikasi" && reelPaket()) hesaplar.unshift({ id: "reel-politika-faizi", baslik: "Reel politika faizi" });
+const jsonld = {
+  "@context": "https://schema.org", "@type": "CollectionPage", name: tema.ad, description: tema.baglam,
+  url: new URL(yol, Astro.site).href, inLanguage: "tr",
+  mainEntity: { "@type": "ItemList", itemListElement: tema.seriler.map((s, i) => ({
+    "@type": "ListItem", position: i + 1, name: s.baslik, url: new URL(`/gosterge/${s.id}`, Astro.site).href,
+  })) },
+};
+---
+<Taban baslik={`${tema.ad} göstergeleri | Türkiye Verisi`} aciklama={tema.baglam} yol={yol} jsonld={jsonld}>
+  <article class="sar metin">
+    <nav aria-label="Konum"><a href="/">Panorama</a> › <a href="/temalar">Veri konuları</a></nav>
+    <h1>{tema.ad}</h1>
+    <p class="ozet">{tema.baglam}</p>
+    {hesaplar.length > 0 && <section><h2>Hesaplanan göstergeler</h2><ul>{hesaplar.map((h) => <li><a href={`/hesap/${h.id}`}>{h.baslik}</a></li>)}</ul></section>}
+    <div class="kaydir" role="region" aria-label="Göstergeler" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Gösterge</th><th scope="col">Son dönem</th><th scope="col" class="n">Değer</th><th scope="col">Kaynak ve sıklık</th></tr></thead>
+        <tbody>{tema.seriler.map((s) => { const g = son(s); return (
+          <tr><th scope="row"><a href={`/gosterge/${s.id}`}>{s.baslik}</a></th><td>{g ? donemAdi(g.donem) : "—"}</td>
+            <td class="n sayi">{deger(s, g?.deger ?? null)}</td><td>{s.kaynak.kurum} · {siklikAdi(s.siklik)}</td></tr>
+        ); })}</tbody>
+      </table>
+    </div>
+    {yazilar.length > 0 && <section><h2>İlgili analizler ve hesaplayıcılar</h2><ul>{yazilar.map((y) => <li><a href={y.href}>{y.ad}</a></li>)}</ul></section>}
+  </article>
+</Taban>
+<style>
+  .metin { padding-block: 1.6rem 1rem; display: grid; gap: 1rem; }
+  nav { color: var(--soluk); font-size: .85rem; }
+  h2 { font-size: 1.1rem; }
+  ul { padding-inline-start: 1.2rem; }
+</style>

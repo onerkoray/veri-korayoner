@@ -1,0 +1,111 @@
+---
+import "../styles/secim.css";
+---
+<button type="button" id="hizli-ara-ac" class="secim-eylem" aria-haspopup="dialog" aria-controls="hizli-ara" hidden>Ara <kbd aria-hidden="true">/</kbd></button>
+<dialog id="hizli-ara" aria-labelledby="hizli-ara-baslik">
+  <div class="hizli-bas">
+    <h2 id="hizli-ara-baslik">Gösterge ara</h2>
+    <button class="secim-eylem" type="button" id="hizli-ara-kapat">Kapat</button>
+  </div>
+  <label class="gizli" for="hizli-ara-sorgu">Gösterge, kurum veya seri kodu</label>
+  <input id="hizli-ara-sorgu" class="secim-girdi" type="search" placeholder="Örn. politika faizi, Gini veya OECD" autocomplete="off" />
+  <p id="hizli-ara-durum" role="status"></p>
+  <ol id="hizli-ara-sonuc"></ol>
+  <a href="/temalar">Bütün veri konuları →</a>
+</dialog>
+<script>
+  import { eslesir, ortakSiklik } from "../lib/gezgin-cekirdek";
+
+  interface Sonuc { id: string; ad: string; kurum: string; tema: string; siklik: string; arama: string; gezgin: boolean; emsal: boolean }
+  const ac = document.querySelector<HTMLButtonElement>("#hizli-ara-ac")!;
+  const pencere = document.querySelector<HTMLDialogElement>("#hizli-ara")!;
+  const girdi = document.querySelector<HTMLInputElement>("#hizli-ara-sorgu")!;
+  const sonuc = document.querySelector<HTMLOListElement>("#hizli-ara-sonuc")!;
+  const durum = document.querySelector<HTMLParagraphElement>("#hizli-ara-durum")!;
+  let katalog: Sonuc[] | undefined;
+  let bekliyor = false;
+
+  const bag = (href: string, metin: string) => Object.assign(document.createElement("a"), { href, textContent: metin });
+  const goster = () => {
+    if (!katalog) return;
+    const q = girdi.value.trim();
+    const uyumlu = katalog.filter((s) => eslesir(`${s.ad} ${s.id} ${s.kurum} ${s.tema} ${s.arama}`, q));
+    sonuc.replaceChildren(...uyumlu.slice(0, 12).map((s) => {
+      const satir = document.createElement("li");
+      const bas = bag(`/gosterge/${s.id}`, s.ad);
+      const bilgi = Object.assign(document.createElement("small"), { textContent: `${s.kurum} · ${s.tema}` });
+      const eylem = Object.assign(document.createElement("div"), { className: "hizli-baglar" });
+      if (s.gezgin) {
+        const siklik = ortakSiklik([s.siklik]);
+        const gezgin = bag(`/gezgin#g=${s.id}${siklik === "aylik" ? "" : `&s=${siklik}`}`, "Gezginde aç");
+        gezgin.setAttribute("aria-label", `${s.ad}: Gezginde aç`);
+        eylem.append(gezgin);
+      }
+      if (s.emsal) {
+        const emsal = bag(`/karsilastir#g=${s.id}`, "Karşılaştır");
+        emsal.setAttribute("aria-label", `${s.ad}: Karşılaştır`);
+        eylem.append(emsal);
+      }
+      satir.append(bas, bilgi, eylem);
+      return satir;
+    }));
+    durum.textContent = uyumlu.length ? (uyumlu.length > 12 ? `${uyumlu.length} eşleşme · İlk 12 sonuç` : `${uyumlu.length} eşleşme`) : "Eşleşen gösterge yok.";
+  };
+
+  async function acVeYukle() {
+    if (!pencere.open) pencere.showModal();
+    girdi.focus();
+    if (katalog) { goster(); return; }
+    if (bekliyor) return;
+    bekliyor = true;
+    durum.textContent = "Gösterge kataloğu yükleniyor…";
+    try {
+      const yanit = await fetch("/gosterge-arama.json", { credentials: "omit", redirect: "error", signal: AbortSignal.timeout(8000) });
+      if (!yanit.ok) throw new Error("Katalog alınamadı");
+      katalog = await yanit.json();
+      goster();
+    } catch {
+      durum.textContent = "Katalog yüklenemedi. Yeniden açarak tekrar deneyebilir veya veri konularına geçebilirsiniz.";
+    } finally {
+      bekliyor = false;
+    }
+  }
+  ac.hidden = false;
+  ac.addEventListener("click", acVeYukle);
+  document.querySelector("#hizli-ara-kapat")!.addEventListener("click", () => pencere.close());
+  pencere.addEventListener("close", () => ac.focus());
+  girdi.addEventListener("input", goster);
+  pencere.addEventListener("keydown", (e) => {
+    const baglar = [...sonuc.querySelectorAll<HTMLAnchorElement>("li > a")];
+    if (!baglar.length || e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = baglar.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === "Enter" && e.target === girdi) { e.preventDefault(); baglar[0].click(); }
+    if (e.key === "ArrowDown" && (e.target === girdi || i >= 0)) {
+      e.preventDefault(); baglar[Math.min(i + 1, baglar.length - 1)].focus();
+    }
+    if (e.key === "ArrowUp" && i >= 0) {
+      e.preventDefault(); (baglar[i - 1] ?? girdi).focus();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || e.shiftKey || pencere.open ||
+      (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable]"))) return;
+    if ((e.key === "/" && !e.ctrlKey && !e.metaKey) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
+      e.preventDefault(); void acVeYukle();
+    }
+  });
+</script>
+<style>
+  #hizli-ara-ac[hidden] { display: none; }
+  #hizli-ara-ac kbd { padding-inline: .25rem; margin-inline-start: .12rem; border: 1px solid var(--cizgi); }
+  @media (max-width: 40rem) { #hizli-ara-ac kbd { display: none; } }
+  dialog { width: min(42rem, calc(100vw - 2rem)); max-height: min(82vh, 47rem); border: 1px solid var(--cizgi);
+    border-radius: .45rem; padding: 1rem; background: var(--yuzey); color: var(--metin); box-shadow: 0 12px 36px #0003; }
+  dialog::backdrop { background: #0b1220a6; }
+  .hizli-bas { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .75rem; }
+  #hizli-ara-durum { color: var(--soluk); margin: .5rem 0; font-size: .82rem; min-height: 1.2em; }
+  #hizli-ara-sonuc { padding: 0; margin: 0 0 .75rem; list-style: none; max-height: 43vh; overflow: auto; }
+  #hizli-ara-sonuc :global(li) { padding: .5rem .35rem; border-top: 1px solid var(--cizgi); }
+  #hizli-ara-sonuc :global(small) { display: block; color: var(--soluk); }
+  #hizli-ara-sonuc :global(.hizli-baglar) { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .8rem; }
+</style>

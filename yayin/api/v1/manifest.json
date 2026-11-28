@@ -1,5 +1,5 @@
 {
- "release_id": "ea6d98edd2d77d6f303c3dbac2e1608785037f15f5571e53e5a209ce5808795c",
+ "release_id": "4822d1019e6320686b7d0f70a5047cc40af9b1fa726491061603fa03f07a15e4",
  "series_count": 67,
  "observation_count": 8008,
  "files": [
@@ -261,7 +261,7 @@
   {
    "path": "kaynaklar.json",
    "bytes": 6756,
-   "sha256": "a42fdf01956d711f24bcd78d6c63f44f8035f5223f77afd7c4220b1ceeaf30ad"
+   "sha256": "822e2d08cd47a9e97dd29a803accf7ff1443ae4ae52e7a0909f4af019d38f3a3"
   },
   {
    "path": "panel/aylik.csv",
@@ -970,10 +970,10 @@
   },
   {
    "path": "seriler.json",
-   "bytes": 60775,
-   "sha256": "0c75f077fd66525e6690c91b73ee8cf53e198710f0fd18d8e7bcee93815070e6"
+   "bytes": 60788,
+   "sha256": "c34335a7b40ee825a9dca055580c7e902311972135df1ce945cc54941859e22b"
   }
  ],
- "generated_at": "2026-11-27T15:13:38.743540+00:00",
- "build_id": "46022514627"
+ "generated_at": "2026-11-28T20:22:10.611033+00:00",
+ "build_id": "4822d1019e6320686b7d0f70a5047cc40af9b1fa726491061603fa03f07a15e4"
 }

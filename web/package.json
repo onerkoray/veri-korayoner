@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@observablehq/plot": "0.6.18",
-    "astro": "7.4.11"
+    "astro": "7.4.11",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0"

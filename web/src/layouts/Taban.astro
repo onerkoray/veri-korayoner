@@ -2,11 +2,14 @@
 import "../styles/taban.css";
 import "../styles/veri-tablo.css";
 import { durum, tarih } from "../lib/veri";
-interface Props { baslik: string; aciklama: string; yol: string; jsonld?: object }
-const { baslik, aciklama, yol, jsonld } = Astro.props;
+import GostergeArama from "../components/GostergeArama.astro";
+interface Props { baslik: string; aciklama: string; yol: string; jsonld?: object; dil?: "tr" | "en"; ogGorsel?: string }
+const { baslik, aciklama, yol, jsonld, dil = "tr", ogGorsel } = Astro.props;
+const ing = dil === "en";
 import manifest from "../../../yayin/api/v1/manifest.json";
 const kanonik = new URL(yol, Astro.site).href;
-const menu = [["/", "Panorama"], ["/gezgin", "Veri gezgini"], ["/karsilastir", "Karşılaştır"], ["/kaynaklar", "Kaynaklar"], ["/api", "API"], ["/yontem", "Yöntem"], ["/koray-oner", "Koray Öner"]];
+const menu = ing ? [["/en", "Data guide"], ["/", "Dashboard (TR)"], ["/gezgin", "Explorer (TR)"], ["/api", "API"], ["/koray-oner", "Koray Öner"]]
+  : [["/", "Panorama"], ["/gezgin", "Veri gezgini"], ["/karsilastir", "Karşılaştır"], ["/kaynaklar", "Kaynaklar"], ["/api", "API"], ["/yontem", "Yöntem"], ["/koray-oner", "Koray Öner"]];
 const etkin = (h: string) => (h === "/" ? yol === "/" : yol.startsWith(h));
 // Veri durumu derlemede durum.json'dan (site her veri commit'inde yeniden derlenir).
 const d = durum();
@@ -20,7 +23,7 @@ const durumBasligi = [
 const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
 ---
 <!doctype html>
-<html lang="tr">
+<html lang={dil}>
 <head>
   <meta charset="utf-8">
   <meta name="veri-release" content={manifest.release_id}>
@@ -35,7 +38,15 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <meta property="og:title" content={baslik}>
   <meta property="og:description" content={aciklama}>
   <meta property="og:url" content={kanonik}>
-  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale" content={ing ? "en_US" : "tr_TR"}>
+  {ogGorsel && <>
+    <meta property="og:image" content={new URL(ogGorsel, Astro.site).href}>
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={baslik}>
+    <meta name="twitter:card" content="summary_large_image">
+  </>}
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
   <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
@@ -46,26 +57,27 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
 </head>
 <body>
-  <a class="atla" href="#ana">İçeriğe geç</a>
+  <a class="atla" href="#ana">{ing ? "Skip to content" : "İçeriğe geç"}</a>
   <header class="ust">
     <div class="sar ust-ic">
-      <a class="marka" href="/" aria-label="Türkiye Verisi ana sayfa">
+      <a class="marka" href={ing ? "/en" : "/"} aria-label={ing ? "Türkiye Verisi data guide" : "Türkiye Verisi ana sayfa"}>
         <img class="marka-isaret" src="/favicon.svg" width="32" height="32" alt="">
         <span>Türkiye <span class="marka-vurgu">Verisi</span></span>
       </a>
       <div class="ust-arac">
-        {d && (
+        {d && !ing && (
           <a class="ust-durum" href="/kaynaklar#s-baslik" title={durumBasligi}>
             <span class:list={["nokta", sorun ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>
             <span>Veri {kisaTarih}{sorun > 0 && <span class="ust-sorun"> · {sorun} uyarı</span>}</span>
           </a>
         )}
-        <button type="button" id="tema-dugme" class="tema-dugme" aria-label="Tema: Sistem. Değiştirmek için basın">
+        {!ing && <GostergeArama />}
+        <button type="button" id="tema-dugme" class="tema-dugme" aria-label={ing ? "Theme: System. Press to change theme" : "Tema: Sistem. Değiştirmek için basın"}>
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" /></svg>
-          <span class="tema-ad">Sistem</span>
+          <span class="tema-ad">{ing ? "System" : "Sistem"}</span>
         </button>
       </div>
-      <nav aria-label="Birincil">
+      <nav aria-label={ing ? "Primary" : "Birincil"}>
         <ul>{menu.map(([h, a]) => <li><a href={h} aria-current={etkin(h) ? "page" : undefined}>{a}</a></li>)}</ul>
       </nav>
     </div>
@@ -74,15 +86,17 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <footer class="alt">
     <div class="sar alt-ic">
       <div class="alt-baglantilar">
-        <p>Hazırlayan <a href="/koray-oner">Koray Öner</a></p>
-        <ul aria-label="Site bağlantıları">
+        <p>{ing ? "Maintained by" : "Hazırlayan"} <a href="/koray-oner">Koray Öner</a></p>
+        <ul aria-label={ing ? "Site links" : "Site bağlantıları"}>
           <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
-          <li><a href="https://github.com/onerkoray/veri-korayoner">Kaynak kod</a></li>
-          <li><a href="/feed.xml">Veri değişiklikleri (RSS)</a></li>
-          <li><a href="/gizlilik">Gizlilik ve KVKK</a></li>
+          <li><a href="https://github.com/onerkoray/veri-korayoner">{ing ? "Source code" : "Kaynak kod"}</a></li>
+          <li><a href="/feed.xml">{ing ? "Data updates (RSS)" : "Veri değişiklikleri (RSS)"}</a></li>
+          <li><a href="/temalar">{ing ? "Topics (TR)" : "Veri konuları"}</a></li>
+          <li><a href="/gizlilik">{ing ? "Privacy (TR)" : "Gizlilik ve KVKK"}</a></li>
+          <li>{ing ? <a href="/" lang="tr">Türkçe</a> : <a href="/en" lang="en">English</a>}</li>
         </ul>
       </div>
-      <p>Kurumlardan bağımsızdır; resmî kurum sitesi değildir. Her seri kendi kaynağının lisansıyla yayımlanır; kullanırken asıl kaynağa atıf yapın. Yatırım tavsiyesi değildir.</p>
+      <p>{ing ? "An independent project. Each series is subject to its source licence. Cite the original provider when reusing data." : "Kurumlardan bağımsızdır; resmî kurum sitesi değildir. Her seri kendi kaynağının lisansıyla yayımlanır; kullanırken asıl kaynağa atıf yapın. Yatırım tavsiyesi değildir."}</p>
     </div>
   </footer>
   <script>

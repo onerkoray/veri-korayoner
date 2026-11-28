@@ -1,0 +1,39 @@
+---
+import "../../styles/taban.css";
+import manifest from "../../../../yayin/api/v1/manifest.json";
+import SeriGrafik from "../../components/SeriGrafik.astro";
+import { asilKaynak, dolu, seriler, type Seri } from "../../lib/veri";
+
+export function getStaticPaths() {
+  return seriler().filter((s) => s.izin.api && s.izin.indirme && dolu(s).length)
+    .map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Seri };
+const adres = new URL(`/gosterge/${s.id}`, Astro.site).href;
+const asil = asilKaynak(s);
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="veri-release" content={manifest.release_id}>
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href={adres}>
+  <title>{s.baslik} | Türkiye Verisi</title>
+</head>
+<body>
+  <main aria-label="Türkiye Verisi grafiği">
+    <h1>{s.baslik}</h1>
+    <SeriGrafik seri={s}>Kaynak: {s.kaynak.kurum} · {s.kaynak_kod}{asil ? ` · ${asil}` : ""}.</SeriGrafik>
+    <p><a href={adres} target="_blank" rel="noopener noreferrer">Türkiye Verisi · Gösterge, tablo ve lisans ↗</a></p>
+  </main>
+</body>
+</html>
+<style>
+  main { padding: .85rem; }
+  h1 { font-size: clamp(1.1rem, 4vw, 1.55rem); }
+  p { font-size: .8rem; margin: 0; }
+  main :global(figure.grafik) { margin: .55rem 0; padding: .65rem; }
+</style>

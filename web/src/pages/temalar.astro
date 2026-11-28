@@ -1,0 +1,19 @@
+---
+import Taban from "../layouts/Taban.astro";
+import { temalar } from "../lib/temalar";
+const liste = temalar();
+---
+<Taban baslik="Türkiye veri konuları | Türkiye Verisi" aciklama="Enflasyon, büyüme, işgücü, kamu maliyesi ve diğer temalara göre Türkiye göstergelerini keşfedin." yol="/temalar">
+  <article class="sar metin">
+    <h1>Veri konuları</h1>
+    <ul class="tema-dizini">
+      {liste.map((t) => <li><h2><a href={`/tema/${t.id}`}>{t.ad}</a></h2><p>{t.baglam}</p><span>{t.seriler.length} gösterge</span></li>)}
+    </ul>
+  </article>
+</Taban>
+<style>
+  .tema-dizini { list-style: none; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .tema-dizini li { padding: 1rem; border: 1px solid var(--cizgi); background: var(--yuzey); }
+  .tema-dizini h2 { margin: 0; font-size: 1.15rem; }
+  .tema-dizini span { font: .8rem var(--mono); color: var(--soluk); }
+</style>

@@ -427,11 +427,12 @@ test.describe("Konum şeridi ve grafik hareketi", () => {
     // Gözlem tablosu kendi kutusunda kayar; kutunun üstü okuma çizgisinin biraz üstüne gelsin.
     await page.evaluate(() => { const k = document.querySelector(".gozlem-kutu")!; scrollTo(0, k.getBoundingClientRect().top + scrollY - innerHeight * 0.3); });
     await expect(serit).toHaveClass(/konum--acik/);
-    await expect(serit.locator(".konum-sira")).toHaveText("07/07");
+    await expect(serit.locator(".konum-sira")).toHaveText("08/08");
     await expect(serit.locator(".konum-baslik")).toHaveText("Gözlemler");
     await expect(serit.locator(".konum-satir")).toHaveText(/ · \d{4}-\d{2}/);
     await serit.locator(".konum-ad").click();
-    await expect(page.locator("#konum-liste li")).toHaveCount(7);
+    await expect(page.locator("#konum-liste li")).toHaveCount(8);
+    await expect(page.locator("#konum-liste").getByRole("button", { name: /İlgili analizler ve hesaplayıcılar/ })).toBeVisible();
     await page.locator("#konum-liste button", { hasText: "Emsallerle" }).click();
     await expect(serit.locator(".konum-baslik")).toHaveText("Emsallerle");
     await serit.locator(".konum-ust").click();

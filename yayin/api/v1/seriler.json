@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-11-27T15:10:55.045217Z",
+ "uretildi": "2026-11-28T20:22:08.985038Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -141,7 +141,7 @@
     "indirme": true,
     "api": true
    },
-   "baglam": "Mal, hizmet, gelir ve transfer akımlarının dengesi. Muhasebe özdeşliği gereği yurt içi tasarruf ile yatırım arasındaki farka eşittir; açık, dış finansman ihtiyacı demektir.",
+   "baglam": "Mal, hizmet, birincil ve ikincil gelir akımlarının dengesi. Ulusal hesaplarda millî tasarruf ile yatırım arasındaki farkla ilişkilidir. Açık, ekonominin dış finansman ihtiyacını gösterir.",
    "not": null,
    "iliskili": [
     "wb-ny-gds-totl-zs-tur",

@@ -1,13 +1,15 @@
 ---
 import Taban from "../../layouts/Taban.astro";
 import SeriGrafik from "../../components/SeriGrafik.astro";
+import Atif from "../../components/Atif.astro";
 import EmsalGrafik from "../../components/EmsalGrafik.astro";
 import Serit from "../../components/Serit.astro";
-import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, type Seri } from "../../lib/veri";
+import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, asilKaynak, type Seri } from "../../lib/veri";
 import { oku, sirala, siraCumlesi, donemAdi, zaman, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
 import { SECIM_AZAMI } from "../../lib/gezgin-cekirdek";
 import { KATALOG } from "../../lib/katalog-kimligi";
+import { ilgiliYazilar } from "../../lib/temalar";
 
 export function getStaticPaths() {
   return seriler().map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -22,7 +24,7 @@ const sira = emN ? sirala(noktalar(s), emN) : null;
 const yol = `/gosterge/${s.id}`;
 const api = s.izin.api ? `/api/v1/seri/${s.id}.json` : null;
 const csv = s.izin.indirme ? `/api/v1/seri/${s.id}.csv` : null;
-const asil = (s.kaynak_not ?? "").split(/[;\n]/)[0].replace(/,?\s*uri:.*$/, "").trim() || null;
+const asil = asilKaynak(s);
 const [akis, anahtar] = s.kaynak_kod.split("/");
 const kaynakAdresi = ({
   world_bank: `https://data.worldbank.org/indicator/${s.kaynak_kod}?locations=TR`,
@@ -62,6 +64,8 @@ const birlikteAdres = birlikte.length > 1 ? `/gezgin#g=${birlikte.map((x) => x.i
 const kanonik = new URL(yol, Astro.site).href;
 const isoDonem = (p: string) => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(p) ? p : new Date(zaman(p)).toISOString().slice(0, 10);
 const tema = TEMA[s.tema] ?? s.tema;
+const temaYolu = `/tema/${s.tema}`;
+const yazilar = ilgiliYazilar(s.id);
 const model = degerTuru(s);
 const sonBilgi = sn ? `${donemAdi(sn.donem)}: ${deger(s, sn.deger)}${model ? ` (${model.toLocaleLowerCase("tr")})` : ""}. ` : "";
 const aciklama = `${s.baslik}. ${sonBilgi}${s.kaynak.kurum} kaynaklı ${siklikAdi(s.siklik).toLocaleLowerCase("tr")} seri. Grafik ve tablo${csv ? ", CSV" : ""}${api ? ", JSON" : ""}.`;
@@ -88,14 +92,14 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "Panorama", item: new URL("/", Astro.site).href },
-    { "@type": "ListItem", position: 2, name: "Gösterge kataloğu", item: KATALOG.url },
+    { "@type": "ListItem", position: 2, name: tema, item: new URL(temaYolu, Astro.site).href },
     { "@type": "ListItem", position: 3, name: s.baslik, item: kanonik },
   ],
 }] };
 ---
-<Taban baslik={baslik} aciklama={aciklama} yol={yol} jsonld={jsonld}>
+<Taban baslik={baslik} aciklama={aciklama} yol={yol} jsonld={jsonld} ogGorsel={s.izin.indirme && sn ? `/kart/${s.id}.png` : undefined}>
   <article class="sar">
-    <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › <a href="/#gostergeler">Gösterge kataloğu</a> <span>· {tema}</span></nav>
+    <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › <a href={temaYolu}>{tema}</a></nav>
     <header class="bas">
       <p class="etiket">{s.kaynak.kurum} · {s.kaynak_kod} · {siklikAdi(s.siklik)}</p>
       <h1>{s.baslik}</h1>
@@ -148,7 +152,13 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       </section>
     )}
 
-    <SeriGrafik seri={s}>Kaynak: {s.kaynak.kurum}, <a href={kaynakAdresi}>{s.kaynak_kod}</a>. Değerler kaynağın yayımladığı hâliyle.</SeriGrafik>
+    <SeriGrafik seri={s} disari={s.izin.indirme ? { kaynak: `Kaynak: ${s.kaynak.kurum}, ${s.kaynak_kod}${asil ? `. Asıl kaynak: ${asil}` : ""}`, adres: new URL(kanonik).host + yol } : undefined}>Kaynak: {s.kaynak.kurum}, <a href={kaynakAdresi}>{s.kaynak_kod}</a>. Değerler kaynağın yayımladığı hâliyle.</SeriGrafik>
+    {api && csv && d.length > 0 && <details class="gom">
+      <summary>Grafiği sitenize gömün</summary>
+      <label><span>HTML kodu</span><textarea readonly rows="3">{`<iframe src="${new URL(`/embed/${s.id}`, Astro.site).href}" title="${s.baslik.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")}" width="100%" height="520" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>`}</textarea></label>
+      <p><a href={`/embed/${s.id}`}>Gömülü görünümü aç</a> · Kaynak ve lisans bilgisi grafikte yer alır.</p>
+    </details>}
+    {yazilar.length > 0 && <section class="baglam"><h2>İlgili analizler ve hesaplayıcılar</h2><ul>{yazilar.map((y) => <li><a href={y.href}>{y.ad}</a></li>)}</ul></section>}
 
     {sira && emN && (
       <section class="emsal" aria-labelledby="em">
@@ -196,6 +206,7 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
           <div><dt>Atıf</dt><dd>{s.kaynak.atif_zorunlu ? `Zorunlu: "${s.kaynak.kurum}, ${s.kaynak_kod}${asil ? "; asıl kaynak: " + asil : ""}"` : "İsteğe bağlı"}</dd></div>
         </dl>
         {(s.kaynak.kosullar ?? []).length > 0 && <ul class="kosul">{s.kaynak.kosullar!.map((k) => <li>{k}</li>)}</ul>}
+        <Atif seri={s} adres={kanonik} asil={asil} />
         {api ? (
           <ul class="indir">
             <li><a href={api}>JSON</a></li>
@@ -243,6 +254,11 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   </article>
 </Taban>
 <style>
+  .gom summary { cursor: pointer; font-weight: 650; }
+  .gom { border: 1px solid var(--cizgi); padding: .75rem 1rem; margin: 1rem 0; }
+  .gom label { display: grid; gap: .3rem; margin-top: .55rem; }
+  .gom textarea { width: 100%; background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi); padding: .55rem; font: .8rem/1.5 var(--mono); }
+  .gom p { margin-bottom: 0; font-size: .85rem; }
   .iz { padding-top: 1.5rem; font-size: .85rem; color: var(--soluk); }
   /* 306 satırlık tablo sayfanın %78'ini tutuyordu (24 Kasım 2026): kutu içinde kayar, başlık sabit. */
   .gozlem-kutu { max-height: min(70vh, 34rem); max-width: 54rem; }

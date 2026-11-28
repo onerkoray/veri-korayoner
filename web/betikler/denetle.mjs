@@ -81,8 +81,16 @@ const gunluk = join(DIST, "api", "v1", "degisiklikler.json");
 if (existsSync(gunluk)) for (const k of JSON.parse(readFileSync(gunluk, "utf8")).kayitlar) {
   if (!apiIzinli.has(k.seri)) hatalar.push("API izni yok ama günlükte: " + k.seri);
 }
-// Dizine açılış: hiçbir sayfa noindex taşımaz; site haritası her göstergeyi listeler.
-for (const y of sayfalar) if (/<meta name="robots" content="[^"]*noindex/.test(readFileSync(y, "utf8"))) hatalar.push(y.slice(DIST.length + 1) + ": noindex");
+// Gömülen grafikler asıl gösterge sayfasına kanonik bağlanır ve dizine kapalıdır.
+for (const y of sayfalar) {
+  const ad = y.slice(DIST.length + 1), s = readFileSync(y, "utf8");
+  const gomec = /^embed[\\/]([a-z0-9-]+)[\\/]index\.html$/.exec(ad);
+  const noindex = /<meta name="robots" content="[^"]*noindex/.test(s);
+  if (gomec) {
+    if (!noindex || !s.includes(`rel="canonical" href="https://veri.korayoner.dev/gosterge/${gomec[1]}"`)) hatalar.push(ad + ": gömülü sayfa dizin ayarı");
+    if (!katalog.seriler.some((x) => x.id === gomec[1] && x.izin.indirme && x.izin.api)) hatalar.push(ad + ": gömülü grafik için dağıtım izni yok");
+  } else if (noindex) hatalar.push(ad + ": noindex");
+}
 const harita = existsSync(join(DIST, "sitemap.xml")) ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
 if (!harita) hatalar.push("sitemap.xml yok");
 for (const s of katalog.seriler) if (harita && !harita.includes(`/gosterge/${s.id}</loc>`)) hatalar.push("site haritasında yok: " + s.id);

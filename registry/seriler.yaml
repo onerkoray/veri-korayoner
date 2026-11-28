@@ -64,7 +64,7 @@ seriler:
     tema: dis-sektor
     siklik: yillik
     birim: yuzde-gsyh
-    baglam: "Mal, hizmet, gelir ve transfer akımlarının dengesi. Muhasebe özdeşliği gereği yurt içi tasarruf ile yatırım arasındaki farka eşittir; açık, dış finansman ihtiyacı demektir."
+    baglam: "Mal, hizmet, birincil ve ikincil gelir akımlarının dengesi. Ulusal hesaplarda millî tasarruf ile yatırım arasındaki farkla ilişkilidir. Açık, ekonominin dış finansman ihtiyacını gösterir."
     iliskili: [wb-ny-gds-totl-zs-tur, wb-ne-gdi-ftot-zs-tur, wb-dt-dod-dect-gn-zs-tur]
     carpan: 1
     emsal: [BRA, MEX, ZAF, POL, HUN, IND, IDN, CHL, COL]

@@ -3,11 +3,12 @@
 // Saf hesaplar ../lib/gezgin-cekirdek.ts içinde ve test/gezgin.test.ts ile sınanır.
 import * as Plot from "@observablehq/plot";
 import { yaz, donemAdi, n0, n1 } from "../lib/bicim.ts";
+import { medyanSerisi } from "../lib/karsilastir-cekirdek.ts";
 import { uygunMu, ortakSiklik, yilAraligi, kapsam, tarih, zamanAlani, olcek, eslesir, csvMetni, metaveri, olcekUygun, ortakBaz, donustur, sirala, adresParcasi, ORTAK_AZAMI, SECIM_AZAMI,
   seriOzeti, farkIliskisi, donemSirasi, donemSayisi, KORELASYON_ASGARI, type Satir, type Tanim, type Olcek, type Nokta } from "../lib/gezgin-cekirdek.ts";
 
 interface Panel { siklik: string; yontem: string; seriler: Tanim[]; veri: Record<string, Satir[]> }
-interface Durum { g: string[]; s: "aylik" | "ceyreklik" | "yillik"; d: "ort" | "son"; b: number; e: number; p: number; q: number; v: "grafik" | "isi" | "tablo" | "analiz"; o: Olcek }
+interface Durum { g: string[]; s: "aylik" | "ceyreklik" | "yillik"; d: "ort" | "son"; b: number; e: number; p: number; q: number; v: "grafik" | "isi" | "tablo" | "analiz"; o: Olcek; m: boolean }
 
 const SIKLIK: Record<string, string> = { aylik: "aylık", ceyreklik: "çeyreklik", yariyillik: "yarıyıllık", yillik: "yıllık", gunluk: "günlük", haftalik: "haftalık" };
 const BIRIM: Record<string, string> = { yuzde: "yüzde", "yuzde-gsyh": "GSYH'ye oran, %", "yuzde-puan": "yüzde puan", USD: "ABD doları", "PPP-2021-USD": "sabit 2021 uluslararası doları (SAGP)", abonelik: "100 kişi başına hat aboneliği", endeks: "endeks", puan: "puan (0–100)", PPS: "PPS", yil: "yıl", kisi: "kişi", ay: "ay", dogum: "kadın başına doğum" };
@@ -42,6 +43,27 @@ function baslat(form: HTMLFormElement) {
   const altKutu = form.querySelector<HTMLElement>("#g-alt-donem")!;
   const yillar = [...yilSec[0].options].map((o) => Number(o.value));
   const ara = form.querySelector<HTMLInputElement>("#g-ara")!;
+  const paket = form.querySelector<HTMLSelectElement>("#g-paket");
+  const emsalSec = form.querySelector<HTMLInputElement>("#g-emsal")!;
+  const emsalKodlari = new Set(emsalSec.dataset.kodlar?.split(",") ?? []);
+  const emsalOnbellek = new Map<string, Promise<Record<string, Nokta[]>>>();
+  const emsalYukle = (id: string) => {
+    const var_ = emsalOnbellek.get(id);
+    if (var_) return var_;
+    const istek = fetch(`/api/v1/emsal/${id}.json`, { credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<{ id: string; ulkeler: Record<string, { donem: string; deger: string | null }[]> }>;
+      })
+      .then((e) => {
+        if (e.id !== id) throw new Error("Emsal kodu uyuşmuyor");
+        return Object.fromEntries(Object.entries(e.ulkeler).filter(([k]) => k !== "TUR")
+          .map(([k, d]) => [k, d.filter((g) => g.deger != null && Number.isFinite(Number(g.deger))).map((g) => ({ donem: g.donem, v: Number(g.deger) }))]));
+      })
+      .catch((e) => { emsalOnbellek.delete(id); throw e; });
+    emsalOnbellek.set(id, istek);
+    return istek;
+  };
 
   // Başarısız istek önbellekte kalmaz: bir sonraki çizim (ya da "Yeniden dene") yeniden ister.
   const onbellek = new Map<string, Panel>();
@@ -65,7 +87,7 @@ function baslat(form: HTMLFormElement) {
   const ayniKume = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));   // seçim sırası adresi değiştirmesin
   const hashMetni = (d: Durum) => adresParcasi([["g", ayniKume(d.g, VARSAYILAN) ? "" : d.g.join(",") || "none", ""], ["s", d.s, "aylik"], ["d", d.d, "ort"],
     ["b", String(d.b), "2010"], ["e", String(d.e), String(yillar.at(-1))], ["v", d.v, "grafik"], ["o", d.o, "deger"],
-    ["p", String(d.p), "1"], ["q", String(d.q), String(donemSayisi(d.s))]]);
+    ["p", String(d.p), "1"], ["q", String(d.q), String(donemSayisi(d.s))], ["m", d.m ? "1" : "", ""]]);
   const altSinir = (v: number, n: number, varsayilan: number) => Number.isInteger(v) && v >= 1 && v <= n ? v : varsayilan;
   const aralik = (d: Durum): Durum => {
     const n = donemSayisi(d.s), p = altSinir(d.p, n, 1), q = altSinir(d.q, n, n);
@@ -81,7 +103,7 @@ function baslat(form: HTMLFormElement) {
     const b = sayi("b", 2010), e = sayi("e", yillar.at(-1)!);
     return aralik({ g: g.length || gParam === "none" ? g : VARSAYILAN.filter((x) => gecerli.has(x)), s: sec("s", ["aylik", "ceyreklik", "yillik"] as const, "aylik"),
       d: sec("d", ["ort", "son"] as const, "ort"), b: Math.min(b, e), e: Math.max(b, e), v: sec("v", ["grafik", "isi", "tablo", "analiz"] as const, "grafik"),
-      p: Number(h.get("p")), q: Number(h.get("q")), o: sec("o", ["deger", "ortak", "endeks", "fark"] as const, "deger") });
+      p: Number(h.get("p")), q: Number(h.get("q")), o: sec("o", ["deger", "ortak", "endeks", "fark"] as const, "deger"), m: h.get("m") === "1" });
   };
   let durum = oku();
   // Her kullanıcı değişikliği tarayıcı geçmişine yeni kayıt: geri/ileri tuşları görünümler arasında gezer.
@@ -101,6 +123,9 @@ function baslat(form: HTMLFormElement) {
   };
   let yazilanSecim = "";
   const formaYaz = () => {
+    if (paket) paket.value = [...paket.options].find((o) => o.value && ayniKume(o.value.split(","), durum.g))?.value ?? "";
+    emsalSec.checked = durum.m;
+    emsalSec.disabled = durum.v !== "grafik" || durum.o !== "deger";
     gorunumBaslik.textContent = GORUNUM_BASLIK[durum.v];
     const secim = durum.g.join(",");
     if (secim !== yazilanSecim) {
@@ -182,6 +207,17 @@ function baslat(form: HTMLFormElement) {
     const disarida = d.g.filter((id) => !tanim.has(id));
     const satir = Object.fromEntries(secili.map((t) => [t.id, yilAraligi(panel.veri[t.id] ?? [], d.b, d.e, d.s, d.p, d.q)]));
     const dolu = secili.filter((t) => satir[t.id].length), bos = secili.filter((t) => !satir[t.id].length);
+    const emsalSecili = d.m && d.v === "grafik" && d.o === "deger";
+    const emsalTanim = emsalSecili ? dolu.filter((t) => !t.turetilmis && emsalKodlari.has(t.id)) : [];
+    const emsaller = await Promise.allSettled(emsalTanim.map(async (t) => {
+      const ulkeler = await emsalYukle(t.id);
+      const seriler = satir[t.id].filter((r) => r[4]).map((r) => ({ donem: r[0], v: Number(r[1]) }));
+      return [t.id, medyanSerisi(seriler, ulkeler)] as const;
+    }));
+    if (d !== durum) return;
+    const medyanlar = new Map(emsaller.flatMap((e) => e.status === "fulfilled" ? [e.value] : []));
+    const emsalHata = emsaller.some((e) => e.status === "rejected");
+    const emsalVar = [...medyanlar.values()].some((g) => g.length);
     son = { panel, secili: dolu, satir };
     const i = d.d === "ort" ? 1 : 2;
     durumP.textContent = !d.g.length ? "Gösterge seçin."
@@ -189,6 +225,8 @@ function baslat(form: HTMLFormElement) {
         (bos.length ? ` · aralıkta verisi olmayan: ${bos.length}` : "") + (disarida.length ? ` · bu sıklıkta olmayan: ${disarida.length}` : "");
     cikti.replaceChildren();
     delete cikti.dataset.bekle;
+    if (emsalHata) cikti.append(bildirim("Bazı emsal dosyaları yüklenemedi.", dugme("Emsalleri yeniden dene", () => ciz())));
+    if (emsalSecili && !emsalVar && !emsalHata) cikti.append(bildirim("Bu seçimde, kaynak sıklığında karşılaştırılabilir emsal gözlemi yok."));
 
     if (disarida.length) {
       const ortak = ortakSiklik(d.g.map(siklikOf));
@@ -200,7 +238,7 @@ function baslat(form: HTMLFormElement) {
       const model = dolu.filter((t) => t.deger_turu === "model_tahmini");
       if (model.length) cikti.append(bildirim(`Model serileri: ${model.map((t) => t.baslik).join(", ")}. Bu seriler tahmin veya projeksiyon içerebilir.`));
       if (d.v === "grafik" && d.o !== "deger") ortakGrafik(dolu, satir, i, d);
-      else if (d.v === "grafik") grafik(dolu, satir, i, d);
+      else if (d.v === "grafik") grafik(dolu, satir, i, d, medyanlar);
       else if (d.v === "isi") {
         if (d.o !== "deger") cikti.append(bildirim("Yıl × dönem görünümü ölçek dönüşümü kullanmaz; değerler kaynaktaki ölçekte."));
         isi(dolu, satir, i, d);
@@ -332,14 +370,25 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
       : `Kaynaktaki değer (${t.kaynak_kod}).` });
   }
 
-  function grafik(secili: Tanim[], satir: Record<string, Satir[]>, i: 1 | 2, d: Durum) {
+  function grafik(secili: Tanim[], satir: Record<string, Satir[]>, i: 1 | 2, d: Durum,
+    medyanlar = new Map<string, ReturnType<typeof medyanSerisi>>()) {
     const z = zamanAlani(secili.map((t) => satir[t.id]));
     if (!z) return;                                                 // dolu seri yoksa çağrılmaz; yine de geçersiz Date üretme
     const ay = d.s === "ceyreklik" ? (d.p - 1) * 3 : d.p - 1;
     const alan: [Date, Date] = [new Date(Math.min(+z[0], Date.UTC(d.b, ay, 1))), z[1]];
     for (const t of secili) {
       const tuval = el("div", { className: "g-tuval" });
-      cikti.append(el("section", { className: "g-panel" }, baslik(t, satir[t.id], i, d), tuval, not(t, d)));
+      const karsilastirma = medyanlar.get(t.id) ?? [];
+      const medyan = new Map(karsilastirma.map((p) => [p.donem, p]));
+      let emsalParca = 0;
+      const emsalCizgi = karsilastirma.map((g, index) => {
+        if (index && donemSirasi(g.donem, d.s) - donemSirasi(karsilastirma[index - 1].donem, d.s) !== 1) emsalParca++;
+        return { ...g, t: tarih(g.donem), parca: emsalParca };
+      });
+      const aciklama = karsilastirma.length ? el("p", { className: "g-not g-emsal-etiket" },
+        "Kesikli çizgi: emsal medyanı. Türkiye hariç, en az %60 kapsam. ",
+        el("a", { href: `/karsilastir#g=${t.id}`, textContent: "Emsal değerlerini incele" })) : null;
+      cikti.append(el("section", { className: "g-panel" }, baslik(t, satir[t.id], i, d), tuval, not(t, d), ...(aciklama ? [aciklama] : [])));
       let parca = 0;
       const gecerli = satir[t.id].filter((r) => r[i].trim() && Number.isFinite(Number(r[i])));
       const veri = gecerli.map((r, j) => {
@@ -359,12 +408,20 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
         marks: [
           Plot.ruleY([0], { stroke: "var(--soluk)", strokeOpacity: oran ? 0.7 : 0 }),
           Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: "var(--dv-1)", strokeWidth: 1.8 }),
+          ...(emsalCizgi.length ? [
+            Plot.lineY(emsalCizgi, { x: "t", y: "medyan", z: "parca", stroke: "var(--dv-2)", strokeWidth: 2, strokeDasharray: "6 4" }),
+            Plot.dot(emsalCizgi.filter((p, k) => emsalCizgi[k - 1]?.parca !== p.parca && emsalCizgi[k + 1]?.parca !== p.parca),
+              { x: "t", y: "medyan", r: 3, fill: "var(--dv-2)" }),
+          ] : []),
           // Tek gözlemde çizgi görünmez: her noktayı küçük işaretle göster.
           Plot.dot(veri.filter((x) => x.tam && adet.get(x.parca) === 1), { x: "t", y: "v", r: 3.5, fill: "var(--dv-1)" }),
           Plot.dot(veri.filter((x) => !x.tam), { x: "t", y: "v", r: 3.5, fill: "var(--yuzey)", stroke: "var(--dv-1)", strokeWidth: 1.5 }),
           Plot.ruleX(veri, Plot.pointerX({ className: "g-imlec", x: "t", stroke: "var(--soluk)", strokeDasharray: "3 3" })),
           Plot.dot(veri, Plot.pointerX({ className: "g-imlec", x: "t", y: "v", r: 4, fill: "var(--dv-2)" })),
-          Plot.tip(veri, Plot.pointerX({ className: "g-ipucu", x: "t", y: "v", title: (x: { donem: string; v: number; tam: boolean }) => `${donemAdi(x.donem)}\n${yaz(t.birim, x.v)}${x.tam ? "" : "\neksik dönem"}` })),
+          Plot.tip(veri, Plot.pointerX({ className: "g-ipucu", x: "t", y: "v", title: (x: { donem: string; v: number; tam: boolean }) => {
+            const m = medyan.get(x.donem);
+            return `${donemAdi(x.donem)}\n${yaz(t.birim, x.v)}${x.tam ? "" : "\neksik dönem"}${m ? `\nEmsal medyanı: ${yaz(t.birim, m.medyan)} (n=${m.n})` : ""}`;
+          } })),
         ],
       });
       const sn = satir[t.id].at(-1)!;
@@ -647,6 +704,15 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
   }
   form.addEventListener("submit", (e) => e.preventDefault());       // aramada Enter sayfayı göndermesin
   form.addEventListener("change", (e) => {
+    if (e.target === emsalSec) {
+      uygula({ m: emsalSec.checked });
+      return;
+    }
+    if (paket && e.target === paket) {
+      const ids = paket.value.split(",");
+      uygula({ g: ids, s: ortakSiklik(ids.map(siklikOf)), o: "deger" });
+      return;
+    }
     if (suzgec.includes(e.target as HTMLInputElement)) return;
     formdanOku(e.target instanceof HTMLInputElement && e.target.name === "g" ? e.target : undefined);
   });

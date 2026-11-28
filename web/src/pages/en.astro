@@ -1,0 +1,47 @@
+---
+import Taban from "../layouts/Taban.astro";
+import { temalar } from "../lib/temalar";
+import { son } from "../lib/veri";
+
+const adlar: Record<string, string> = {
+  buyume: "Growth and income", enflasyon: "Inflation", "dis-sektor": "External sector", isgucu: "Labour market",
+  "doviz-rezerv": "Exchange rates and reserves", "para-politikasi": "Monetary policy", "kamu-maliyesi": "Public finance",
+  bankacilik: "Banking and credit", konut: "Housing", "dis-ticaret": "Trade", toplum: "Population and society", enerji: "Energy",
+};
+const siklik: Record<string, string> = { yillik: "Annual", yariyillik: "Semi-annual", ceyreklik: "Quarterly", aylik: "Monthly", haftalik: "Weekly", gunluk: "Daily" };
+const kurum: Record<string, string> = { bis: "BIS", world_bank: "World Bank", oecd: "OECD", ilo: "ILO", eurostat: "Eurostat", ecb: "ECB" };
+const konular = temalar();
+const sayi = konular.reduce((n, t) => n + t.seriler.length, 0);
+const kurumlar = [...new Set(konular.flatMap((t) => t.seriler.map((s) => kurum[s.kaynak.id] ?? s.kaynak.ad)))];
+const aciklama = "Browse economic and social indicators for Türkiye by topic, official source, and observation period. Download licensed data through the public API.";
+---
+<Taban baslik="Türkiye Economic Data | Türkiye Verisi" aciklama={aciklama} yol="/en" dil="en">
+  <article class="sar rehber">
+    <header>
+      <p class="etiket">Research data catalogue</p>
+      <h1>Economic data for Türkiye</h1>
+      <p class="ozet">Explore {sayi} time series from {new Intl.ListFormat("en").format(kurumlar)}. Each series page links to its source, licence, chart and observation history.</p>
+      <p><a href="/api/v1/openapi.json">OpenAPI specification</a> · <a href="/api/v1/seriler.json">JSON catalogue</a> · <a href="/api/v1/manifest.json">Release manifest</a></p>
+    </header>
+    <nav aria-label="Data topics"><ul>{konular.map((t) => <li><a href={`#${t.id}`}>{adlar[t.id]}</a></li>)}</ul></nav>
+    <p>Series pages and interactive controls are in Turkish. The catalogue below displays the source’s series name where available. The latest period varies by source and frequency.</p>
+    {konular.map((t) => <section id={t.id}>
+      <h2>{adlar[t.id]}</h2>
+      <div class="kaydir" tabindex="0" role="region" aria-label={adlar[t.id]}><table>
+        <thead><tr><th scope="col">Indicator</th><th scope="col">Source</th><th scope="col">Frequency</th><th scope="col">Latest period</th><th scope="col">Data</th></tr></thead>
+        <tbody>{t.seriler.map((s) => <tr>
+          <th scope="row"><a href={`/gosterge/${s.id}`} lang={s.kaynak_adi ? undefined : "tr"}>{s.kaynak_adi || s.baslik}</a></th>
+          <td>{kurum[s.kaynak.id] ?? s.kaynak.ad}</td><td>{siklik[s.siklik]}</td><td>{son(s)?.donem ?? "—"}</td>
+          <td>{s.izin.api && <a href={`/api/v1/seri/${s.id}.json`} aria-label={`JSON: ${s.kaynak_kod}`}>JSON</a>}{s.izin.api && s.izin.indirme && " · "}{s.izin.indirme && <a href={`/api/v1/seri/${s.id}.csv`} aria-label={`CSV: ${s.kaynak_kod}`} download>CSV</a>}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </section>)}
+  </article>
+</Taban>
+<style>
+  .rehber { display: grid; gap: 1.3rem; padding-block: clamp(1.5rem, 5vw, 3rem); }
+  .rehber section { scroll-margin-top: 1rem; }
+  h2 { font-size: 1.2rem; }
+  nav ul { display: flex; flex-wrap: wrap; gap: .45rem 1rem; list-style: none; padding: 0; margin: 0; }
+  td:last-child { white-space: nowrap; }
+</style>

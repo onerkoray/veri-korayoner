@@ -1,0 +1,78 @@
+import { test, expect } from "@playwright/test";
+
+const seri = "bis-tufe-yillik-tr";
+
+test("hızlı arama klavyeyle açılır ve göstergeyi bulur", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("/");
+  const pencere = page.getByRole("dialog", { name: "Gösterge ara" });
+  await expect(pencere).toBeVisible();
+  await pencere.getByRole("searchbox").fill("WS_LONG_CPI/1.0/M.TR.771");
+  const ad = pencere.getByRole("link", { name: "Tüketici fiyatları, yıllık değişim", exact: true });
+  await expect(ad).toBeVisible();
+  await expect(pencere.getByRole("link", { name: /Gezginde aç/ })).toHaveAttribute("href", `/gezgin#g=${seri}`);
+  await page.keyboard.press("ArrowDown");
+  await expect(ad).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`/gosterge/${seri}$`));
+  await expect(page.getByRole("navigation", { name: "Konum" }).getByRole("link", { name: "Enflasyon" })).toHaveAttribute("href", "/tema/enflasyon");
+});
+
+test("hazır grup ve emsal medyanı yalnız karşılaştırılabilir serileri açar", async ({ page }) => {
+  await page.goto("/gezgin");
+  const paket = page.getByLabel("Hazır gösterge grubu");
+  await expect(paket.locator("option")).toHaveCount(5);
+  await paket.selectOption({ label: "Büyüme, yatırım ve cari denge" });
+  await expect(page).toHaveURL(/s=yillik/);
+  await expect(page.locator(".g-tuval svg")).toHaveCount(3);
+  await paket.selectOption({ label: "Enflasyon, faiz ve reel kur" });
+  const emsaller = page.getByRole("checkbox", { name: "Emsal medyanını ekle" });
+  await emsaller.check();
+  await expect(page).toHaveURL(/m=1/);
+  await expect(page.locator(".g-emsal-etiket").first()).toBeVisible();
+  await emsaller.uncheck();
+  await expect(page.locator(".g-emsal-etiket")).toHaveCount(0);
+});
+
+test("gösterge klavyeyle okunur ve kaynaklı PNG ile SVG indirir", async ({ page }) => {
+  await page.goto(`/gosterge/${seri}`);
+  const kaydir = page.getByRole("slider", { name: "Grafikte dönem seç" });
+  await expect(kaydir).toBeVisible();
+  const son = await kaydir.getAttribute("aria-valuetext");
+  await kaydir.focus();
+  await kaydir.press("ArrowLeft");
+  await expect(kaydir).not.toHaveAttribute("aria-valuetext", son!);
+  await page.getByText("Akademik atıf biçimleri", { exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "BibTeX" })).toHaveValue(new RegExp(`@misc\\{${seri},`));
+  for (const tur of ["SVG", "PNG"]) {
+    const indirme = page.waitForEvent("download");
+    await page.getByRole("button", { name: `Grafiği ${tur} olarak indir` }).click();
+    const dosya = await indirme;
+    expect(dosya.suggestedFilename()).toMatch(new RegExp(`\\.${tur.toLowerCase()}$`));
+    const akim = await dosya.createReadStream();
+    const buf: Buffer[] = [];
+    for await (const bolum of akim!) buf.push(bolum as Buffer);
+    const veri = Buffer.concat(buf);
+    if (tur === "SVG") {
+      expect(veri.toString()).toContain("Uluslararası Ödemeler Bankası (BIS)");
+      expect(veri.toString()).toContain(`veri.korayoner.dev/gosterge/${seri}`);
+    } else expect(veri.subarray(1, 4).toString()).toBe("PNG");
+  }
+});
+
+test("İngilizce rehber, OpenAPI, hesaplar, kart ve gömülü grafik üretilir", async ({ page, request }) => {
+  await page.goto("/en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "Economic data for Türkiye" })).toBeVisible();
+  const karsilastirma = await request.get("/hesap/enflasyon-emsal-farki");
+  expect(karsilastirma.ok()).toBeTruthy();
+  const openapi = await (await request.get("/api/v1/openapi.json")).json();
+  expect(openapi.openapi).toBe("3.1.0");
+  expect(openapi.paths["/seri/{id}.json"].get.operationId).toBe("getSeriesJson");
+  const kart = await (await request.get(`/kart/${seri}.png`)).body();
+  expect([kart.readUInt32BE(16), kart.readUInt32BE(20)]).toEqual([1200, 630]);
+  await page.goto(`/embed/${seri}`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, follow");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://veri.korayoner.dev/gosterge/${seri}`);
+  await expect(page.getByRole("link", { name: /Gösterge, tablo ve lisans/ })).toBeVisible();
+});

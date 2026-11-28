@@ -4,18 +4,25 @@
 // /api/v1/panel/{sıklık}.json dosyasını okur; durum adresin # kısmında tutulur.
 import Taban from "../layouts/Taban.astro";
 import "../styles/secim.css";
-import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu } from "../lib/veri";
+import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu, emsal } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
 import { KISI_REF } from "../lib/kimlik";
 import { KATALOG } from "../lib/katalog-kimligi";
 
 const ss = seriler();
+const paketler = [
+  { ad: "Enflasyon, faiz ve reel kur", ids: ["bis-tufe-yillik-tr", "bis-politika-faizi-tr", "bis-reel-efektif-kur-tr"] },
+  { ad: "Büyüme, yatırım ve cari denge", ids: ["wb-ny-gdp-mktp-kd-zg-tur", "wb-ne-gdi-ftot-zs-tur", "wb-bn-cab-xoka-gd-zs-tur"] },
+  { ad: "İşgücü ve gençler", ids: ["ilo-issizlik-tr", "ilo-kadin-isgucune-katilim-tr", "ilo-neet-tr"] },
+  { ad: "Doğurganlık ve nüfusun yaşlanması", ids: ["wb-sp-dyn-tfrt-in-tur", "wb-sp-pop-dpnd-ol-tur"] },
+].filter((p) => p.ids.every((id) => ss.some((s) => s.id === id && s.izin.indirme)));
 const SIRA = ["gunluk", "haftalik", "aylik", "ceyreklik", "yariyillik", "yillik"];
 const var_ = (s: (typeof ss)[number], h: string) => s.izin.indirme && SIRA.indexOf(h) >= SIRA.indexOf(s.siklik);
 const gruplar = TEMA_SIRA.map((t) => ({ t, ad: TEMA[t], liste: ss.filter((s) => s.tema === t) })).filter((g) => g.liste.length);
 const yillar = ss.flatMap((s) => { const d = dolu(s); return d.length ? [Number(d[0].donem.slice(0, 4)), Number(d.at(-1)!.donem.slice(0, 4))] : []; });
 const ilkYil = Math.min(...yillar), sonYil = Math.max(...yillar);
 const panelSayisi = ss.filter((s) => s.izin.indirme).length;
+const emsalKodlari = ss.filter((s) => s.izin.indirme && s.izin.api && emsal(s.id)).map((s) => s.id);
 const panelKaynak = kaynaklar().filter((k) => ss.some((s) => s.izin.indirme && s.kaynak.id === k.id));
 const kisaAd = (k: string) => k.replace(/\s*\(.*\)$/, "").replace("Uluslararası Ödemeler Bankası", "BIS").replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO");
 const kaynakListesi = new Intl.ListFormat("tr", { type: "conjunction" }).format(panelKaynak.map((k) => kisaAd(k.kurum)));
@@ -53,6 +60,9 @@ const jsonld = {
     <div class="g-calisma">
     <form class="g-kontrol" id="g-form" aria-label="Gezgin ayarları" hidden>
       <div class="g-kontrol-bas"><h2>Analiz ayarları</h2><button type="button" class="secim-eylem" id="g-sonuca-git" hidden>Sonuçlara git ↓</button></div>
+      {paketler.length > 0 && <label class="secim-alani"><span class="secim-etiket">Hazır gösterge grubu</span><span class="secim-kutu">
+        <select id="g-paket"><option value="" disabled>Grup seçin</option>{paketler.map((p) => <option value={p.ids.join(",")}>{p.ad}</option>)}</select>
+      </span></label>}
       <fieldset class="g-gostergeler">
         <legend>Göstergeler <span class="g-sayac" id="g-sayac"></span></legend>
         <div class="g-ara">
@@ -131,6 +141,10 @@ const jsonld = {
           <label><input type="radio" name="v" value="analiz" /><span>İstatistik</span></label>
         </fieldset>
       </div>
+      <div class="g-emsal-ayar">
+        <label><input type="checkbox" id="g-emsal" data-kodlar={emsalKodlari.join(",")} aria-describedby="g-emsal-not" /> Emsal medyanını ekle</label>
+        <p class="g-not" id="g-emsal-not">Değer grafiğinde, kaynağın yayımladığı sıklıkta ve aynı dönemlerde karşılaştırır.</p>
+      </div>
       <div class="g-eylem" role="group" aria-label="Dışa aktarma">
         <button type="button" class="g-indir" id="g-indir">CSV indir</button>
         <button type="button" class="g-indir ikincil" id="g-json">JSON indir</button>
@@ -152,7 +166,7 @@ const jsonld = {
 
     <section class="g-katalog" aria-labelledby="kat">
       <h2 id="kat">Veri seti kataloğu</h2>
-      <p class="ozet">Her seri kendi sıklığında kaynaktaki değeriyle durur; daha seyrek sıklıklarda dönem ortalaması ve dönem sonu değeri bu sitenin hesabıdır. Yıllık seriden aylık değer üretilmez. Eksik dönem (ör. henüz 9 ayı açıklanmış yıl) JSON'da işaretlidir; geniş CSV'ye yalnız tam dönemler girer. Son kontrol: {tarih(uretildi())}.</p>
+      <p class="ozet">Her seri kendi sıklığında kaynaktaki değeriyle durur; daha seyrek sıklıklarda dönem ortalaması ve dönem sonu değeri bu sitenin hesabıdır. Yıllık seriden aylık değer üretilmez. Eksik dönem (ör. henüz 9 ayı açıklanmış yıl) JSON'da işaretlidir; geniş CSV'ye yalnız tam dönemler girer. Katalog tarihi {tarih(uretildi())}.</p>
       <ul class="indir">
         {["aylik", "ceyreklik", "yillik"].map((h) => <li><a href={`/api/v1/panel/${h}.csv`} download>{siklikAdi(h)} CSV</a></li>)}
         {["aylik", "ceyreklik", "yillik"].map((h) => <li><a href={`/api/v1/panel/${h}.json`}>{siklikAdi(h)} JSON</a></li>)}
@@ -180,6 +194,10 @@ const jsonld = {
   import "../scripts/gezgin.ts";
 </script>
 <style is:global>
+  .g-emsal-ayar { border-top: 1px solid var(--cizgi); padding-top: .65rem; }
+  .g-emsal-ayar label { font-size: .85rem; display: flex; align-items: center; gap: .45rem; }
+  .g-emsal-ayar input { accent-color: var(--marka); }
+  .g-emsal-ayar p { margin: .25rem 0 0; }
   .gezgin { display: grid; gap: 1.2rem; padding-block: clamp(1.2rem, 3vw, 2.5rem) 0; }
   .g-bas { display: grid; gap: .45rem; padding-bottom: .9rem; border-bottom: 2px solid var(--metin); }
   .g-bas h1 { font: 650 clamp(2.2rem, 4.1vw, 3.55rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }

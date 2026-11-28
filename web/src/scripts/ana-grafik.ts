@@ -3,6 +3,7 @@
 import * as Plot from "@observablehq/plot";
 import { tarih, adresParcasi, donemSirasi } from "../lib/gezgin-cekirdek.ts";
 import { aralikBaslangici, genisTablo, type AnaSeri } from "../lib/ana-grafik-cekirdek.ts";
+import { dosyaIndir, grafikIndir } from "../lib/grafik-indir.ts";
 
 const RENK: Record<string, string> = { faiz: "var(--dv-1)", enf: "var(--dv-2)", reel: "var(--metin)" };
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -11,13 +12,6 @@ const n0 = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const yuzde = (v: number, f = n1) => (v < 0 ? "−%" : "%") + f.format(Math.abs(v));
 const donemAdi = (d: string) => `${AY[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 const svgNS = "http://www.w3.org/2000/svg";
-
-function indir(dosya: Blob, ad: string) {
-  const href = URL.createObjectURL(dosya);
-  const a = Object.assign(document.createElement("a"), { href, download: ad });
-  document.body.append(a); a.click(); a.remove();
-  window.setTimeout(() => URL.revokeObjectURL(href), 1000);
-}
 
 function grafikBelgesi(grafik: SVGSVGElement, seriler: AnaSeri[], ilk: string, son: string) {
   const stil = getComputedStyle(grafik), gen = Math.max(320, grafik.width.baseVal.value), boy = grafik.height.baseVal.value;
@@ -126,7 +120,7 @@ function kur(tuval: HTMLElement) {
     const gorunen = seriler.filter((s) => acik.has(s.k));
     const sat = [["donem", ...gorunen.map((s) => s.id ?? `${s.k}_bu_sitenin_hesabi`)].join(",")];
     for (const r of tablo) sat.push([r.donem, ...gorunen.map((s) => r.ham[s.k] ?? "")].join(","));
-    indir(new Blob([sat.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }),
+    dosyaIndir(new Blob([sat.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }),
       `turkiye-faiz-enflasyon-${tablo[0].donem}-${tablo.at(-1)!.donem}.csv`);
   });
   for (const tur of ["svg", "png"]) bolum.querySelector(`[data-eylem="${tur}"]`)?.addEventListener("click", async () => {
@@ -135,20 +129,9 @@ function kur(tuval: HTMLElement) {
     const ilk = tablo[0].donem, son = tablo.at(-1)!.donem;
     const svg = grafikBelgesi(grafik, seriler.filter((s) => acik.has(s.k)), ilk, son);
     const ad = `turkiye-faiz-enflasyon-${ilk}-${son}.${tur}`;
-    if (tur === "svg") { indir(new Blob([svg], { type: "image/svg+xml" }), ad); return; }
     try {
-      const resim = new Image();
-      resim.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      await resim.decode();
-      const tuval = document.createElement("canvas");
-      tuval.width = resim.width * 2; tuval.height = resim.height * 2;
-      const cizici = tuval.getContext("2d");
-      if (!cizici) throw new Error("canvas");
-      cizici.drawImage(resim, 0, 0, tuval.width, tuval.height);
-      const png = await new Promise<Blob | null>((bitir) => tuval.toBlob(bitir, "image/png"));
-      if (!png) throw new Error("png");
-      indir(png, ad);
-    } catch { durumP.textContent = "PNG hazırlanamadı. Grafiği SVG olarak indirebilirsiniz."; }
+      await grafikIndir(svg, tur, ad);
+    } catch { durumP.textContent = "Görsel hazırlanamadı. Diğer biçimi deneyin."; }
   });
   bolum.querySelector('[data-eylem="bagla"]')?.addEventListener("click", async () => {
     const url = `${location.origin}${location.pathname}${parca()}`;

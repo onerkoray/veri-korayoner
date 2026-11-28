@@ -1,9 +1,72 @@
 // Bu sitenin hesapladığı seriler. Kaynak serileri değiştirmez; formül sayfasında yazılı,
 // API'de yayımlanmaz (kurumların serisi değildir), hesap her derlemede yeniden yapılır.
-import { seriler, emsal, emsalNoktalari, noktalar, deger, type Seri } from "./veri";
-import { reelFaiz, sirala, type Nokta, type Sira } from "./okuma.ts";
+import { seriler, emsal, emsalNoktalari, noktalar, deger, type Seri } from "./veri.ts";
+import { ardisikDonem, reelFaiz, sirala, type Nokta, type Sira } from "./okuma.ts";
+import { medyanSerisi } from "./karsilastir-cekirdek.ts";
 
 export const REEL_ID = "reel-politika-faizi";
+
+export function ayniDonemFarki(sol: Nokta[], sag: Nokta[]): Nokta[] {
+  const eslesme = new Map(sag.map((p) => [p.donem, p.v]));
+  return sol.flatMap((p) => {
+    const v = eslesme.get(p.donem);
+    return v == null ? [] : [{ donem: p.donem, v: p.v - v }];
+  });
+}
+
+export function ortalamadanSapma(d: Nokta[], pencere: number): Nokta[] {
+  let adet = 0, toplam = 0;
+  const sonuc: Nokta[] = [];
+  for (const [i, p] of d.entries()) {
+    if (i && !ardisikDonem(d[i - 1].donem, p.donem, "aylik")) { adet = 0; toplam = 0; }
+    if (adet === pencere) {
+      if (toplam > 0) sonuc.push({ donem: p.donem, v: 100 * (p.v / (toplam / pencere) - 1) });
+      toplam -= d[i - pencere].v;
+      adet--;
+    }
+    toplam += p.v;
+    adet++;
+  }
+  return sonuc;
+}
+
+const HESAPLAR = [
+  { id: "enflasyon-emsal-farki", baslik: "Türkiye enflasyonunun emsal medyanından farkı", birim: "yuzde-puan",
+    ids: ["bis-tufe-yillik-tr"], formul: "Türkiye’nin yıllık TÜFE değişimi − aynı ayın emsal ülke medyanı.",
+    yontem: "Türkiye ve bölge toplamları medyan dışında kalır. Emsal grubunun en az %60’ı ve en az iki ülke için gözlem bulunan aylar hesaplanır. Gözlemi bulunan ülkeler aydan aya değişebilir." },
+  { id: "reel-kur-10-yil-sapma", baslik: "Reel efektif kurun 10 yıllık ortalamasından sapması", birim: "yuzde",
+    ids: ["bis-reel-efektif-kur-tr"], formul: "100 × (ayın reel efektif kur endeksi ÷ önceki 120 ayın ortalaması − 1).",
+    yontem: "Hesapta cari ay ortalamaya girmez. Geçmiş 120 takvim ayının tümü mevcut olmalıdır. Sonuç, tarihsel referansa göre sapmayı ölçer. Kurun denge değerini tahmin etmez." },
+  { id: "tasarruf-yatirim-farki", baslik: "Yurt içi tasarruf ile yatırım arasındaki fark", birim: "yuzde-puan",
+    ids: ["wb-ny-gds-totl-zs-tur", "wb-ne-gdi-ftot-zs-tur"], formul: "Brüt yurt içi tasarrufun GSYH payı − brüt sabit sermaye oluşumunun GSYH payı.",
+    yontem: "İki Dünya Bankası serisi takvim yılına göre eşleştirilir. Yurt içi tasarruf, millî tasarruftan farklıdır. Sabit sermaye oluşumu stok değişimini kapsamaz. Bu yüzden hesap cari dengeyle birebir örtüşmez." },
+] as const;
+
+export function ekHesaplar(ss: Seri[] = seriler()) {
+  const katalog = new Map(ss.map((s) => [s.id, s]));
+  return HESAPLAR.flatMap((h) => {
+    const girdiler = h.ids.map((id) => katalog.get(id)).filter((s): s is Seri => Boolean(s?.izin.gosterim));
+    if (girdiler.length !== h.ids.length) return [];
+    const [a, b] = girdiler;
+    const n = noktalar(a);
+    const d = (() => {
+      if (h.id === "reel-kur-10-yil-sapma") return ortalamadanSapma(n, 120);
+      if (h.id === "tasarruf-yatirim-farki") return ayniDonemFarki(n, noktalar(b));
+      const e = emsal(a.id);
+      return e ? ayniDonemFarki(n, medyanSerisi(n, emsalNoktalari(e)).map((p) => ({ donem: p.donem, v: p.medyan }))) : [];
+    })();
+    if (d.length < 2) return [];
+    const seri: Seri = {
+      ...a, id: h.id, baslik: h.baslik, birim: h.birim, carpan: 1,
+      kaynak_kod: girdiler.map((s) => s.kaynak_kod).join(", "),
+      kaynak_adi: null, kaynak_guncelleme: null, kaynak_not: null,
+      cekildi: girdiler.map((s) => s.cekildi).sort().at(-1)!,
+      izin: { gosterim: true, indirme: false, api: false },
+      gozlemler: d.map((p) => ({ donem: p.donem, deger: p.v.toFixed(6) })),
+    };
+    return [{ ...h, seri, girdiler }];
+  });
+}
 
 export interface ReelPaket { faiz: Seri; enf: Seri; r: Nokta[]; seri: Seri; emsal: Record<string, Nokta[]> | null }
 

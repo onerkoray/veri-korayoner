@@ -21,7 +21,7 @@ const UC: [string, string][] = [
   ["/api/v1/manifest.json", "Yayın kimliği, dosya boyutları ve SHA-256 özetleri"], ["/api/v1/seriler.json", "Katalog"], ["/api/v1/kaynaklar.json", "Kaynaklar"], ["/api/v1/durum.json", "Sağlık ve tazelik"],
   ["/api/v1/degisiklikler.json", "Değişiklik günlüğü"], ["/api/v1/seri/{id}.json", "Tek seri (JSON)"], ["/api/v1/seri/{id}.csv", "Tek seri (CSV)"],
   ["/api/v1/emsal/{id}.json", "Emsal ülkeler"], ["/api/v1/panel/{siklik}.json", "Panel (JSON)"], ["/api/v1/panel/{siklik}.csv", "Panel (CSV)"],
-  ["/api/v1/sema/seri.json", "Tek seri JSON Schema"],
+  ["/api/v1/sema/seri.json", "Tek seri JSON Schema"], ["/api/v1/openapi.json", "OpenAPI 3.1 arayüz tanımı"],
 ];
 const py = `import json, urllib.request
 from decimal import Decimal
@@ -114,6 +114,7 @@ const DONEM: [string, string, string][] = [
       <tbody>
         <tr><th scope="row"><a href="/api/v1/manifest.json"><code>/api/v1/manifest.json</code></a></th><td>Yayının kimliği, dosyaların bayt boyutları ve SHA-256 değerleri.</td></tr>
         <tr><th scope="row"><a href="/api/v1/sema/seri.json"><code>/api/v1/sema/seri.json</code></a></th><td>Tek seri JSON yanıtı için JSON Schema. İstemciler yeni v1 alanlarını kabul edebilir.</td></tr>
+        <tr><th scope="row"><a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a></th><td>Uç noktalar, yol parametreleri ve yanıt biçimleri için OpenAPI 3.1 tanımı.</td></tr>
         <tr><th scope="row"><code>/api/v1/seriler.json</code></th><td>API izni olan seriler: son değer, kaynak güncelleme tarihi, çekilme zamanı, dosya adresleri.</td></tr>
         <tr><th scope="row"><code>/api/v1/kaynaklar.json</code></th><td>Kayıtlı bütün kurumlar, durumları ve izinleri.</td></tr>
         <tr><th scope="row"><code>/api/v1/seri/&#123;id&#125;.json</code></th><td>Tek seri: metaveri, lisans, bütün gözlemler.</td></tr>
@@ -159,6 +160,7 @@ const DONEM: [string, string, string][] = [
 curl -s ${kok}/api/v1/seri/${ornek.id}.csv
 curl -sO ${kok}/api/v1/gozlemler.parquet && curl -sO ${kok}/api/v1/gozlemler.parquet.sha256 && sha256sum -c gozlemler.parquet.sha256`}</code></pre>
     <h3>Python (yalnız standart kitaplık)</h3>
+    <p><a href="/ornekler/turkiye-verisi.ipynb" download>Türkiye Verisi Jupyter defterini indir</a>. Manifest ile dosyayı doğrular, değerleri <code>Decimal</code> olarak okur ve kaynak atfını gösterir.</p>
     <pre tabindex="0" aria-label="Python standart kitaplık örneği"><code>{py}</code></pre>
     <h3>Python (pandas, panel)</h3>
     <pre tabindex="0" aria-label="Python pandas örneği"><code>{pd}</code></pre>
