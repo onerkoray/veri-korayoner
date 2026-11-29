@@ -52,6 +52,15 @@ def test_her_seri_semaya_uyar_ve_csv_json_ile_ayni():
             assert (Decimal(r["deger"]) if r["deger"] else None) == g.deger, (yol.name, g.donem)
 
 
+def test_tek_seri_deger_turu_kayitla_ayni():
+    """Model tahmini olan seri tek dosyada da öyle işaretli; alan henüz yazılmamış eski dosya gözlem sayılmaz."""
+    ss = {s.id: s for s in seriler()}
+    for yol in sorted((API / "seri").glob("*.json")):
+        ham = _j(yol)
+        if "deger_turu" in ham:
+            assert ham["deger_turu"] == ss[yol.stem].deger_turu, yol.name
+
+
 def test_lisans_kapisi_yayinlanmis_dosyalarda():
     ks, ss = kaynaklar(), {s.id: s for s in seriler()}
     for yol in (API / "seri").glob("*"):

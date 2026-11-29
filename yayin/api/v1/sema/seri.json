@@ -80,6 +80,15 @@
       "title": "Cekildi",
       "type": "string"
     },
+    "deger_turu": {
+      "default": "gozlem",
+      "enum": [
+        "gozlem",
+        "model_tahmini"
+      ],
+      "title": "Deger Turu",
+      "type": "string"
+    },
     "gozlemler": {
       "items": {
         "$ref": "#/$defs/Gozlem"

@@ -92,7 +92,7 @@ def _seri_isle(s, k, cikti, getirici, bag, simdi, gun, olaylar, sonuc) -> None:
         d = SeriDosyasi(id=s.id, baslik=s.baslik, ulke=s.ulke, siklik=s.siklik, birim=s.birim, carpan=s.carpan,
                         tema=s.tema, kaynak=kaynak_ozeti(k), kaynak_kod=s.kod, kaynak_adi=ham.kaynak_adi,
                         kaynak_not=ham.kaynak_not, kaynak_guncelleme=ham.kaynak_guncelleme, cekildi=simdi,
-                        izin=iz, gozlemler=ham.gozlemler)
+                        deger_turu=s.deger_turu, izin=iz, gozlemler=ham.gozlemler)
         eski = onceki(cikti / "site-veri" / "seri" / f"{s.id}.json")
         yazilan = yayinla(d, cikti)
         if yazilan:

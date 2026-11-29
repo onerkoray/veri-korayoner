@@ -131,6 +131,8 @@ class SeriDosyasi(BaseModel):
     kaynak_adi: str | None = None          # kaynağın kendi seri adı (doğrulama için)
     kaynak_not: str | None = None          # kaynağın seri metaverisindeki kaynak notu
     kaynak_guncelleme: date | None = None  # kaynağın bildirdiği son güncelleme, bilinmiyorsa None
+    # Kayıttaki değer türü; model serisi tek dosyada da görünsün (v1'e eklenen alan, 29 Kasım 2026).
+    deger_turu: Literal["gozlem", "model_tahmini"] = "gozlem"
     cekildi: datetime
     izin: Izin
     gozlemler: list[Gozlem]

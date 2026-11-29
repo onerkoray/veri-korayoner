@@ -183,7 +183,7 @@ curl -sO ${kok}/api/v1/gozlemler.parquet && curl -sO ${kok}/api/v1/gozlemler.par
 
     <h2>Değerler</h2>
     <p>Gözlem değeri JSON’da <strong>metin</strong> olarak korunur (<code>"1141242864657.45"</code>). Yayımlanmamış dönem <code>null</code> olur ve CSV’de boş hücreye karşılık gelir. <code>donem</code> referans dönemi, <code>kaynak_guncelleme</code> kurumun bildirdiği son güncelleme, <code>cekildi</code> dosyanın son değiştiği çekim anıdır (UTC). CSV’de ondalık ayırıcı noktadır.</p>
-    <p>Katalog ve panel metaverisindeki <code>deger_turu</code> alanı model serilerini belirtir. Tek seri dosyası, varsa kaynağın dönem bazındaki özgün <code>durum</code> kodunu taşır. Revizyon olayları değişiklik günlüğünde listelenir.</p>
+    <p>Katalog, panel metaverisi ve tek seri dosyasındaki <code>deger_turu</code> alanı model serilerini belirtir (<code>model_tahmini</code>: kaynak beyanıyla model tahmini; son yıllar projeksiyon olabilir). Tek seri dosyası ayrıca, varsa kaynağın dönem bazındaki özgün <code>durum</code> kodunu taşır. Revizyon olayları değişiklik günlüğünde listelenir.</p>
 
     <h2>Sağlık tarihleri ve HTTP</h2>
     <p><code>last_reference_period</code> en yeni dolu referans dönemidir. <code>last_attempt_at</code> son deneme, <code>last_successful_fetch</code> son başarılı kontrol, <code>site_data_prepared_at</code> veri dosyasının son değiştiği işlemdir. <code>source_updated_at</code> kurumun bildirdiği güncelleme günüdür. Gerçek seri yayımı (<code>source_release_at</code>) ve site yayımı (<code>site_published_at</code>) doğrulanamıyorsa alanlar <code>null</code> kalır.</p>

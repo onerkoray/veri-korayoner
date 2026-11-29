@@ -1,5 +1,5 @@
 {
- "release_id": "4822d1019e6320686b7d0f70a5047cc40af9b1fa726491061603fa03f07a15e4",
+ "release_id": "d047b9ad6cdc9b85f6ea9ad1c7a06989a153a9cd30bdac638255b833d97da449",
  "series_count": 67,
  "observation_count": 8008,
  "files": [
@@ -295,8 +295,8 @@
   },
   {
    "path": "sema/seri.json",
-   "bytes": 3443,
-   "sha256": "53e3d8fd9d430fc74f796955b73d4c660dbca549b2997b98d57e01757e86caf0"
+   "bytes": 3616,
+   "sha256": "638e0f995b90445978b76ee1488a6df71e25e145d072bb1d2668533e968fe00e"
   },
   {
    "path": "seri/bis-borc-servis-orani-tr.csv",
@@ -974,6 +974,6 @@
    "sha256": "c34335a7b40ee825a9dca055580c7e902311972135df1ce945cc54941859e22b"
   }
  ],
- "generated_at": "2026-11-28T20:22:10.611033+00:00",
- "build_id": "4822d1019e6320686b7d0f70a5047cc40af9b1fa726491061603fa03f07a15e4"
+ "generated_at": "2026-11-29T14:53:08.294612+00:00",
+ "build_id": "d047b9ad6cdc9b85f6ea9ad1c7a06989a153a9cd30bdac638255b833d97da449"
 }
