@@ -135,3 +135,13 @@ test("REK referans penceresi cari ayı almadan ilerler ve boş ayda yeniden baş
   ];
   assert.deepEqual(ortalamadanSapma(d, 2), [{ donem: "2022-01", v: 100 }, { donem: "2022-05", v: -50 }]);
 });
+
+test("okuma cümlesi yuvarlanınca sıfır olan değişime işaret koymaz (D-09)", () => {
+  const duz = oku(ay([100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 100.02], 2024, 1), "aylik", "USD", (v) => v.toFixed(2));
+  assert.ok(duz.some((x) => x.includes("Bir yıl öncesine göre %0,0")), duz.join(" | "));
+  const oran = oku(ay([5, 6, 7, 8, 9, 8, 7, 6, 5.5, 5.4, 5.3, 5.2, 4.98], 2024, 1), "aylik", "yuzde", (v) => "%" + v.toFixed(2));
+  assert.ok(oran.some((x) => x.includes("fark 0,0 puan")), oran.join(" | "));
+  assert.ok(!duz.concat(oran).some((x) => /[+−]%?0,0\b/.test(x)));
+  const dusus = oku(ay([100, 99, 98, 97, 96, 95, 94, 93, 92, 91, 92, 91, 90], 2024, 1), "aylik", "USD", (v) => v.toFixed(0));
+  assert.ok(dusus.some((x) => x.includes("−%10,0")), dusus.join(" | "));
+});

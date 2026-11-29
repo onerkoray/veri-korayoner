@@ -129,7 +129,7 @@ export function oku(d: Nokta[], siklik: string, birim: string, yaz: Yaz): string
   // bileşik büyüme hızı anlamsız. Gini'de göreli değişim ayrıca verilir.
   const fark = birim === "puan" || birim in FARK_BIRIM;
   const farkAdi = FARK_BIRIM[birim] ?? "puan";
-  const isaretli = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("tr-TR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })}`;
+  const isaretli = (v: number) => { const m = pct(Math.abs(v)); return isaret(v, m) + m; };
 
   const k = konum(d, siklik);
   if (k.tur === "zirve") c.push(`${yaz(son.v)}, serinin ${ek(donemAdi(ilk.donem), "den")} bu yana kayıttaki en yüksek değeri.`);
@@ -143,22 +143,22 @@ export function oku(d: Nokta[], siklik: string, birim: string, yaz: Yaz): string
     } else if (kur) {
       const artis = (son.v / once.v - 1) * 100, kayip = (1 - once.v / son.v) * 100;
       const para = birim === "TRY/USD" ? "dolar" : "euro";
-      c.push(`Bir yıl önce ${yaz(once.v)} idi: ${para} kuru %${pct(artis)} ${artis >= 0 ? "arttı" : "azaldı"}; bu, TL'nin ${para} karşısında %${pct(Math.abs(kayip))} ${kayip >= 0 ? "değer kaybı" : "değer kazancı"} demek.`);
+      c.push(`Bir yıl önce ${yaz(once.v)} idi: ${para} kuru %${pct(Math.abs(artis))} ${artis >= 0 ? "arttı" : "azaldı"}; bu, TL'nin ${para} karşısında %${pct(Math.abs(kayip))} ${kayip >= 0 ? "değer kaybı" : "değer kazancı"} demek.`);
     } else {
       const f = (son.v / once.v - 1) * 100;
-      c.push(`Bir yıl öncesine göre ${f >= 0 ? "+" : "−"}%${pct(Math.abs(f))} (${ek(donemAdi(once.donem), "de")} ${yaz(once.v)}).`);
+      c.push(`Bir yıl öncesine göre ${yuzdeIsaretli(f)} (${ek(donemAdi(once.donem), "de")} ${yaz(once.v)}).`);
     }
   } else if (siklik === "yillik" && fark && d.length >= 3) {
     // Seyrek yayımlanan seride (Gini) tam on yıl öncesi olmayabilir: en az on yıl önceki son gözlem.
     const on = [...d].reverse().find((p) => Number(p.donem) <= Number(son.donem) - 10) ?? ilk;
     const f = son.v - on.v;
     c.push(`${on.donem}–${son.donem} arasında ${isaretli(f)} ${farkAdi}` +
-      (birim === "puan" && on.v ? ` (göreli değişim ${f / on.v >= 0 ? "+" : "−"}%${pct(Math.abs(f / on.v) * 100)})` : "") + ".");
+      (birim === "puan" && on.v ? ` (göreli değişim ${yuzdeIsaretli((f / on.v) * 100)})` : "") + ".");
   } else if (siklik === "yillik" && !oran && d.length > 10) {
     const on = d.find((p) => p.donem === String(Number(son.donem) - 10));
     if (on && on.v > 0 && son.v > 0) {
       const top = (son.v / on.v - 1) * 100, yil = ((son.v / on.v) ** 0.1 - 1) * 100;
-      c.push(`On yılda (${on.donem}–${son.donem}) ${top >= 0 ? "+" : "−"}%${pct(Math.abs(top))}; yıllık ortalama ${yil >= 0 ? "+" : "−"}%${pct(Math.abs(yil))}.`);
+      c.push(`On yılda (${on.donem}–${son.donem}) ${yuzdeIsaretli(top)}; yıllık ortalama ${yuzdeIsaretli(yil)}.`);
     }
   }
 
@@ -177,6 +177,10 @@ export function oku(d: Nokta[], siklik: string, birim: string, yaz: Yaz): string
 }
 
 function pct(v: number): string { return v.toLocaleString("tr-TR", { maximumFractionDigits: 1, minimumFractionDigits: 1 }); }
+/* İşaret yuvarlanmış metinden okunur: gösterim hassasiyetinde sıfır olan değer
+   "+0,0" ya da "−0,0" yazılmaz (denetim D-09). */
+function isaret(v: number, metin: string): string { return /[1-9]/.test(metin) ? (v >= 0 ? "+" : "−") : ""; }
+function yuzdeIsaretli(v: number): string { const m = pct(Math.abs(v)); return `${isaret(v, m)}%${m}`; }
 
 // ---- emsal ülkeler ---------------------------------------------------------------
 export const TOPLAM = new Set(["EUU"]);       // ülke değil, toplam: sıralamaya girmez, başvuru çizgisidir
