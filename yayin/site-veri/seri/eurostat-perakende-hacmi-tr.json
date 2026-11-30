@@ -26,8 +26,9 @@
  "kaynak_kod": "sts_trtu_m/M.VOL_SLS.G47.SCA.I21.TR",
  "kaynak_adi": "sts_trtu_m",
  "kaynak_not": null,
- "kaynak_guncelleme": "2026-11-27",
- "cekildi": "2026-11-27T15:10:55.045217Z",
+ "kaynak_guncelleme": "2026-11-28",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

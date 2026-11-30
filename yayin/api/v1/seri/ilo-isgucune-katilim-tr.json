@@ -26,7 +26,8 @@
  "kaynak_adi": "DF_EAP_DWAP_SEX_AGE_RT",
  "kaynak_not": null,
  "kaynak_guncelleme": null,
- "cekildi": "2026-11-18T05:51:59.207759Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

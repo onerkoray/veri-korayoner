@@ -28,7 +28,8 @@
  "kaynak_adi": null,
  "kaynak_not": null,
  "kaynak_guncelleme": null,
- "cekildi": "2026-11-26T15:23:52.526434Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

@@ -26,7 +26,8 @@
  "kaynak_adi": "DF_LAP_2GDP_NOC_RT",
  "kaynak_not": null,
  "kaynak_guncelleme": null,
- "cekildi": "2026-11-18T14:07:31.364505Z",
+ "deger_turu": "model_tahmini",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

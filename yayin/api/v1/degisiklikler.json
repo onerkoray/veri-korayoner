@@ -2,6 +2,21 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-11-30",
+   "seri": "oecd-perakende-hacmi-tr",
+   "tur": "revizyon",
+   "adet": 21,
+   "ilk": "2023-12",
+   "son": "2026-08"
+  },
+  {
+   "gun": "2026-11-30",
+   "seri": "oecd-perakende-hacmi-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-09",
+   "yeni": "265.3228"
+  },
+  {
    "gun": "2026-11-27",
    "seri": "eurostat-ekonomik-guven-tr",
    "tur": "revizyon",

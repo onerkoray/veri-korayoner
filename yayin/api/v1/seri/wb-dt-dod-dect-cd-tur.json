@@ -23,7 +23,8 @@
  "kaynak_adi": "External debt stocks, total (DOD, current US$)",
  "kaynak_not": "International Debt Statistics, World Bank (WB)",
  "kaynak_guncelleme": "2026-11-11",
- "cekildi": "2026-11-17T14:10:36.813524Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

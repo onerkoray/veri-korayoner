@@ -23,7 +23,8 @@
  "kaynak_adi": "Gross fixed capital formation (% of GDP)",
  "kaynak_not": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
  "kaynak_guncelleme": "2026-11-11",
- "cekildi": "2026-11-18T05:51:59.207759Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

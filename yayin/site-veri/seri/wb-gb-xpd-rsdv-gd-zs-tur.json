@@ -23,7 +23,8 @@
  "kaynak_adi": "Research and development expenditure (% of GDP)",
  "kaynak_not": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
  "kaynak_guncelleme": "2026-11-11",
- "cekildi": "2026-11-22T20:38:23.869457Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

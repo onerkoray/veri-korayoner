@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-11-28T20:22:08.985038Z",
+ "uretildi": "2026-11-30T17:00:11.836746Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -15,7 +15,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -45,7 +45,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -75,7 +75,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -105,7 +105,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -135,7 +135,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -165,7 +165,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T14:10:36.813524Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -195,7 +195,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -225,7 +225,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -255,7 +255,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -285,7 +285,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-26T15:23:52.526434Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -315,7 +315,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-19T14:29:01.162804Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -345,7 +345,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-26T15:23:52.526434Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -375,7 +375,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -405,7 +405,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-17T10:55:40.719594Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -435,7 +435,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-17T13:41:25.524471Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -465,7 +465,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-18",
-   "cekildi": "2026-11-18T14:07:31.364505Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -494,7 +494,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-24",
-   "cekildi": "2026-11-24T15:56:36.000855Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -524,7 +524,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T06:09:52.759038Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -554,7 +554,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -584,7 +584,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T14:07:31.364505Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -614,7 +614,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -644,7 +644,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -674,7 +674,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -704,7 +704,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T18:06:01.761734Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -734,7 +734,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -764,7 +764,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -794,7 +794,7 @@
     "durum": null
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -824,7 +824,7 @@
     "durum": null
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -854,7 +854,7 @@
     "durum": null
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -884,7 +884,7 @@
     "durum": null
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -914,7 +914,7 @@
     "durum": null
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -944,7 +944,7 @@
     "durum": "M"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-18T14:07:31.364505Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -974,7 +974,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-07-31",
-   "cekildi": "2026-11-18T05:51:59.207759Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1004,7 +1004,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1034,7 +1034,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1064,7 +1064,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1094,7 +1094,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1124,7 +1124,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1154,7 +1154,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1184,7 +1184,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1214,7 +1214,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1244,7 +1244,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1274,7 +1274,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1304,7 +1304,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1333,7 +1333,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1363,7 +1363,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1393,7 +1393,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1423,7 +1423,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1453,7 +1453,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1483,7 +1483,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:40:34.629061Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1513,7 +1513,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:40:34.629061Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1542,7 +1542,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1572,7 +1572,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1602,7 +1602,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1627,12 +1627,12 @@
    "birim": "endeks",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-08",
-    "deger": "266.4808",
+    "donem": "2026-09",
+    "deger": "265.3228",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-22T20:38:23.869457Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1662,7 +1662,7 @@
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-24T05:26:29.857547Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1692,7 +1692,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-27",
-   "cekildi": "2026-11-27T15:10:55.045217Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1722,7 +1722,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1748,7 +1748,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1774,7 +1774,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1800,7 +1800,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1826,7 +1826,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1852,7 +1852,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1878,7 +1878,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1904,7 +1904,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1930,7 +1930,7 @@
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-19",
-   "cekildi": "2026-11-26T19:21:59.416865Z",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1955,8 +1955,8 @@
     "deger": "206.2",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-27",
-   "cekildi": "2026-11-27T15:10:55.045217Z",
+   "kaynak_guncelleme": "2026-11-28",
+   "cekildi": "2026-11-30T17:00:11.836746Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

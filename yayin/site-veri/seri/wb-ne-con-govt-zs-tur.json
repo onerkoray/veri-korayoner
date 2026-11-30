@@ -23,7 +23,8 @@
  "kaynak_adi": "General government final consumption expenditure (% of GDP)",
  "kaynak_not": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
  "kaynak_guncelleme": "2026-11-11",
- "cekildi": "2026-11-26T19:21:59.416865Z",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-11-30T17:00:11.836746Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
