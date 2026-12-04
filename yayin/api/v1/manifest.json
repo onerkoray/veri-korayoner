@@ -1,5 +1,5 @@
 {
- "release_id": "b5d1526ff08fb2fdb4ef90e3fbcbb908008533c5a9872fc9c51e3356f9fd4e21",
+ "release_id": "69e2b47f7b524321d9e06c8d226f2977fa79ddf866b553cb7e3f7126fa669d7e",
  "series_count": 67,
  "observation_count": 8009,
  "files": [
@@ -10,8 +10,8 @@
   },
   {
    "path": "durum.json",
-   "bytes": 64955,
-   "sha256": "9fcdeaa30929b307dec7098834470680411d258bd8aaf82c55097428f55a6138"
+   "bytes": 65577,
+   "sha256": "eacee95eccdc3fa513f8028fe4c01556f9c756007b42124ba4ab9ef1d6a86e25"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -30,8 +30,8 @@
   },
   {
    "path": "emsal/bis-politika-faizi-tr.json",
-   "bytes": 227480,
-   "sha256": "9a0d1f94d139efa7db5998d99b87b58324b0c895130e886fcb2a6b23ea65de6b"
+   "bytes": 227807,
+   "sha256": "c6812d289d4e0b29602dc22b39a3c545a69b057fa1812ac2f84b56da485907fa"
   },
   {
    "path": "emsal/bis-tufe-yillik-tr.json",
@@ -90,8 +90,8 @@
   },
   {
    "path": "emsal/oecd-gsyh-buyume-yillik-tr.json",
-   "bytes": 83868,
-   "sha256": "dec80d114c0c74e0b06ab84c9db6d6f0ce13adc81cb0b8eed1d864f68cde8946"
+   "bytes": 83869,
+   "sha256": "27ac18cde792e8e448d40e00db303d1371e06870c0b304579518419698384822"
   },
   {
    "path": "emsal/oecd-is-guveni-tr.json",
@@ -250,18 +250,18 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65189,
-   "sha256": "7ace7f17d9a4d86a6155b9a71df594f8f26031a5fb88869b6d2d07ba327b2296"
+   "bytes": 65200,
+   "sha256": "4db83776d05be475bcf999d4f43fd7fda1522d744ca2ddaf58f154c43649c9bd"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "259dbfe17eb8bf2864d0d6c2be80d5b48ae6ba8099141524513be454c0bdbc0c"
+   "sha256": "ce03dbe463b70e0cd32a0152551f7e2131782755871d96e57f2d09e522dd3200"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 6756,
-   "sha256": "8fe664f708fffe3488e0382f78659d045a4b3b10e55e5c0dfcd54193ac97c49f"
+   "sha256": "3bcb4849a0368ae25d5b3f8a3f875118a9c9e2a80899656315c77d21be66c02d"
   },
   {
    "path": "panel/aylik.csv",
@@ -411,22 +411,22 @@
   {
    "path": "seri/eurostat-perakende-hacmi-tr.csv",
    "bytes": 31670,
-   "sha256": "828396279e585a081f16e6fade4e8f472e87fd62101ef692e22f08212d5ff472"
+   "sha256": "b6cc69c7e34ef8deb06dbffa6c8e832f06276b89f211b21039caeb6078f31b2a"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.json",
    "bytes": 15111,
-   "sha256": "951f3054cb8eb70ffc4566eddc1c383fff0c430c0555d83656980ce8a737a988"
+   "sha256": "b565f30bb59d7d2b7792af90a41214c2343a0ad04c0958edf926f92dc78a8835"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "59b37507cdd6a984dc5e824749ee38cbaf1bd7bfa79d3357a450473ca1aa9577"
+   "sha256": "aeabb680cc92c015b200f5588db71b155105dc51dfd3e49922d7a4b125ce6737"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "ce28ca6b8cea5ed53516fa316e7fe6afc48048d0e22a707b1131b5981ff75270"
+   "sha256": "3bae95868a662f551499411ff2b7bcf1f22b3c84d593d4e48b5881258a89155e"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -971,9 +971,9 @@
   {
    "path": "seriler.json",
    "bytes": 60788,
-   "sha256": "24694795aa56feac859e7f3262592557a44f4ed144987f8a4cf0032a207312b0"
+   "sha256": "bceb2a76ab210ab377af4ea4af7aed7e8c8e702f17b8392da149d52ddf1f88e9"
   }
  ],
- "generated_at": "2026-12-03T05:10:19.269708+00:00",
- "build_id": "47040308906"
+ "generated_at": "2026-12-04T06:09:26.783235+00:00",
+ "build_id": "47277912914"
 }
