@@ -1,5 +1,8 @@
 # veri.korayoner.dev
 
+<!-- project-logo -->
+<img src="web/public/favicon.svg" alt="veri.korayoner.dev logo" width="72">
+
 Uluslararası kurumların Türkiye verileri — kaynağıyla, birimiyle, çekildiği
 günle, lisansıyla ve revizyon geçmişiyle.
 
