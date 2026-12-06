@@ -188,18 +188,21 @@ test("hazır gösterge ve emsal grupları seçimi bağlantıya taşır", async (
   await expect(page.locator(".k-metrikler dd")).toHaveCount(3);
 });
 
-test("revizyon pilotu arşiv değerlerini ondalık basamaklarıyla ve Git kanıtıyla gösterir", async ({ page, baseURL }) => {
-  const oturum = { name: "onizleme_oturumu", value: "test" };
-  await page.context().addCookies([{ ...oturum, url: baseURL, httpOnly: true }]);
-  await page.route("**/api/v1/panel/*.json", async (r) => {
-    const cerez = await r.request().headerValue("cookie");
-    if (!cerez?.includes(`${oturum.name}=${oturum.value}`)) return r.fulfill({ status: 401 });
-    return r.continue();
+test("revizyon pilotu arşiv değerlerini ondalık basamaklarıyla ve Git kanıtıyla gösterir", async ({ page }) => {
+  // route(), Cookie başlığı ağ katmanına eklenmeden çalışabilir.
+  await page.addInitScript(() => {
+    const al = window.fetch.bind(window);
+    window.fetch = (girdi, secenekler) => {
+      const istek = new Request(girdi, secenekler);
+      const yol = new URL(istek.url).pathname;
+      if ((yol === "/api/revizyon" || yol.startsWith("/api/v1/panel/")) && istek.credentials !== "same-origin") {
+        return Promise.resolve(new Response(null, { status: 401 }));
+      }
+      return al(istek);
+    };
   });
   const sorgular: URL[] = [];
   await page.route("**/api/revizyon?*", async (r) => {
-    const cerez = await r.request().headerValue("cookie");
-    if (!cerez?.includes(`${oturum.name}=${oturum.value}`)) return r.fulfill({ status: 401 });
     sorgular.push(new URL(r.request().url()));
     await r.fulfill({ json: {
       seri: { id: TUFE, ad: "Yıllık enflasyon", birim: "yuzde", kaynak: "BIS", kaynak_kodu: "TÜFE", lisans: "BIS" },
