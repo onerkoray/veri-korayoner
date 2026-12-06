@@ -1,5 +1,5 @@
 {
- "release_id": "69e2b47f7b524321d9e06c8d226f2977fa79ddf866b553cb7e3f7126fa669d7e",
+ "release_id": "b0ccf34599a040eaaa4c8d6513d16ad7c6dba1eec6ffaee0863a89252dafb903",
  "series_count": 67,
  "observation_count": 8009,
  "files": [
@@ -10,8 +10,8 @@
   },
   {
    "path": "durum.json",
-   "bytes": 65577,
-   "sha256": "eacee95eccdc3fa513f8028fe4c01556f9c756007b42124ba4ab9ef1d6a86e25"
+   "bytes": 64955,
+   "sha256": "412d197fc4040ae47b95c0256bce531780539b4f83e845978dc203d66b296347"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -251,17 +251,17 @@
   {
    "path": "gozlemler.parquet",
    "bytes": 65200,
-   "sha256": "4db83776d05be475bcf999d4f43fd7fda1522d744ca2ddaf58f154c43649c9bd"
+   "sha256": "96e8781151d12ae081f22c79951d7264517d027c6bedae3ea09fa0b4dd6bd51e"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "ce03dbe463b70e0cd32a0152551f7e2131782755871d96e57f2d09e522dd3200"
+   "sha256": "4a346d28d872f39d750d91edeb01740575abd5f303b1549659a01d7ce279223e"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 6756,
-   "sha256": "3bcb4849a0368ae25d5b3f8a3f875118a9c9e2a80899656315c77d21be66c02d"
+   "sha256": "bb4a21bbff2b808e44d597d22901fae32be36cfa3b910a498421b4b0d741f4d5"
   },
   {
    "path": "panel/aylik.csv",
@@ -411,22 +411,22 @@
   {
    "path": "seri/eurostat-perakende-hacmi-tr.csv",
    "bytes": 31670,
-   "sha256": "b6cc69c7e34ef8deb06dbffa6c8e832f06276b89f211b21039caeb6078f31b2a"
+   "sha256": "84a57af97c687c861f2b0fb59e07a6436ed3ed46123af1dd7b0c40fee18aff2b"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.json",
    "bytes": 15111,
-   "sha256": "b565f30bb59d7d2b7792af90a41214c2343a0ad04c0958edf926f92dc78a8835"
+   "sha256": "9442b05cb063171ea06fed3f1fe5737d1b97dd1264a7b1bc6112d1778721b235"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "aeabb680cc92c015b200f5588db71b155105dc51dfd3e49922d7a4b125ce6737"
+   "sha256": "6810a9023b76214cc2ecd99ff7607a9a1fe020eb0ea81cb75a5f06d8a3e94635"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "3bae95868a662f551499411ff2b7bcf1f22b3c84d593d4e48b5881258a89155e"
+   "sha256": "36616b1f7c24f6fdb167dcc39ec545f47fb13d8d928a719826e73d56cac3593a"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -971,9 +971,9 @@
   {
    "path": "seriler.json",
    "bytes": 60788,
-   "sha256": "bceb2a76ab210ab377af4ea4af7aed7e8c8e702f17b8392da149d52ddf1f88e9"
+   "sha256": "87107d43132019723652f65bbf5972fbe113b178b448b807a5e7f446a4b3e61b"
   }
  ],
- "generated_at": "2026-12-04T06:09:26.783235+00:00",
- "build_id": "47277912914"
+ "generated_at": "2026-12-06T14:59:22.794285+00:00",
+ "build_id": "47663666368"
 }
