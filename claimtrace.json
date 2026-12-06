@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "locale": "tr-TR",
+  "rule": { "kind": "formatted_number", "fractionDigits": 2 },
+  "sources": {
+    "internet": { "kind": "artifact", "format": "csv", "path": "yayin/api/v1/seri/wb-it-net-user-zs-tur.csv" },
+    "yenilenebilir": { "kind": "artifact", "format": "csv", "path": "yayin/api/v1/seri/wb-eg-elc-rnew-zs-tur.csv" },
+    "neet": { "kind": "artifact", "format": "csv", "path": "yayin/api/v1/seri/ilo-neet-tr.csv" }
+  },
+  "claims": [
+    {
+      "id": "internet.tur.2025.readme",
+      "document": "README.md",
+      "source": "internet",
+      "type": "number",
+      "selector": { "kind": "row", "key": "donem", "equals": "2025", "column": "deger" }
+    },
+    {
+      "id": "internet.tur.2025",
+      "document": "docs/veri-iddialari.md",
+      "source": "internet",
+      "type": "number",
+      "selector": { "kind": "row", "key": "donem", "equals": "2025", "column": "deger" }
+    },
+    {
+      "id": "yenilenebilir.tur.2021",
+      "document": "docs/veri-iddialari.md",
+      "source": "yenilenebilir",
+      "type": "number",
+      "selector": { "kind": "row", "key": "donem", "equals": "2021", "column": "deger" }
+    },
+    {
+      "id": "neet.tur.2025",
+      "document": "docs/veri-iddialari.md",
+      "source": "neet",
+      "type": "number",
+      "selector": { "kind": "row", "key": "donem", "equals": "2025", "column": "deger" }
+    }
+  ]
+}

@@ -11,6 +11,9 @@ Eurostat, ILO. ECB'nin lisansı onaylı ama şu an yayımlanan serisi yok.
 
 ## Nasıl çalışır
 
+Örneğin Dünya Bankası serisine göre 2025 yılında Türkiye’de internet kullananların nüfusa oranı %<!-- claim:internet.tur.2025.readme -->89,77<!-- /claim -->.
+[Diğer örnekler ve denetim](docs/veri-iddialari.md).
+
 - `registry/kaynaklar.yaml` — kurumlar ve **lisans kapısı**. Yayın izni
   yalnız resmî kullanım şartı okunup kanıt adresi yazıldıktan sonra açılır.
   Seri izni kaynağınkini yalnız daraltabilir.

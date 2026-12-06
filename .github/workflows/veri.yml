@@ -19,6 +19,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  iddialar:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/claimtrace
+
   test:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: pipeline } }
@@ -72,7 +81,11 @@ jobs:
         continue-on-error: true
       - name: Denetle
         run: uv run veri denetle
+      - uses: ./.github/actions/claimtrace
+        id: iddia
+        continue-on-error: true
       - name: Değişiklik varsa commit et
+        if: steps.iddia.outcome == 'success'
         working-directory: .
         run: |
           if [ -z "$(git status --porcelain yayin)" ]; then echo "Değişiklik yok."; exit 0; fi
@@ -107,4 +120,7 @@ jobs:
           if [ -n "$no" ]; then gh issue comment "$no" --body "Yine: $KOSU"; else gh issue create --title "$baslik" --body "Düşen seri yazılmadı; eski dosya yerinde. Koşu: $KOSU"; fi
       - name: Kritik sağlık sonucu
         if: steps.saglik.outcome == 'failure'
+        run: exit 1
+      - name: İddia denetimi sonucu
+        if: always() && steps.iddia.outcome == 'failure'
         run: exit 1

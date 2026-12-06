@@ -7,3 +7,5 @@ node_modules/
 web/dist/
 .env
 dist/
+/claimtrace-report.json
+/claimtrace-report.html
