@@ -4,6 +4,7 @@
 // /api/v1/panel/{sıklık}.json dosyasını okur; durum adresin # kısmında tutulur.
 import Taban from "../layouts/Taban.astro";
 import Simge from "../components/Simge.astro";
+import RevizyonKarsilastirma from "../components/RevizyonKarsilastirma.astro";
 import "../styles/secim.css";
 import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu, emsal, grafikKaynagi, kisaKurum } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
@@ -64,6 +65,7 @@ const jsonld = {
       </div>
     </section>}
 
+    <RevizyonKarsilastirma seriler={ss} />
     <div class="g-calisma">
     <form class="g-kontrol" id="g-form" aria-label="Gezgin ayarları" hidden>
       <div class="g-kontrol-bas"><h2><Simge ad="emsal" boy={16} /> Analiz ayarları</h2><button type="button" class="secim-eylem" id="g-sonuca-git" hidden>Sonuçlara git ↓</button></div>

@@ -25,6 +25,8 @@ Eurostat, ILO. ECB'nin lisansı onaylı ama şu an yayımlanan serisi yok.
 - `web/` — Astro statik site. Panorama (`/`): KPI kartları ve enflasyon–faiz grafiği.
   Veri gezgini (`/gezgin`) panel veri setini, ülke karşılaştırması (`/karsilastir`)
   API izinli emsal dosyalarını tarayıcıda okur; durum adresin `#` kısmında durur.
+- `revizyon/` — Veri Gezgini'nde ilk ve son arşiv değerlerini karşılaştıran
+  [Rust ve PostgreSQL pilotu](revizyon/README.md).
 
 Kararlar: [mimari](docs/adr/0001-mimari.md) ·
 [depolama ve panel veri seti](docs/adr/0002-depolama-ve-panel.md) ·

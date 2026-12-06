@@ -188,6 +188,39 @@ test("hazır gösterge ve emsal grupları seçimi bağlantıya taşır", async (
   await expect(page.locator(".k-metrikler dd")).toHaveCount(3);
 });
 
+test("revizyon pilotu arşiv değerlerini ondalık basamaklarıyla ve Git kanıtıyla gösterir", async ({ page }) => {
+  const sorgular: URL[] = [];
+  await page.route("**/api/revizyon?*", async (r) => {
+    sorgular.push(new URL(r.request().url()));
+    await r.fulfill({ json: {
+      seri: { id: TUFE, ad: "Yıllık enflasyon", birim: "yuzde", kaynak: "BIS", kaynak_kodu: "TÜFE", lisans: "BIS" },
+      gozlemler: [{
+        donem: "2026-09", ilk: "29.7247590110", son: "29.7247590220", fark: "0.0000000110",
+        ilk_kayit: "2026-11-17", son_kayit: "2026-11-26", ilk_commit: "a".repeat(40),
+        son_commit: "b".repeat(40), ilk_yeni_donem: false, revizyon_sayisi: 1,
+      }],
+    } });
+  });
+  await page.goto("/gezgin");
+  await expect(page.locator(".g-tuval svg").first()).toBeVisible();
+  expect(sorgular).toHaveLength(0);
+  await page.getByText("İlk ve son değer karşılaştırması", { exact: true }).click();
+  const tablo = page.getByRole("region", { name: "İlk ve son değerler tablosu" });
+  await expect(tablo).toContainText("29,7247590110");
+  await expect(tablo).toContainText("0,0000000110");
+  await expect(tablo).toContainText("İlk arşiv kaydı");
+  await expect(tablo.getByRole("link").last()).toHaveAttribute("href", new RegExp("commit/b{40}$"));
+  const grafik = page.locator(".rev-tuval svg");
+  await expect(grafik).toHaveAttribute("aria-label", /arasındaki fark/);
+  await page.getByRole("button", { name: "İlk ve son değer", exact: true }).click();
+  await expect(grafik).toHaveAttribute("aria-label", /ilk ve son arşiv değerleri/);
+  expect(sorgular[0].searchParams.get("yalniz_revizyon")).toBe("true");
+  await page.getByRole("checkbox", { name: "Yalnız revizyonlu dönemler" }).uncheck();
+  await page.getByRole("button", { name: "Değerleri karşılaştır" }).click();
+  await expect.poll(() => sorgular.length).toBe(2);
+  expect(sorgular[1].searchParams.has("yalniz_revizyon")).toBe(false);
+});
+
 test.describe("Gezgin 2", () => {
   const NUF = "wb-sp-pop-totl-tur", GSYH = "wb-ny-gdp-mktp-cd-tur";
   test("geri/ileri tuşları görünümler arasında gezer", async ({ page }) => {

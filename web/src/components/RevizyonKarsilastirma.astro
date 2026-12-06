@@ -1,0 +1,102 @@
+---
+import Simge from "./Simge.astro";
+import { son, type Seri } from "../lib/veri";
+import pilot from "../../../revizyon/seriler.json";
+
+interface Props { seriler: Seri[] }
+const seriler = pilot.flatMap((id) => {
+  const s = Astro.props.seriler.find((x) => x.id === id && x.izin.api && x.izin.indirme);
+  return s ? [s] : [];
+});
+const sonYil = Math.max(...seriler.map((s) => Number(son(s)?.donem.slice(0, 4) ?? 1800)));
+---
+{seriler.length > 0 && (
+  <details class="g-revizyon" id="revizyon-incele">
+    <summary>
+      <span class="rev-simge"><Simge ad="tarih" boy={20} /></span>
+      <span><strong>İlk ve son değer karşılaştırması</strong><small>Bir göstergenin geçmişte nasıl revize edildiğini inceleyin.</small></span>
+      <Simge ad="asagi" boy={18} />
+    </summary>
+    <div class="rev-icerik">
+      <p class="rev-not">Tarihler Git arşivindeki kayıt günlerini gösterir. Seri arşive geçmiş yıllarıyla birlikte eklendiyse ilk sütunda eldeki en eski değer yer alır.</p>
+      <form class="rev-filtre" aria-label="Revizyon karşılaştırması ayarları" hidden>
+        <div class="secim-alani"><label class="secim-etiket" for="rev-seri">Karşılaştırılacak gösterge</label><span class="secim-kutu">
+          <select id="rev-seri" name="seri">{seriler.map((s) => <option value={s.id}>{s.baslik}</option>)}</select>
+        </span></div>
+        <div class="rev-yillar">
+          <div class="secim-alani"><label class="secim-etiket" for="rev-baslangic">İlk yıl</label>
+            <input class="secim-girdi" id="rev-baslangic" name="baslangic" type="number" min="1800" max="2200" value={Math.max(1800, sonYil - 4)} required />
+          </div>
+          <div class="secim-alani"><label class="secim-etiket" for="rev-bitis">Son yıl</label>
+            <input class="secim-girdi" id="rev-bitis" name="bitis" type="number" min="1800" max="2200" value={sonYil} required />
+          </div>
+        </div>
+        <label class="rev-sec"><input type="checkbox" name="yalniz_revizyon" value="true" checked /> Yalnız revizyonlu dönemler</label>
+        <button class="secim-eylem rev-uygula" type="submit">Değerleri karşılaştır</button>
+      </form>
+      <p class="rev-durum" role="status"></p>
+      <div class="rev-sonuc" hidden>
+        <div class="rev-gorunum" role="group" aria-label="Revizyon grafik görünümü">
+          <button type="button" class="secim-eylem" data-rev-gorunum="fark" aria-pressed="true">Revizyon farkı</button>
+          <button type="button" class="secim-eylem" data-rev-gorunum="deger" aria-pressed="false">İlk ve son değer</button>
+        </div>
+        <p class="rev-anahtar" hidden><span>İlk arşiv değeri</span><span>Son arşiv değeri</span></p>
+        <div class="rev-tuval"></div>
+        <p class="grafik-kaynak rev-kaynak"></p>
+        <div class="tablo-kutu rev-tablo" role="region" aria-label="İlk ve son değerler tablosu" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Dönem</th><th scope="col" class="n">İlk değer</th><th scope="col" class="n">Son değer</th><th scope="col" class="n">Fark (puan)</th><th scope="col">Git arşivi</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <noscript><p>Karşılaştırmayı açmak için JavaScript gerekir.</p></noscript>
+    </div>
+  </details>
+)}
+<script>
+  import "../scripts/revizyon";
+</script>
+<style>
+  .g-revizyon { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--panel-radius); box-shadow: var(--panel-golge); }
+  .g-revizyon summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: center;
+    cursor: pointer; padding: .8rem; border-radius: inherit; }
+  .g-revizyon summary::-webkit-details-marker { display: none; }
+  .g-revizyon summary:hover { background: var(--yuzey-2); }
+  .g-revizyon summary strong, .g-revizyon summary small { display: block; line-height: 1.4; }
+  .g-revizyon summary small { color: var(--soluk); font-size: .8rem; margin-top: .12rem; }
+  .g-revizyon summary > :global(svg) { color: var(--marka); }
+  .g-revizyon[open] summary > :global(svg) { transform: rotate(180deg); }
+  .rev-simge { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; background: var(--vurgu-acik); color: var(--marka); }
+  .rev-icerik { padding: .8rem; border-top: 1px solid var(--cizgi); }
+  .rev-not, .rev-durum { margin: 0 0 .7rem; color: var(--soluk); font-size: .86rem; }
+  .rev-durum { margin: .65rem 0 0; }
+  .rev-filtre:not([hidden]), .rev-yillar { display: grid; gap: .6rem; align-items: end; }
+  .rev-filtre:not([hidden]) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto; }
+  .rev-yillar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rev-sec { min-height: 2.75rem; display: flex; align-items: center; gap: .35rem; font-size: .84rem; }
+  .rev-sec input { accent-color: var(--marka); }
+  .rev-uygula { min-height: 2.75rem; padding-inline: .65rem; }
+  .rev-sonuc:not([hidden]) { display: grid; gap: .65rem; margin-top: .7rem; }
+  .rev-gorunum, .rev-anahtar:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .rev-gorunum button[aria-pressed="true"] { background: var(--vurgu-acik); color: var(--marka); }
+  .rev-anahtar { margin: 0; color: var(--soluk); font-size: .82rem; }
+  .rev-anahtar span { display: inline-flex; align-items: center; gap: .4rem; }
+  .rev-anahtar span::before { content: ""; display: inline-block; width: .62rem; height: .62rem; border: 2px solid var(--dv-mor); border-radius: 50%; }
+  .rev-anahtar span + span::before { border-color: var(--dv-1); background: var(--dv-1); }
+  .rev-tuval { min-width: 0; }
+  .rev-tuval :global(svg) { display: block; max-width: 100%; height: auto; }
+  .rev-tablo { max-height: 23rem; border-radius: 9px; background: var(--yuzey); font-size: .83rem; }
+  .rev-tablo table { min-width: 38rem; }
+  .rev-tablo :global(small) { display: block; color: var(--soluk); }
+  .rev-tablo :global(td.n) { white-space: nowrap; }
+  @media (max-width: 65rem) {
+    .rev-filtre:not([hidden]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .rev-uygula { justify-self: start; }
+  }
+  @media (max-width: 39rem) {
+    .rev-filtre:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .rev-sec { min-height: 2rem; }
+    .rev-tablo :global(th), .rev-tablo :global(td) { padding-inline: .38rem; }
+  }
+</style>
