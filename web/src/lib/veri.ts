@@ -157,7 +157,7 @@ export function deger(s: Pick<Seri, "birim" | "carpan">, ham: string | number | 
   }
 }
 export function birimAdi(b: string): string {
-  if (b === "milyon-kisi-basina") return "milyon kişi başına araştırmacı";
+  if (b === "milyon-kisi-basina") return "tam zaman eşdeğeri / milyon kişi";
   return ({ yuzde: "yüzde", "yuzde-gsyh": "GSYH'ye oran, yüzde", "yuzde-puan": "yüzde puan (iki oranın farkı)", USD: "ABD doları, cari", "PPP-2021-USD": "sabit 2021 uluslararası doları (SAGP)", abonelik: "100 kişi başına hat aboneliği", "TRY/USD": "1 ABD doları kaç TL", "TRY/EUR": "1 euro kaç TL", PPS: "satın alma gücü standardı (PPS)", yil: "yıl", kisi: "kişi", endeks: "endeks", puan: "puan (0–100 ölçek)", ay: "ay (ithalatı karşılama)", dogum: "kadın başına doğum" } as Record<string, string>)[b] ?? b;
 }
 export function siklikAdi(s: string): string {
