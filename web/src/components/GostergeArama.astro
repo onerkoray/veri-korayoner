@@ -1,7 +1,8 @@
 ---
 import "../styles/secim.css";
+import Simge from "./Simge.astro";
 ---
-<button type="button" id="hizli-ara-ac" class="secim-eylem" aria-haspopup="dialog" aria-controls="hizli-ara" hidden>Ara <kbd aria-hidden="true">/</kbd></button>
+<button type="button" id="hizli-ara-ac" class="secim-eylem" aria-haspopup="dialog" aria-controls="hizli-ara" hidden><Simge ad="ara" boy={15} /> Ara <kbd aria-hidden="true">/</kbd></button>
 <dialog id="hizli-ara" aria-labelledby="hizli-ara-baslik">
   <div class="hizli-bas">
     <h2 id="hizli-ara-baslik">Gösterge ara</h2>
@@ -97,11 +98,12 @@ import "../styles/secim.css";
 </script>
 <style>
   #hizli-ara-ac[hidden] { display: none; }
-  #hizli-ara-ac kbd { padding-inline: .25rem; margin-inline-start: .12rem; border: 1px solid var(--cizgi); }
+  #hizli-ara-ac { display: inline-flex; align-items: center; gap: .3rem; }
+  #hizli-ara-ac kbd { padding-inline: .28rem; margin-inline-start: .12rem; border: 1px solid var(--cizgi); border-radius: 4px; }
   @media (max-width: 40rem) { #hizli-ara-ac kbd { display: none; } }
   dialog { width: min(42rem, calc(100vw - 2rem)); max-height: min(82vh, 47rem); border: 1px solid var(--cizgi);
-    padding: 1rem; background: var(--yuzey); color: var(--metin); }
-  dialog::backdrop { background: #211f1c99; }
+    padding: 1.25rem; border-radius: var(--panel-radius); box-shadow: 0 24px 60px #08142344; background: var(--yuzey); color: var(--metin); }
+  dialog::backdrop { background: #0b1728a6; backdrop-filter: blur(3px); }
   .hizli-bas { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .75rem; }
   #hizli-ara-durum { color: var(--soluk); margin: .5rem 0; font-size: .82rem; min-height: 1.2em; }
   #hizli-ara-sonuc { padding: 0; margin: 0 0 .75rem; list-style: none; max-height: 43vh; overflow: auto; }

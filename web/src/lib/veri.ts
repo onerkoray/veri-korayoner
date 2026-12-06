@@ -45,6 +45,10 @@ export function gozlemEtiketi(s: Pick<Seri, "deger_turu" | "cekildi">, g: Gozlem
   return g.durum && g.durum !== "A" ? `Kaynak bayrağı: ${g.durum}` : null;
 }
 export function kaynaklar(): Kaynak[] { return oku("api/v1/kaynaklar.json").kaynaklar; }
+export function kisaKurum(kurum: string): string {
+  return kurum.replace(/\s*\(.*\)$/, "").replace("Uluslararası Ödemeler Bankası", "BIS")
+    .replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO").replace("Avrupa Merkez Bankası", "ECB");
+}
 /** Kayıttaki okuma bilgisi (site-veri/seriler.json): bağlam metni, not, ilişkili göstergeler. */
 export interface Baglam { baglam: string | null; not: string | null; iliskili: string[] }
 export function baglamlar(): Map<string, Baglam> {

@@ -3,27 +3,30 @@
 // değişim, küçük çizgi ve kaynak. Değer yalnız yayımlanmış seriden gelir; dönem kaynağın
 // dönemidir, çekim zamanı değil. Gecikme ve başarısız son çekim ayrı işaretlenir.
 import Kivilcim from "./Kivilcim.astro";
-import { deger, degerTuru, degisim, son, onceki, tarih, grafikKaynagi, type Seri, type SeriDurumu } from "../lib/veri";
+import Simge from "./Simge.astro";
+import type { ComponentProps } from "astro/types";
+import { deger, degerTuru, degisim, son, onceki, tarih, grafikKaynagi, kisaKurum, type Seri, type SeriDurumu } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
 
-interface Props { seri: Seri; ad: string; href: string; kaynak: string; hesap?: boolean; durum?: SeriDurumu; not?: string }
-const { seri, ad, href, kaynak, hesap = false, durum, not } = Astro.props;
+interface Props { seri: Seri; ad: string; href: string; simge: ComponentProps<typeof Simge>["ad"]; hesap?: boolean; durum?: SeriDurumu }
+const { seri, ad, href, simge, hesap = false, durum } = Astro.props;
 const sn = son(seri), on = onceki(seri), dg = degisim(seri);
 const n = seri.siklik === "aylik" ? 36 : seri.siklik === "ceyreklik" ? 20 : 15;
 ---
 {sn && (
-  <li class:list={["kpi", hesap && "kpi--hesap"]}>
+  <li class="kpi" data-simge={simge}>
     <a href={href}>
+      <span class="kpi-ust"><span class="kpi-simge"><Simge ad={simge} /></span><Simge ad="dis" boy={15} /></span>
       <span class="kpi-ad">{ad}</span>
-      <svg class="kpi-ok" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
       <span class="kpi-deger sayi">{deger(seri, sn.deger, true)}</span>
       <span class="kpi-donem">{donemAdi(sn.donem)}{seri.birim === "yuzde-gsyh" && " · GSYH'ye oran"}{degerTuru(seri) && ` · ${degerTuru(seri)!.toLocaleLowerCase("tr")}`}</span>
       {dg && on && (
-        <span class="kpi-deg sayi">{dg.metin}<span class="kpi-onceki"> · {donemAdi(on.donem)}: <span class="kpi-nw">{deger(seri, on.deger, true)}</span></span></span>
+        <span class="kpi-deg sayi" title={`Önceki dönem, ${donemAdi(on.donem)} · ${deger(seri, on.deger, true)}`}>
+          <span class="gizli">Önceki döneme göre </span>{dg.metin}
+        </span>
       )}
-      <Kivilcim seri={seri} n={n} />
-      <span class="kpi-kaynak">Kaynak · {grafikKaynagi(seri)}{hesap && " · bu sitenin hesabı"}</span>
-      {not && <span class="kpi-not">{not}</span>}
+      <Kivilcim seri={seri} n={n} alan />
+      <span class="kpi-kaynak" title={grafikKaynagi(seri)}>{kisaKurum(seri.kaynak.kurum)}{hesap && " verisiyle hesaplandı"}</span>
       {durum?.gecikti && <span class="hap hap--uyari">tahmini eşik aşıldı</span>}
       {durum && durum.ardisik_hata > 0 && (
         <span class="kpi-not">Son çekim başarısız; önceki veri gösteriliyor{durum.son_basarili_kontrol && ` (son başarılı kontrol ${tarih(durum.son_basarili_kontrol)})`}.</span>
@@ -32,20 +35,24 @@ const n = seri.siklik === "aylik" ? 36 : seri.siklik === "ceyreklik" ? 20 : 15;
   </li>
 )}
 <style>
-  .kpi { min-width: 0; grid-column: span 6; border-bottom: 1px solid var(--cizgi); }
+  .kpi { --kpi-renk: var(--dv-1); --kivilcim-renk: var(--kpi-renk); min-width: 0; grid-column: span 6; border: 1px solid var(--cizgi);
+    border-radius: var(--panel-radius); background: var(--yuzey); box-shadow: var(--panel-golge); }
   @media (min-width: 36rem) { .kpi { grid-column: span 4; } }
   @media (min-width: 70rem) { .kpi { grid-column: span 2; } }
-  .kpi a { position: relative; display: grid; gap: .3rem; align-content: start; padding: .9rem 1rem 1rem; height: 100%; text-decoration: none; color: inherit; box-sizing: border-box; }
-  .kpi a:hover .kpi-ad { text-decoration: underline; }
-  .kpi-ok { position: absolute; inset: .85rem .85rem auto auto; color: var(--soluk); opacity: .8; }
-  .kpi-ad { padding-right: .9rem; font-size: .82rem; font-weight: 600; color: var(--soluk); line-height: 1.3; min-height: 2.6em; }
-  .kpi-deger { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem); font-weight: 740; letter-spacing: -.035em; line-height: 1.05; }
-  .kpi-donem { font-size: .8rem; color: var(--metin); }
-  .kpi-deg { font-size: .78rem; font-weight: 600; }
-  .kpi-onceki { font-weight: 400; color: var(--soluk); }
-  .kpi-nw { white-space: nowrap; }
-  .kpi-kaynak { font: .69rem/1.4 var(--font); overflow-wrap: anywhere; color: var(--soluk); }
+  .kpi[data-simge="enflasyon"], .kpi[data-simge="denge"] { --kpi-renk: var(--dv-turuncu); }
+  .kpi[data-simge="isgucu"], .kpi[data-simge="reel"] { --kpi-renk: var(--dv-mor); }
+  .kpi a { display: grid; gap: .3rem; align-content: start; padding: .75rem .85rem; height: 100%; text-decoration: none; color: inherit; border-radius: inherit; }
+  .kpi:hover, .kpi:focus-within { border-color: var(--kpi-renk); }
+  .kpi a:hover .kpi-ad { color: var(--kpi-renk); }
+  .kpi-ust { display: flex; justify-content: space-between; align-items: center; color: var(--soluk); margin-bottom: .12rem; }
+  .kpi-simge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: var(--kpi-renk); background: color-mix(in srgb, var(--kpi-renk) 12%, var(--yuzey)); }
+  .kpi-ad { font-size: .81rem; font-weight: 660; color: var(--soluk); line-height: 1.3; }
+  .kpi-deger { font-size: clamp(1.6rem, 1.22rem + 1.15vw, 2.15rem); font-weight: 750; letter-spacing: -.045em; line-height: 1.05; }
+  .kpi-donem { font-size: .74rem; color: var(--soluk); }
+  .kpi-deg { justify-self: start; padding: .12rem .4rem; background: var(--yuzey-2); border-radius: 5px; font-size: .72rem; font-weight: 680; }
+  .kpi-kaynak { font: .7rem/1.4 var(--font); overflow-wrap: anywhere; color: var(--soluk); }
   .kpi-not { font-size: .72rem; color: var(--soluk); line-height: 1.35; }
-  @media (max-width: 27rem) { .kpi a { padding-inline: .7rem; } .kpi-ok { inset-inline-end: .65rem; } }
+  @media (max-width: 27rem) { .kpi a { padding-inline: .68rem; } }
+  @media (prefers-reduced-motion: no-preference) { .kpi { transition: border-color 160ms ease, translate 160ms ease; } .kpi:hover { translate: 0 -2px; } }
   .kpi .hap { justify-self: start; }
 </style>

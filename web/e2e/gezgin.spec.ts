@@ -141,6 +141,51 @@ test.describe("Panorama", () => {
     await expect(page.locator(".ana-durum")).toContainText(/· (?:[1-9]|1[0-2]) ay$/);
     expect(hata).toEqual([]);
   });
+
+  test("aylık inceleme klavyeyle ilerler ve gizlenen seriyi okumadan çıkarır", async ({ page }) => {
+    await page.goto("/#aralik=1");
+    await expect(page.locator(".ana-tuval svg")).toBeVisible();
+    await page.getByText("Aylık değerleri incele", { exact: true }).click();
+    const ay = page.getByRole("slider", { name: "Grafikte incelenen dönem" });
+    const ilkDonem = await ay.getAttribute("aria-valuetext");
+    await ay.press("ArrowLeft");
+    await expect(ay).not.toHaveAttribute("aria-valuetext", ilkDonem!);
+    await expect(page.locator("#ana-ay-degerleri div")).toHaveCount(4);
+    await page.getByRole("button", { name: "Yıllık TÜFE", exact: true }).click();
+    await expect(page.locator("#ana-ay-degerleri div")).toHaveCount(3);
+    await expect(page.locator("#ana-ay-degerleri")).not.toContainText("Yıllık TÜFE");
+  });
+
+  test("son açıklanan veriler kurum filtresini tüm göstergelere uygular ve sayfalar", async ({ page }) => {
+    await page.goto("/");
+    const satirlar = page.locator(".veri-akis-tablosu tbody tr:not([hidden])");
+    await expect(satirlar).toHaveCount(10);
+    await page.getByRole("button", { name: "Sonraki", exact: true }).click();
+    await expect(page.locator(".akis-sayfa [role=status]")).toContainText("11–20");
+    await page.getByLabel("Kurum", { exact: true }).selectOption({ label: "ILO" });
+    await expect(satirlar.first()).toBeVisible();
+    await expect(satirlar.locator(".kaynak-h").filter({ hasNotText: "ILO" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Önceki", exact: true })).toBeDisabled();
+  });
+});
+
+test("hazır gösterge ve emsal grupları seçimi bağlantıya taşır", async ({ page }) => {
+  await page.goto("/gezgin");
+  const isgucu = page.getByRole("button", { name: /İşgücü ve gençler/ });
+  await isgucu.click();
+  await expect(page).toHaveURL(/ilo-issizlik-tr.*s=yillik/);
+  await expect(isgucu).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(isgucu).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/karsilastir");
+  const latin = page.getByRole("button", { name: "Latin Amerika", exact: true });
+  await latin.click();
+  await expect(latin).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/#x=/);
+  await expect(page.locator('.k-ulkeler input[value="BRA"]')).toBeChecked();
+  await expect(page.locator('.k-ulkeler input[value="POL"]')).not.toBeChecked();
+  await expect(page.locator(".k-metrikler dd")).toHaveCount(3);
 });
 
 test.describe("Gezgin 2", () => {
@@ -367,8 +412,8 @@ test.describe("Tema ve başlık", () => {
     const acikVurgu = await vurgu();
     await d.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const zemin = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(zemin).toBe("rgb(33, 31, 28)");
-    expect(await vurgu()).toBe(acikVurgu);
+    expect(zemin).toBe("rgb(12, 20, 34)");
+    expect(await vurgu()).not.toBe(acikVurgu);
     await page.goto("/gezgin");                                    // başka sayfada da ilk boyamadan koyu
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.locator("#tema-dugme").click();
@@ -397,7 +442,7 @@ test.describe("Gösterge sayfası", () => {
     await expect(page.locator(".revizyon a[href*='github.com/onerkoray/veri-korayoner/commits']")).toBeVisible();
     await expect(page.locator("table thead").last()).toContainText("Bir yıl önceye göre");
     await expect(page.locator("table tbody tr").filter({ hasText: /^2023/ }).first()).toContainText("puan");   // Gini: puan farkı
-    await page.getByRole("link", { name: "Veri gezgininde aç →" }).click();
+    await page.getByRole("link", { name: "Veri gezgininde aç", exact: true }).click();
     await expect(page).toHaveURL(/gezgin#g=wb-si-pov-gini-tur&s=yillik&b=19\d\d$/);
     await expect(page.locator(".g-tuval svg")).toHaveCount(1);
   });
@@ -417,7 +462,7 @@ test.describe("Bağlam", () => {
 
   test("doğurganlık birimi ve değişimi", async ({ page }) => {
     await page.goto("/gosterge/wb-sp-dyn-tfrt-in-tur");
-    await expect(page.locator(".buyuk")).toContainText("çocuk");
+    await expect(page.locator(".seri-ozet > div").first()).toContainText("çocuk");
     await expect(page.locator("table thead").last()).toContainText("Bir yıl önceye göre");
   });
 });
@@ -466,7 +511,7 @@ test.describe("Sade Panorama", () => {
     await expect(page.locator("section.tema:not([hidden])")).toHaveCount(1);
     await sekmeler.nth(1).press("ArrowRight");
     await expect(sekmeler.nth(2)).toBeFocused();
-    await page.getByRole("link", { name: "Gösterge, kod veya kurum ara", exact: true }).click();
+    await page.getByRole("link", { name: "Katalogda ara", exact: true }).click();
     await expect(page).toHaveURL(/#gostergeler$/);
     await page.getByRole("searchbox", { name: "Gösterge, seri kodu veya kurum ara" }).fill("işsizlik");
     await expect(page.locator(".tema-sekme")).toBeHidden();

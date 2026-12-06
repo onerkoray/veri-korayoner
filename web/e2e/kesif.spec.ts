@@ -20,12 +20,12 @@ test("hızlı arama klavyeyle açılır ve göstergeyi bulur", async ({ page }) 
 
 test("hazır grup ve emsal medyanı yalnız karşılaştırılabilir serileri açar", async ({ page }) => {
   await page.goto("/gezgin");
-  const paket = page.getByLabel("Hazır gösterge grubu");
-  await expect(paket.locator("option")).toHaveCount(5);
-  await paket.selectOption({ label: "Büyüme, yatırım ve cari denge" });
+  const paketler = page.getByRole("region", { name: "Hazır gösterge grupları" });
+  await expect(paketler.getByRole("button")).toHaveCount(4);
+  await paketler.getByRole("button", { name: /Büyüme, yatırım ve cari denge/ }).click();
   await expect(page).toHaveURL(/s=yillik/);
   await expect(page.locator(".g-tuval svg")).toHaveCount(3);
-  await paket.selectOption({ label: "Enflasyon, faiz ve reel kur" });
+  await paketler.getByRole("button", { name: /Enflasyon, faiz ve reel kur/ }).click();
   const emsaller = page.getByRole("checkbox", { name: "Emsal medyanını ekle" });
   await emsaller.check();
   await expect(page).toHaveURL(/m=1/);

@@ -46,7 +46,8 @@ function baslat(form: HTMLFormElement) {
   const altKutu = form.querySelector<HTMLElement>("#g-alt-donem")!;
   const yillar = [...yilSec[0].options].map((o) => Number(o.value));
   const ara = form.querySelector<HTMLInputElement>("#g-ara")!;
-  const paket = form.querySelector<HTMLSelectElement>("#g-paket");
+  const paketler = document.querySelector<HTMLElement>(".g-paketler");
+  const paketDugmeleri = [...(paketler?.querySelectorAll<HTMLButtonElement>("[data-g-paket]") ?? [])];
   const emsalSec = form.querySelector<HTMLInputElement>("#g-emsal")!;
   const emsalKodlari = new Set(emsalSec.dataset.kodlar?.split(",") ?? []);
   const emsalOnbellek = new Map<string, Promise<Record<string, Nokta[]>>>();
@@ -126,7 +127,7 @@ function baslat(form: HTMLFormElement) {
   };
   let yazilanSecim = "";
   const formaYaz = () => {
-    if (paket) paket.value = [...paket.options].find((o) => o.value && ayniKume(o.value.split(","), durum.g))?.value ?? "";
+    paketDugmeleri.forEach((b) => b.setAttribute("aria-pressed", String(ayniKume(b.dataset.gPaket!.split(","), durum.g))));
     emsalSec.checked = durum.m;
     emsalSec.disabled = durum.v !== "grafik" || durum.o !== "deger";
     gorunumBaslik.textContent = GORUNUM_BASLIK[durum.v];
@@ -710,6 +711,11 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
   });
 
   for (const btn of hizli) btn.addEventListener("click", () => uygula({ b: hizliBas(Number(btn.dataset.gYil)), e: yillar.at(-1)!, p: 1, q: donemSayisi(durum.s) }));
+  for (const dugme of paketDugmeleri) dugme.addEventListener("click", () => {
+    const ids = dugme.dataset.gPaket!.split(",");
+    uygula({ g: ids, s: ortakSiklik(ids.map(siklikOf)), o: "deger" });
+  });
+  if (paketler) paketler.hidden = false;
   sonucUst.hidden = false;
   const sonucDugme = document.getElementById("g-sonuca-git");
   if (sonucDugme) {
@@ -720,11 +726,6 @@ ${c.b.baslik}: ${farkYaz(c.b, p.y)}` })),
   form.addEventListener("change", (e) => {
     if (e.target === emsalSec) {
       uygula({ m: emsalSec.checked });
-      return;
-    }
-    if (paket && e.target === paket) {
-      const ids = paket.value.split(",");
-      uygula({ g: ids, s: ortakSiklik(ids.map(siklikOf)), o: "deger" });
       return;
     }
     if (suzgec.includes(e.target as HTMLInputElement)) return;

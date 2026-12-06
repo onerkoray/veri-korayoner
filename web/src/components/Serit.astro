@@ -3,8 +3,8 @@
 // HTML ile konumlanır (yüzde sol), telefonda yazı küçülmez; JS gerekmez.
 import { type Sira, type Yaz } from "../lib/okuma.ts";
 import { ulkeAdi } from "../lib/veri";
-interface Props { sira: Sira; yaz: Yaz; atif: string }
-const { sira, yaz, atif } = Astro.props;
+interface Props { sira: Sira; yaz: Yaz; atif: string; ayrinti?: boolean }
+const { sira, yaz, atif, ayrinti = false } = Astro.props;
 const hepsi = [...sira.satirlar.map((s) => s.v), ...sira.toplamlar.map((t) => t.v), sira.medyan, 0];
 const lo = Math.min(...hepsi), hi = Math.max(...hepsi), pay = (hi - lo) * 0.04 || 1;
 const x = (v: number) => ((v - (lo - pay)) / (hi - lo + 2 * pay)) * 100;
@@ -28,6 +28,15 @@ const pm = x(sira.medyan);
 </div>
 <figcaption class="grafik-kaynak">Kaynak · {atif}</figcaption>
 </figure>
+{ayrinti && (
+  <details class="serit-ayrinti">
+    <summary>Ülke değerlerini göster</summary>
+    <dl>
+      {sira.satirlar.map((s) => <div class:list={[s.kod === "TUR" && "serit-ayrinti-tr"]}><dt>{ulkeAdi(s.kod)}</dt><dd>{yaz(s.v)}</dd></div>)}
+      {sira.toplamlar.map((s) => <div><dt>{ulkeAdi(s.kod)}</dt><dd>{yaz(s.v)}</dd></div>)}
+    </dl>
+  </details>
+)}
 <style>
   .konum-grafik { margin: 0; }
   .serit { position: relative; height: 4.6rem; margin: 0 .5rem; }
@@ -50,4 +59,10 @@ const pm = x(sira.medyan);
   .tr.sag .etk { left: auto; right: -.4rem; transform: none; }
   .tr.sol .etk { left: -.4rem; transform: none; }
   .medyan.sag .etk { transform: translateX(-100%); } .medyan.sol .etk { transform: none; }
+  .serit-ayrinti { margin-top: .75rem; border-top: 1px solid var(--cizgi); padding-top: .5rem; font-size: .83rem; }
+  .serit-ayrinti summary { color: var(--marka); cursor: pointer; font-weight: 650; }
+  .serit-ayrinti dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .35rem; margin: .6rem 0 0; }
+  .serit-ayrinti dl div { display: flex; justify-content: space-between; gap: .35rem; padding: .32rem .5rem; background: var(--yuzey-2); border-radius: 5px; }
+  .serit-ayrinti dl .serit-ayrinti-tr { background: var(--vurgu-acik); color: var(--marka); font-weight: 700; }
+  .serit-ayrinti dd { margin: 0; text-align: end; }
 </style>

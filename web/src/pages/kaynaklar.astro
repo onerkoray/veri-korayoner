@@ -60,7 +60,7 @@ const saat = (iso: string | null) => (iso ? `${tarih(iso)}, ${iso.slice(11, 16)}
           {ks.map((k) => {
             const [ad, sinif] = DURUM[k.durum] ?? [k.durum, "soluk"];
             return (
-              <tr>
+              <tr id={`kurum-${k.id}`}>
                 <th scope="row"><a href={k.adres}>{k.kurum}</a><br /><span class="alt">{k.ad}</span></th>
                 <td><span class={`hap hap--${sinif}`}>{ad}</span>{k.yayin.gosterim && say(k.id) === 0 && <><br /><span class="alt">İzin var, yayımlanan seri yok</span></>}</td>
                 <td>{k.erisim}</td>
@@ -77,17 +77,22 @@ const saat = (iso: string | null) => (iso ? `${tarih(iso)}, ${iso.slice(11, 16)}
   </section>
 </Taban>
 <style>
-  .giris { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; display: grid; gap: 1rem; }
+  .giris { padding-block: clamp(1.2rem, 3vw, 2.5rem) 1.5rem; display: grid; gap: .55rem; }
+  .giris .ozet { margin: 0; }
   .alt { color: var(--soluk); font-size: .8rem; }
   .uyari-listesi { margin: .35rem 0 0; padding-left: 1.1rem; }
   .dip { margin-top: 1.5rem; font-size: .88rem; }
   .saglik { display: grid; gap: .8rem; padding-bottom: 2rem; }
   .saglik .ozet { margin: 0; font-size: .92rem; }
-  .s-ozet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin: 0; border-top: 1px solid var(--metin); }
-  .s-ozet div { padding: .7rem 0; border-bottom: 1px solid var(--cizgi); }
+  .s-ozet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 0; }
+  .s-ozet div, .kaydir { border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); box-shadow: var(--panel-golge); }
+  .s-ozet div { padding: .7rem .9rem; }
   .s-ozet dt { font: 600 .68rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--soluk); }
   .s-ozet dd { margin: .25rem 0 0; font-size: 1.15rem; font-weight: 650; }
   @media (min-width: 48rem) { .s-ozet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .kucuk { font-size: .85rem; white-space: nowrap; }
   .kayit-bas { margin: 0 0 .8rem; }
+  table { min-width: 42rem; }
+  thead { background: var(--yuzey-2); }
+  tr:target { background: var(--vurgu-acik); }
 </style>

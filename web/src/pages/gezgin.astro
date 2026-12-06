@@ -3,19 +3,20 @@
 // Sunucuda: veri seti kataloğu (JS'siz okunur, dizinlenir). Tarayıcıda: gezgin.ts
 // /api/v1/panel/{sıklık}.json dosyasını okur; durum adresin # kısmında tutulur.
 import Taban from "../layouts/Taban.astro";
+import Simge from "../components/Simge.astro";
 import "../styles/secim.css";
-import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu, emsal, grafikKaynagi } from "../lib/veri";
+import { seriler, kaynaklar, TEMA, TEMA_SIRA, siklikAdi, tarih, uretildi, dolu, emsal, grafikKaynagi, kisaKurum } from "../lib/veri";
 import { donemAdi } from "../lib/okuma.ts";
 import { KISI_REF } from "../lib/kimlik";
 import { KATALOG } from "../lib/katalog-kimligi";
 
 const ss = seriler();
-const paketler = [
-  { ad: "Enflasyon, faiz ve reel kur", ids: ["bis-tufe-yillik-tr", "bis-politika-faizi-tr", "bis-reel-efektif-kur-tr"] },
-  { ad: "Büyüme, yatırım ve cari denge", ids: ["wb-ny-gdp-mktp-kd-zg-tur", "wb-ne-gdi-ftot-zs-tur", "wb-bn-cab-xoka-gd-zs-tur"] },
-  { ad: "İşgücü ve gençler", ids: ["ilo-issizlik-tr", "ilo-kadin-isgucune-katilim-tr", "ilo-neet-tr"] },
-  { ad: "Doğurganlık ve nüfusun yaşlanması", ids: ["wb-sp-dyn-tfrt-in-tur", "wb-sp-pop-dpnd-ol-tur"] },
-].filter((p) => p.ids.every((id) => ss.some((s) => s.id === id && s.izin.indirme)));
+const paketler = ([
+  { ad: "Enflasyon, faiz ve reel kur", simge: "faiz", ids: ["bis-tufe-yillik-tr", "bis-politika-faizi-tr", "bis-reel-efektif-kur-tr"] },
+  { ad: "Büyüme, yatırım ve cari denge", simge: "buyume", ids: ["wb-ny-gdp-mktp-kd-zg-tur", "wb-ne-gdi-ftot-zs-tur", "wb-bn-cab-xoka-gd-zs-tur"] },
+  { ad: "İşgücü ve gençler", simge: "isgucu", ids: ["ilo-issizlik-tr", "ilo-kadin-isgucune-katilim-tr", "ilo-neet-tr"] },
+  { ad: "Doğurganlık ve yaşlanma", simge: "katman", ids: ["wb-sp-dyn-tfrt-in-tur", "wb-sp-pop-dpnd-ol-tur"] },
+] as const).filter((p) => p.ids.every((id) => ss.some((s) => s.id === id && s.izin.indirme)));
 const SIRA = ["gunluk", "haftalik", "aylik", "ceyreklik", "yariyillik", "yillik"];
 const var_ = (s: (typeof ss)[number], h: string) => s.izin.indirme && SIRA.indexOf(h) >= SIRA.indexOf(s.siklik);
 const gruplar = TEMA_SIRA.map((t) => ({ t, ad: TEMA[t], liste: ss.filter((s) => s.tema === t) })).filter((g) => g.liste.length);
@@ -24,9 +25,8 @@ const ilkYil = Math.min(...yillar), sonYil = Math.max(...yillar);
 const panelSayisi = ss.filter((s) => s.izin.indirme).length;
 const emsalKodlari = ss.filter((s) => s.izin.indirme && s.izin.api && emsal(s.id)).map((s) => s.id);
 const panelKaynak = kaynaklar().filter((k) => ss.some((s) => s.izin.indirme && s.kaynak.id === k.id));
-const kisaAd = (k: string) => k.replace(/\s*\(.*\)$/, "").replace("Uluslararası Ödemeler Bankası", "BIS").replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO");
-const kaynakListesi = new Intl.ListFormat("tr", { type: "conjunction" }).format(panelKaynak.map((k) => kisaAd(k.kurum)));
-const kurumlar = [...new Set(ss.map((s) => kisaAd(s.kaynak.kurum).replace("Avrupa Merkez Bankası", "ECB")))].sort((a, b) => a.localeCompare(b, "tr"));
+const kaynakListesi = new Intl.ListFormat("tr", { type: "conjunction" }).format(panelKaynak.map((k) => kisaKurum(k.kurum)));
+const kurumlar = [...new Set(ss.map((s) => kisaKurum(s.kaynak.kurum)))].sort((a, b) => a.localeCompare(b, "tr"));
 const sikliklar = SIRA.filter((h) => ss.some((s) => s.siklik === h));
 const site = "https://veri.korayoner.dev";
 const jsonld = {
@@ -51,17 +51,22 @@ const jsonld = {
 <Taban baslik="Veri gezgini — Türkiye makroekonomik panel veri seti | Türkiye Verisi" aciklama={`Türkiye'nin ${panelSayisi} makroekonomik serisi yıl, çeyrek ve ay düzeyinde: göstergeleri seçin, karşılaştırın, yıl×ay tablosunda görün, CSV indirin. Kaynak: ${kaynakListesi}.`} yol="/gezgin" jsonld={jsonld}>
   <div class="sar gezgin">
     <header class="g-bas">
-      <p class="etiket">Türkiye Verisi / Araştırma çalışma alanı</p>
       <h1>Veri gezgini</h1>
       <p class="g-kunye"><strong>{panelSayisi} seri</strong> · {ilkYil}–{sonYil} · {kaynakListesi} <a href="/yontem">Veri yöntemi ↗</a></p>
     </header>
 
+    {paketler.length > 0 && <section class="g-paketler" aria-labelledby="g-paket-bas" hidden>
+      <h2 id="g-paket-bas">Hazır gösterge grupları</h2>
+      <div class="g-paket-izgara">
+        {paketler.map((p) => <button type="button" data-g-paket={p.ids.join(",")} aria-pressed="false">
+          <span class="g-paket-simge"><Simge ad={p.simge} /></span><span>{p.ad}<small>{p.ids.length} gösterge</small></span>
+        </button>)}
+      </div>
+    </section>}
+
     <div class="g-calisma">
     <form class="g-kontrol" id="g-form" aria-label="Gezgin ayarları" hidden>
-      <div class="g-kontrol-bas"><h2>Analiz ayarları</h2><button type="button" class="secim-eylem" id="g-sonuca-git" hidden>Sonuçlara git ↓</button></div>
-      {paketler.length > 0 && <label class="secim-alani"><span class="secim-etiket">Hazır gösterge grubu</span><span class="secim-kutu">
-        <select id="g-paket"><option value="" disabled>Grup seçin</option>{paketler.map((p) => <option value={p.ids.join(",")}>{p.ad}</option>)}</select>
-      </span></label>}
+      <div class="g-kontrol-bas"><h2><Simge ad="emsal" boy={16} /> Analiz ayarları</h2><button type="button" class="secim-eylem" id="g-sonuca-git" hidden>Sonuçlara git ↓</button></div>
       <fieldset class="g-gostergeler">
         <legend>Göstergeler <span class="g-sayac" id="g-sayac"></span></legend>
         <div class="g-ara">
@@ -90,10 +95,10 @@ const jsonld = {
             <div class="g-tema">
               <p>{g.ad}</p>
               {g.liste.map((s) => (
-                <label class:list={["g-sec", !s.izin.indirme && "kapali"]} data-tema={g.t} data-arama={`${g.ad} ${s.id} ${s.kaynak_kod} ${s.kaynak.id} ${s.kaynak.kurum} ${s.kaynak_adi ?? ""}`} data-siklik={s.siklik} data-kurum={kisaAd(s.kaynak.kurum).replace("Avrupa Merkez Bankası", "ECB")}>
+                <label class:list={["g-sec", !s.izin.indirme && "kapali"]} data-tema={g.t} data-arama={`${g.ad} ${s.id} ${s.kaynak_kod} ${s.kaynak.id} ${s.kaynak.kurum} ${s.kaynak_adi ?? ""}`} data-siklik={s.siklik} data-kurum={kisaKurum(s.kaynak.kurum)}>
                   <input type="checkbox" name="g" value={s.id} disabled={!s.izin.indirme} data-atif={grafikKaynagi(s)} />
                   <span>{s.baslik}</span>
-                  <small>{kisaAd(s.kaynak.kurum).replace("Avrupa Merkez Bankası", "ECB")} · {siklikAdi(s.siklik).toLowerCase()}{!s.izin.indirme && " · yalnız gösterim"}<span class="g-uygunluk" hidden> · Seçili sıklıkta yok</span></small>
+                  <small>{kisaKurum(s.kaynak.kurum)} · {siklikAdi(s.siklik).toLowerCase()}{!s.izin.indirme && " · yalnız gösterim"}<span class="g-uygunluk" hidden> · Seçili sıklıkta yok</span></small>
                 </label>
               ))}
             </div>
@@ -198,16 +203,25 @@ const jsonld = {
   .g-emsal-ayar input { accent-color: var(--marka); }
   .g-emsal-ayar p { margin: .25rem 0 0; }
   .gezgin { display: grid; gap: 1.2rem; padding-block: clamp(1.2rem, 3vw, 2.5rem) 0; }
-  .g-bas { display: grid; gap: .45rem; padding-bottom: .9rem; border-bottom: 1px solid var(--metin); }
-  .g-bas h1 { font: 650 clamp(2.2rem, 4.1vw, 3.55rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+  .g-bas { display: grid; gap: .55rem; }
+  .g-bas h1 { font-size: clamp(2.1rem, 4vw, 3.4rem); letter-spacing: -.045em; }
+  .g-paketler:not([hidden]) { display: grid; gap: .65rem; }
+  .g-paketler h2 { font-size: 1rem; }
+  .g-paket-izgara { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .g-paket-izgara button { display: flex; align-items: center; gap: .65rem; min-height: 3.75rem; padding: .55rem .7rem; text-align: start;
+    font: 650 .84rem/1.35 var(--font); color: var(--metin); background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 10px; cursor: pointer; }
+  .g-paket-izgara button:hover, .g-paket-izgara button[aria-pressed="true"] { border-color: var(--marka); }
+  .g-paket-izgara button[aria-pressed="true"] { background: var(--vurgu-acik); }
+  .g-paket-simge { display: grid; flex: none; place-items: center; width: 34px; height: 34px; color: var(--marka); background: var(--vurgu-acik); border-radius: 8px; }
+  .g-paket-izgara small { display: block; color: var(--soluk); font-size: .72rem; font-weight: 500; }
   .g-bas .ozet, .g-kunye { margin: 0; }
   .g-kunye { display: flex; flex-wrap: wrap; column-gap: .4rem; font-size: .79rem; color: var(--soluk); }
   .g-kunye a { margin-inline-start: .35rem; }
   .g-calisma { display: grid; grid-template-columns: var(--sutunlar); gap: 1.3rem; align-items: start; }
-  .g-kontrol { display: grid; gap: 1rem; grid-column: span 3; border-inline-end: 1px solid var(--cizgi); padding-inline-end: 1rem; min-width: 0; }
+  .g-kontrol { display: grid; gap: 1rem; grid-column: span 3; padding: .85rem; min-width: 0; }
   .g-kontrol[hidden], .g-sonuc-ust[hidden] { display: none; }
   .g-kontrol-bas { display: flex; justify-content: space-between; align-items: center; gap: .25rem .65rem; flex-wrap: wrap; border-bottom: 1px solid var(--cizgi); padding-bottom: .65rem; }
-  .g-kontrol-bas h2 { margin: 0; color: var(--metin); font-size: 1.09rem; letter-spacing: 0; }
+  .g-kontrol-bas h2 { display: flex; align-items: center; gap: .45rem; margin: 0; color: var(--metin); font-size: 1.02rem; letter-spacing: 0; }
   @media (min-width: 56.01rem) { #g-sonuca-git { display: none; } }
   /* Masaüstü: ayarlar yapışkan ve ekran boyuyla sınırlı, kendi içinde kayar. Aksi halde
      satırın boyunu uzun ayar paneli belirliyor, yıllık görünümde kısa grafiklerin altında
@@ -217,12 +231,13 @@ const jsonld = {
       overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
   }
   .g-sonuclar { min-width: 0; grid-column: span 9; }
-  .g-sonuc-ust { display: grid; gap: .3rem; margin-bottom: .8rem; padding: .2rem 0 .65rem; border-bottom: 1px solid var(--cizgi); }
+  .g-sonuc-ust { display: grid; gap: .35rem; margin-bottom: .8rem; padding: .95rem; }
+  .g-kontrol, .g-sonuc-ust, .g-panel, .g-katalog > .kaydir { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--panel-radius); box-shadow: var(--panel-golge); }
   .g-secili { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin: .2rem 0 0; padding: 0; }
   .g-secili:empty { display: none; }
   .g-secili li { min-width: 0; }
   .g-secim-kaldir { display: flex; align-items: center; gap: .5rem; min-height: 2.25rem; padding: .22rem .45rem;
-    border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin);
+    border: 1px solid var(--cizgi); border-radius: 7px; background: var(--yuzey); color: var(--metin);
     font: 600 .75rem/1.35 var(--font); text-align: start; cursor: pointer; }
   .g-secim-kaldir:hover { border-color: var(--soluk); background: var(--yuzey-2); }
   .g-secim-kaldir span[aria-hidden] { margin-inline-start: auto; color: var(--soluk); font-size: 1.1rem; line-height: 1; }
@@ -230,7 +245,7 @@ const jsonld = {
   .g-donem-kutulari, .g-alt-donem:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
   .g-alt-donem:not([hidden]) { margin-top: .45rem; }
   .g-hizli button { min-height: 2rem; padding: .15rem .38rem; border: 1px solid var(--cizgi);
-    background: var(--yuzey); color: var(--soluk); font: 600 .72rem/1.25 var(--font); cursor: pointer; }
+    background: var(--yuzey); color: var(--soluk); font: 600 .72rem/1.25 var(--font); cursor: pointer; border-radius: 6px; }
   .g-hizli button:hover { border-color: var(--soluk); }
   .g-hizli button[aria-pressed="true"] { border-color: var(--marka); color: var(--marka); text-decoration: underline; text-underline-offset: .22em; }
   .g-istatistik { font-size: .82rem; min-width: 43rem; }
@@ -248,11 +263,11 @@ const jsonld = {
   .iliski-cubuk span { display: block; height: 100%; background: var(--dv-1); }
   .iliski-cubuk[data-eksi] span { background: var(--dv-kotu); }
   @media (max-width: 72rem) and (min-width: 56.01rem) { .g-kontrol { grid-column: span 4; } .g-sonuclar { grid-column: span 8; } }
-  @media (max-width: 56rem) { .g-kontrol, .g-sonuclar { grid-column: 1 / -1; } .g-kontrol { border-inline-end: 0; padding-inline-end: 0; } }
+  @media (max-width: 56rem) { .g-kontrol, .g-sonuclar { grid-column: 1 / -1; } }
   .g-kontrol fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .g-kontrol legend { font: 700 .8rem/1.4 var(--font); color: var(--metin); margin-bottom: .45rem; padding: 0; }
   .g-sayac { text-transform: none; letter-spacing: 0; font-weight: 500; }
-  .g-acilir { border-block: 1px solid var(--cizgi); }
+  .g-acilir { border: 1px solid var(--cizgi); border-radius: 8px; }
   .g-acilir > summary { padding: .6rem; font: 700 .8rem/1.4 var(--font); cursor: pointer; }
   .g-acilir[open] > summary { border-bottom: 1px solid var(--cizgi); }
   .g-acilir summary span { float: inline-end; color: var(--soluk); font: 550 .72rem/1.55 var(--mono); }
@@ -260,7 +275,7 @@ const jsonld = {
   .g-temalar { display: grid; gap: .7rem; max-height: clamp(12rem, 37vh, 19rem); overflow: auto; padding: .5rem; }
   .g-tema > p { margin: 0 0 .25rem; padding: .2rem .3rem; color: var(--soluk); font: 650 .74rem/1.4 var(--font); }
   .g-sec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .48rem; align-items: start;
-    padding: .34rem .3rem; border: 1px solid transparent; cursor: pointer; font-size: .82rem; line-height: 1.35; }
+    padding: .34rem .3rem; border: 1px solid transparent; border-radius: 6px; cursor: pointer; font-size: .82rem; line-height: 1.35; }
   .g-sec:hover { background: var(--yuzey-2); }
   .g-sec:has(input:checked) { border-color: var(--cizgi); background: var(--yuzey-2); }
   .g-sec input { margin: .15rem 0 0; accent-color: var(--dv-1); }
@@ -273,16 +288,16 @@ const jsonld = {
   .g-dugme label { position: relative; min-width: 0; }
   .g-dugme input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .g-dugme span { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 2.45rem;
-    padding: .35rem .25rem; border: 1px solid var(--cizgi); color: var(--soluk);
+    padding: .35rem .25rem; border: 1px solid var(--cizgi); border-radius: 7px; color: var(--soluk);
     font: 650 .76rem/1.3 var(--font); text-align: center; }
   .g-dugme label:hover span { border-color: var(--soluk); }
-  .g-dugme input:checked + span { background: var(--metin); color: var(--bg); border-color: var(--metin); }
+  .g-dugme input:checked + span { background: var(--vurgu-acik); color: var(--marka); border-color: var(--marka); }
   .g-dugme input:focus-visible + span { outline: 2px solid var(--vurgu); outline-offset: 2px; }
   .g-dugme input:disabled + span { opacity: .4; }
   .g-not.g-olcek-not { margin: -.5rem 0 0; }
   .g-eylem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; border-top: 1px solid var(--cizgi); padding-top: .85rem; }
   .g-eylem .g-indir { padding-inline: .4rem; line-height: 1.35; }
-  .g-indir, .g-eylem-d { font: 600 .78rem/1 var(--mono); padding: .6rem .9rem; min-height: 2.5rem; background: none; color: var(--metin); border: 1px solid var(--metin); cursor: pointer; }
+  .g-indir, .g-eylem-d { font: 650 .78rem/1 var(--font); padding: .6rem .9rem; min-height: 2.5rem; background: none; color: var(--metin); border: 1px solid var(--metin); border-radius: 8px; cursor: pointer; }
   .g-indir.ikincil { border-color: var(--cizgi); }
   .g-indir:hover, .g-eylem-d:hover { background: var(--metin); color: var(--bg); }
   .g-indir:focus-visible, .g-eylem-d:focus-visible, .g-ara input:focus-visible, .kaydir:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
@@ -315,7 +330,7 @@ const jsonld = {
   .g-durum { margin: 0; font-size: .82rem; color: var(--soluk); min-height: 1.2em; }
   .g-cikti { display: grid; gap: 1rem; }
   .g-cikti[data-bekle] { min-height: 52rem; }   /* ilk çizim gelene kadar yer ayır: katalog kaymasın */
-  .g-panel { border-top: 1px solid var(--cizgi); padding: .85rem 0 .65rem; min-width: 0; }
+  .g-panel { padding: clamp(.7rem, 1.5vw, 1rem); min-width: 0; }
   .g-panel-bas { display: flex; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; align-items: baseline; }
   .g-panel-bas a { font-weight: 650; text-decoration: none; }
   .g-panel-bas a:hover { text-decoration: underline; }

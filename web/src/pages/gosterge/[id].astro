@@ -4,6 +4,7 @@ import SeriGrafik from "../../components/SeriGrafik.astro";
 import Atif from "../../components/Atif.astro";
 import EmsalGrafik from "../../components/EmsalGrafik.astro";
 import Serit from "../../components/Serit.astro";
+import Simge from "../../components/Simge.astro";
 import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikAdi, TEMA, emsal, emsalNoktalari, noktalar, ulkeAdi, durum, degisiklikler, baglamlar, farkYaz, gozlemEtiketi, asilKaynak, grafikKaynagi, type Seri } from "../../lib/veri";
 import { oku, sirala, siraCumlesi, donemAdi, zaman, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
@@ -105,7 +106,11 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       <h1>{s.baslik}</h1>
       {degerTuru(s) && <p class="hap hap--bilgi" title="Kaynak bu seriyi kendi modeliyle tahmin ediyor; içinde bulunulan yılın değeri projeksiyondur.">{degerTuru(s)} ({s.kaynak.kurum.replace(/\s*\(.*\)$/, "")})</p>}
       {s.birim === "yuzde-puan" && <p class="kucuk">Değer iki oranın farkıdır; yüzde değil yüzde puan olarak okunur.</p>}
-      <p class="buyuk sayi">{deger(s, sn?.deger ?? null)} <span>{sn && donemAdi(sn.donem)}</span></p>
+      <dl class="seri-ozet">
+        <div><dt>Son gözlem</dt><dd class="buyuk sayi">{deger(s, sn?.deger ?? null)}</dd>{sn && <dd class="seri-alt">{donemAdi(sn.donem)}</dd>}</div>
+        {dg && <div><dt>Önceki döneme göre</dt><dd class="buyuk sayi">{dg.metin}</dd><dd class="seri-alt">{siklikAdi(s.siklik)}</dd></div>}
+        <div><dt>Gözlem sayısı</dt><dd class="buyuk sayi">{d.length.toLocaleString("tr-TR")}</dd>{d.length > 0 && <dd class="seri-alt">{donemAdi(d[0].donem)} – {donemAdi(d.at(-1)!.donem)}</dd>}</div>
+      </dl>
       <p class="guncellik">
         <span>Kaynağın son güncellemesi: {s.kaynak_guncelleme ? tarih(s.kaynak_guncelleme) : "bilinmiyor"}</span>
         {sd && <span>Son başarılı kontrol: {sd.son_basarili_kontrol ? tarih(sd.son_basarili_kontrol) : "bilinmiyor"}</span>}
@@ -114,13 +119,17 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       </p>
       {(gezginAdres || karsiAdres) && (
         <p class="eylem">
-          {gezginAdres && <a href={gezginAdres}>Veri gezgininde aç →</a>}
-          {karsiAdres && <a href={karsiAdres}>Emsallerle karşılaştır →</a>}
+          {gezginAdres && <a href={gezginAdres}><Simge ad="grafik" boy={16} /> Veri gezgininde aç</a>}
+          {karsiAdres && <a href={karsiAdres}><Simge ad="emsal" boy={16} /> Emsallerle karşılaştır</a>}
+          <a href="#tb"><Simge ad="veri" boy={16} /> Gözlemlere git</a>
         </p>
       )}
       {dg && <p class="ozet">Bir önceki döneme göre {dg.metin}. {s.birim.startsWith("yuzde") || s.birim === "puan" ? "Fark puan olarak: son değer eksi önceki" + (s.birim === "puan" ? "; parantezde göreli değişim (son ÷ önceki − 1)." : ".") : s.birim === "yil" ? "Fark yıl olarak: son değer eksi önceki." : "Değişim yüzde olarak: son ÷ önceki − 1."}</p>}
     </header>
 
+    <div class="seri-grafik">
+      <SeriGrafik seri={s} disari={s.izin.indirme ? { kaynak: `Kaynak · ${grafikKaynagi(s)}`, adres: new URL(kanonik).host + yol } : undefined}><a href={kaynakAdresi}>Kurumun veri kaydı</a></SeriGrafik>
+    </div>
     {okuma.length > 0 && (
       <section class="okuma" aria-labelledby="ok">
         <h2 id="ok">Veri ne söylüyor</h2>
@@ -152,7 +161,6 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       </section>
     )}
 
-    <SeriGrafik seri={s} disari={s.izin.indirme ? { kaynak: `Kaynak · ${grafikKaynagi(s)}`, adres: new URL(kanonik).host + yol } : undefined}><a href={kaynakAdresi}>Kurumun veri kaydı</a></SeriGrafik>
     {api && csv && d.length > 0 && <details class="gom">
       <summary>Grafiği sitenize gömün</summary>
       <label><span>HTML kodu</span><textarea readonly rows="3">{`<iframe src="${new URL(`/embed/${s.id}`, Astro.site).href}" title="${s.baslik.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")}" width="100%" height="520" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>`}</textarea></label>
@@ -255,17 +263,27 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
 </Taban>
 <style>
   .gom summary { cursor: pointer; font-weight: 650; }
-  .gom { border-block: 1px solid var(--cizgi); padding: .75rem 0; margin: 1rem 0; }
+  .gom { padding: .75rem 1rem; margin: 1rem 0; }
+  .seri-ozet > div, .gom, .okuma, .seri-grafik, .iki > section { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--panel-radius); box-shadow: var(--panel-golge); }
+  .seri-ozet { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); margin: .4rem 0 .2rem; max-width: 56rem; }
+  .seri-ozet > div { padding: .65rem .85rem; }
+  .seri-ozet dt, .seri-alt { color: var(--soluk); font-size: .78rem; }
+  .seri-ozet .seri-alt { margin: .25rem 0 0; }
+  .seri-ozet > div:first-child .buyuk { color: var(--marka); }
+  .seri-grafik { margin-top: 1rem; padding: clamp(.7rem, 1.65vw, 1.1rem); }
+  .seri-grafik > :global(.grafik) { margin: 0; padding: 0; border: 0; }
   .gom label { display: grid; gap: .3rem; margin-top: .55rem; }
   .gom textarea { width: 100%; background: var(--yuzey); color: var(--metin); border: 1px solid var(--cizgi); padding: .55rem; font: .8rem/1.5 var(--mono); }
   .gom p { margin-bottom: 0; font-size: .85rem; }
   .iz { padding-top: 1.5rem; font-size: .85rem; color: var(--soluk); }
   /* 306 satırlık tablo sayfanın %78'ini tutuyordu (24 Kasım 2026): kutu içinde kayar, başlık sabit. */
-  .gozlem-kutu { max-height: min(70vh, 34rem); max-width: 54rem; }
+  .gozlem-kutu { max-height: min(70vh, 34rem); max-width: 54rem; border-radius: 10px; background: var(--yuzey); }
   #tb { padding-top: 1.5rem; }
   .bas { display: grid; gap: .6rem; padding-block: 1rem 0; }
   .guncellik { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center; margin: 0; font-size: .82rem; color: var(--soluk); }
-  .eylem { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin: 0; font-weight: 600; font-size: .92rem; }
+  .eylem { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; font-weight: 650; font-size: .84rem; }
+  .eylem a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.4rem; padding: .35rem .65rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); text-decoration: none; }
+  .eylem a:hover { border-color: var(--marka); }
   .revizyon { display: grid; gap: .6rem; padding-top: 2rem; }
   .baglam { display: grid; gap: .6rem; padding-block: 1.5rem; max-width: 72ch; }
   .baglam p { margin: 0; }
@@ -280,9 +298,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   .olaylar { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: .9rem; }
   .olaylar time { color: var(--soluk); font-size: .82rem; margin-right: .5rem; }
   .olaylar .hap { margin-right: .3rem; }
-  .buyuk { margin: .4rem 0 0; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.4rem); font-weight: 750; letter-spacing: -.02em; line-height: 1; }
-  .buyuk span { font-size: 1rem; font-weight: 500; color: var(--soluk); letter-spacing: 0; }
-  .okuma { margin-top: 1.5rem; padding: 1rem 0; border-block: 1px solid var(--cizgi); }
+  .buyuk { margin: .25rem 0 0; font-size: clamp(1.45rem, 1.2rem + 1.3vw, 2.2rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.1; overflow-wrap: anywhere; }
+  .okuma { margin-top: 1.1rem; padding: 1rem; }
   .okuma h2 { font-size: 1.18rem; margin-bottom: .6rem; }
   .okuma ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; max-width: 70ch; }
   .okuma li { font-size: 1.02rem; }
@@ -292,7 +309,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   .sira { max-width: 30rem; }
   .sira tr.tr th, .sira tr.tr td { font-weight: 700; color: var(--dv-1); }
   .sira tr.toplam th, .sira tr.toplam td { color: var(--soluk); font-style: italic; }
-  .iki { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 1rem 0 2rem; }
+  .iki { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin: 1rem 0 2rem; }
+  .iki > section { padding: clamp(.7rem, 1.65vw, 1.1rem); }
   h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
   .bilgi { margin: 0; border-top: 1px solid var(--metin); }
   .bilgi div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--cizgi); font-size: .9rem; }

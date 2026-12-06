@@ -1,10 +1,12 @@
-/* Kâğıt, mürekkep ve Türkiye serileri için tek renk. */
 :root {
-  --bg: #faf8f3; --yuzey: #faf8f3; --yuzey-2: #f0ede6; --cizgi: #d6d2c9;
-  --metin: #22211e; --soluk: #5b5750; --vurgu: #863c38; --marka: #863c38;
-  --dv-1: #aa514c; --dv-2: #706d66; --dv-iyi: #5b5750; --dv-kotu: #863c38; --izgara: #dfdbd2;
+  --bg: #f4f6fa; --yuzey: #fff; --yuzey-2: #edf1f6; --cizgi: #dbe2eb;
+  --metin: #151f30; --soluk: #516079; --vurgu: #006f60; --marka: #006f60;
+  --dv-1: #007f71; --dv-2: #64748b; --dv-iyi: #087451; --dv-kotu: #a14226; --izgara: #e4eaf1;
+  --dv-mor: #7052be; --dv-turuncu: #b35315; --vurgu-acik: #e1f5ef;
+  --gece: #0b1728; --gece-metin: #f1f5f9; --gece-soluk: #adbbcf; --nane: #43d9b8;
+  --panel-radius: 16px; --panel-golge: 0 2px 4px #14294208, 0 8px 24px #14294205;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --serif: Georgia, "Times New Roman", serif;
+  --baslik-font: var(--font);
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --genislik: 1440px; --kenar: clamp(16px, 4vw, 40px);
   --sutunlar: repeat(12, minmax(0, 1fr));
@@ -14,16 +16,18 @@
    Değerler iki blokta aynıdır; tema-erken.js özniteliği ilk boyamadan önce koyar. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #211f1c; --yuzey: #211f1c; --yuzey-2: #2c2925; --cizgi: #48443e;
-    --metin: #f1ede5; --soluk: #bcb5aa; --vurgu: #e1a69e; --marka: #e1a69e;
-    --dv-2: #a59f96; --dv-iyi: #bcb5aa; --dv-kotu: #e1a69e; --izgara: #393631;
+    --bg: #0c1422; --yuzey: #121e30; --yuzey-2: #1a2940; --cizgi: #2d3d55;
+    --metin: #f1f5f9; --soluk: #adbbcf; --vurgu: #66e2c9; --marka: #66e2c9;
+    --dv-1: #43d9b8; --dv-2: #9bacc6; --dv-iyi: #7cdbba; --dv-kotu: #ffb493; --izgara: #26364c;
+    --dv-mor: #bda3ff; --dv-turuncu: #ffad6c; --vurgu-acik: #173a3c;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #211f1c; --yuzey: #211f1c; --yuzey-2: #2c2925; --cizgi: #48443e;
-  --metin: #f1ede5; --soluk: #bcb5aa; --vurgu: #e1a69e; --marka: #e1a69e;
-  --dv-2: #a59f96; --dv-iyi: #bcb5aa; --dv-kotu: #e1a69e; --izgara: #393631;
+  --bg: #0c1422; --yuzey: #121e30; --yuzey-2: #1a2940; --cizgi: #2d3d55;
+  --metin: #f1f5f9; --soluk: #adbbcf; --vurgu: #66e2c9; --marka: #66e2c9;
+  --dv-1: #43d9b8; --dv-2: #9bacc6; --dv-iyi: #7cdbba; --dv-kotu: #ffb493; --izgara: #26364c;
+  --dv-mor: #bda3ff; --dv-turuncu: #ffad6c; --vurgu-acik: #173a3c;
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -35,7 +39,7 @@ a:hover { color: var(--vurgu); }
 :focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
 .sar { max-width: var(--genislik); margin: 0 auto; padding-inline: var(--kenar); }
 .etiket { font: 600 .7rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soluk); margin: 0; }
-h1, h2, h3 { font-family: var(--serif); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; margin: 0; }
+h1, h2, h3 { font-family: var(--baslik-font); line-height: 1.15; letter-spacing: -.035em; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem); }
 h2 { font-size: clamp(1.3rem, 1.1rem + .9vw, 1.7rem); }
 .ozet { color: var(--soluk); max-width: 62ch; }

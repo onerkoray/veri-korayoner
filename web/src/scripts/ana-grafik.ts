@@ -6,7 +6,7 @@ import { aralikBaslangici, genisTablo, type AnaSeri } from "../lib/ana-grafik-ce
 import { dosyaIndir, grafikIndir, kaynakliSvg } from "../lib/grafik-indir.ts";
 import { ucEtiketleri } from "../lib/grafik-etiket.ts";
 
-const RENK = "var(--dv-1)";
+const RENK: Record<string, string> = { faiz: "var(--dv-1)", enf: "var(--dv-turuncu)", reel: "var(--dv-mor)" };
 const STIL: Record<string, string> = { enf: "6 3", reel: "2 3" };
 const KISA: Record<string, string> = { faiz: "Politika faizi", enf: "Yıllık TÜFE", reel: "Reel faiz" };
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -23,6 +23,9 @@ function kur(tuval: HTMLElement) {
   const durumP = bolum.querySelector<HTMLElement>(".ana-durum")!;
   const aralikD = [...bolum.querySelectorAll<HTMLButtonElement>(".ana-aralik button")];
   const seriD = [...bolum.querySelectorAll<HTMLButtonElement>(".ana-seri button")];
+  const incele = bolum.querySelector<HTMLDetailsElement>(".ana-incele")!;
+  const ay = bolum.querySelector<HTMLInputElement>("#ana-ay")!;
+  const ayDegerleri = bolum.querySelector<HTMLElement>("#ana-ay-degerleri")!;
 
   const h = new URLSearchParams(location.hash.slice(1));
   let yil = [0, 1, 3, 5, 10].includes(Number(h.get("aralik"))) && h.has("aralik") ? Number(h.get("aralik")) : 10;
@@ -34,19 +37,49 @@ function kur(tuval: HTMLElement) {
   const hashYaz = () => history.replaceState(null, "", parca() || location.pathname);
 
   let tablo: ReturnType<typeof genisTablo> = [];
+  let ayCizgisi: SVGLineElement | undefined;
+  let ayKonumu: ((t: Date) => number) | undefined;
+
+  function ayiGoster() {
+    const satir = tablo[ay.valueAsNumber];
+    if (!satir) return;
+    const metin = donemAdi(satir.donem);
+    ay.setAttribute("aria-valuetext", metin);
+    const hucre = (ad: string, deger: string) => {
+      const kutu = document.createElement("div");
+      kutu.append(Object.assign(document.createElement("dt"), { textContent: ad }), Object.assign(document.createElement("dd"), { textContent: deger }));
+      return kutu;
+    };
+    ayDegerleri.replaceChildren(hucre("Dönem", metin), ...seriler.filter((s) => acik.has(s.k)).map((s) => {
+      const v = satir.v[s.k];
+      return hucre(s.ad, v == null ? "Veri yok" : yuzde(v));
+    }));
+    if (ayCizgisi && ayKonumu) {
+      const x = String(ayKonumu(tarih(satir.donem)));
+      ayCizgisi.setAttribute("x1", x);
+      ayCizgisi.setAttribute("x2", x);
+      ayCizgisi.setAttribute("visibility", incele.open ? "visible" : "hidden");
+    }
+  }
+  ay.addEventListener("input", ayiGoster);
+  incele.addEventListener("toggle", ayiGoster);
+
   function ciz() {
     aralikD.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.yil) === yil)));
     seriD.forEach((b) => b.setAttribute("aria-pressed", String(acik.has(b.dataset.seri!))));
     const gorunen = seriler.filter((s) => acik.has(s.k));
     const bas = aralikBaslangici(seriler, yil);
+    const eskiDonem = tablo[ay.valueAsNumber]?.donem;
     tablo = genisTablo(gorunen, bas);
     tuval.replaceChildren();
+    incele.hidden = !tablo.length;
     if (!gorunen.length) { durumP.textContent = "Grafik için en az bir seri seçin."; return; }
     if (!tablo.length) { durumP.textContent = "Bu aralıkta seçili serilerin gözlemi yok; daha uzun bir aralık seçin."; return; }
     const ilk = tablo[0].donem, son = tablo.at(-1)!.donem;
     durumP.textContent = `${donemAdi(ilk)} – ${donemAdi(son)} · ${tablo.length} ay`;
     const gen = tuval.clientWidth || 900;
-    const sag = gen < 530 ? 96 : 128, boy = gen < 520 ? 260 : 320;
+    const sag = gen < 420 ? 76 : gen < 530 ? 96 : 116;
+    const boy = gen < 520 ? 246 : 288;
     const uzun = gorunen.flatMap((s) => {
       const dolu = tablo.filter((r) => r.v[s.k] != null);
       let parca = 0;
@@ -63,11 +96,12 @@ function kur(tuval: HTMLElement) {
       marks: [
         Plot.gridY({ stroke: "var(--izgara)", strokeOpacity: 1 }),
         Plot.ruleY([0], { stroke: "var(--cizgi)" }),
+        ...(acik.has("enf") ? [Plot.areaY(uzun.filter((x) => x.k === "enf"), { x: "t", y: "v", z: "parca", fill: RENK.enf, fillOpacity: .08 })] : []),
         ...gorunen.flatMap((s) => {
           const veri = uzun.filter((x) => x.k === s.k);
           const tek = veri.filter((x, i) => veri[i - 1]?.parca !== x.parca && veri[i + 1]?.parca !== x.parca);
-          return [Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: RENK, strokeWidth: 2, strokeDasharray: STIL[s.k] }),
-            Plot.dot(tek, { x: "t", y: "v", fill: RENK, r: 3 })];
+          return [Plot.lineY(veri, { x: "t", y: "v", z: "parca", stroke: RENK[s.k], strokeWidth: 2, strokeDasharray: STIL[s.k] }),
+            Plot.dot(tek, { x: "t", y: "v", fill: RENK[s.k], r: 3 })];
         }),
         Plot.ruleX(tablo, Plot.pointerX({ className: "g-imlec", x: (r: { donem: string }) => tarih(r.donem), stroke: "var(--soluk)", strokeDasharray: "3 3" })),
         Plot.tip(tablo, Plot.pointerX({
@@ -88,8 +122,22 @@ function kur(tuval: HTMLElement) {
     p.setAttribute("aria-label", `Enflasyon ve politika faizi, ${donemAdi(ilk)}–${donemAdi(son)}. ${gorunen.map((s) => `${s.ad} son: ${sonSatir.v[s.k] == null ? "yok" : yuzde(sonSatir.v[s.k]!)}`).join("; ")}.`);
     ucEtiketleri(p, gorunen.flatMap((s) => {
       const n = uzun.findLast((x) => x.k === s.k);
-      return n ? [{ ...n, ad: KISA[s.k], renk: RENK }] : [];
+      return n ? [{ ...n, ad: KISA[s.k], renk: RENK[s.k] }] : [];
     }), boy, sag);
+    const x = p.scale("x");
+    ayKonumu = x && ((t) => x.apply(t));
+    ayCizgisi = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    ayCizgisi.setAttribute("data-izci", "");
+    ayCizgisi.setAttribute("y1", "14");
+    ayCizgisi.setAttribute("y2", String(boy - 30));
+    ayCizgisi.setAttribute("stroke", "var(--marka)");
+    ayCizgisi.setAttribute("stroke-dasharray", "4 4");
+    ayCizgisi.setAttribute("pointer-events", "none");
+    p.append(ayCizgisi);
+    const indeks = tablo.findIndex((r) => r.donem === eskiDonem);
+    ay.max = String(tablo.length - 1);
+    ay.value = String(indeks < 0 ? tablo.length - 1 : indeks);
+    ayiGoster();
     tuval.append(p);
   }
 

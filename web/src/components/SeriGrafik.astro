@@ -193,10 +193,10 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
 <style>
   .grafik { margin: 1.5rem 0; border-block: 1px solid var(--cizgi); padding: 1rem 0 .75rem; }
   .grafik-ust { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
-  .donem { display: inline-flex; border: 1px solid var(--cizgi); }
-  .donem button { font: 600 .72rem/1 var(--mono); letter-spacing: .05em; padding: .5rem .7rem; background: none; border: 0; color: var(--soluk); cursor: pointer; }
-  .donem button + button { border-left: 1px solid var(--cizgi); }
-  .donem button[aria-pressed="true"] { background: var(--metin); color: var(--bg); }
+  .donem { display: inline-flex; flex-wrap: wrap; gap: .2rem; padding: .2rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey-2); }
+  .donem[hidden] { display: none; }
+  .donem button { font: 650 .78rem/1 var(--font); padding: .5rem .7rem; background: none; border: 1px solid transparent; border-radius: 6px; color: var(--soluk); cursor: pointer; }
+  .donem button[aria-pressed="true"] { background: var(--yuzey); color: var(--marka); border-color: var(--cizgi); }
   .tuval { width: 100%; }
   .tuval { min-width: 0; }
   .tuval :global(svg) { display: block; width: 100%; max-width: 100%; height: auto; overflow: visible; }
@@ -207,7 +207,7 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
   .son { fill: var(--dv-1); }
   figcaption { color: var(--soluk); font-size: .82rem; margin-top: .5rem; }
   .grafik-indir { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: .65rem; }
-  .grafik-indir button { cursor: pointer; padding: .3rem .55rem; border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--metin); font-size: .8rem; }
+  .grafik-indir button { cursor: pointer; padding: .3rem .55rem; border: 1px solid var(--cizgi); border-radius: 7px; background: var(--yuzey); color: var(--metin); font-size: .8rem; }
   .grafik-indir span { color: var(--soluk); font-size: .8rem; }
   .grafik-donem-sec { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .7rem; margin-top: .7rem; font-size: .8rem; }
   .grafik-donem-sec[hidden], .grafik-indir[hidden] { display: none; }

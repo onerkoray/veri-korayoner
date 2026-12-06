@@ -20,6 +20,8 @@ function baslat(form: HTMLFormElement) {
   const ad = (k: string) => ulke[k] ?? k;
   const gSec = document.getElementById("k-gosterge") as HTMLSelectElement, dSec = document.getElementById("k-donem") as HTMLSelectElement;
   const kutular = [...form.querySelectorAll<HTMLInputElement>('input[name="u"]')];
+  const gruplar = form.querySelector<HTMLElement>(".k-gruplar")!;
+  const grupDugmeleri = [...gruplar.querySelectorAll<HTMLButtonElement>("[data-ulkeler]")];
   const cikti = document.getElementById("k-cikti")!, durumP = document.getElementById("k-durum")!;
   const csvDugmesi = document.getElementById("k-csv") as HTMLButtonElement;
   const el = <K extends keyof HTMLElementTagNameMap>(a: K, o: Partial<HTMLElementTagNameMap[K]> = {}, ...c: (Node | string)[]) => { const x = Object.assign(document.createElement(a), o); x.append(...c); return x; };
@@ -86,6 +88,12 @@ function baslat(form: HTMLFormElement) {
     if (d !== durum) return;
     // Bu göstergede verisi hiç olmayan ülkeler seçilemez; kullanıcının çıkardıkları süzülür.
     kutular.forEach((u) => { const var_ = !!v.ulkeler[u.value]?.length; u.disabled = !var_; u.checked = var_ && !d.x.includes(u.value); u.closest("label")!.title = var_ ? "" : "Bu göstergede verisi yok"; });
+    const etkinUlkeler = kutular.filter((u) => !u.disabled);
+    for (const dugme of grupDugmeleri) {
+      const kodlar = dugme.dataset.ulkeler!.split(",");
+      dugme.disabled = etkinUlkeler.filter((u) => kodlar.includes(u.value)).length < 2;
+      dugme.setAttribute("aria-pressed", String(!dugme.disabled && etkinUlkeler.every((u) => u.checked === kodlar.includes(u.value))));
+    }
     const ulkeler = Object.fromEntries(Object.entries(v.ulkeler).filter(([u]) => u === "EUU" || !d.x.includes(u)));
     const donemler = uygunDonemler(v.tr, ulkeler), trSon = v.tr.at(-1);
     const eski = !!trSon && !!donemler.length && tarihselKiyas(trSon.donem, donemler[0]);
@@ -117,6 +125,9 @@ function baslat(form: HTMLFormElement) {
     csvDugmesi.disabled = !k.indir;
     const trV = s.satirlar.find((r) => r.kod === "TUR")!.v;
     const y = (x: number) => yaz(k.birim, x);
+    const metrikler = [["Türkiye", y(trV)], ["Emsal medyanı", y(s.medyan)], ["Türkiye’nin sırası", `${s.sira} / ${s.toplam}`]];
+    cikti.append(el("dl", { className: "k-metrikler" }, ...metrikler.map(([ad, deger]) =>
+      el("div", {}, el("dt", { textContent: ad }), el("dd", { textContent: deger })))));
     durumP.textContent = `${k.baslik} · ${donemAdi(donem)} · ${s.toplam} ülke · kaynak ${k.kaynak}` +
       (trSon && tarihselKiyas(trSon.donem, donem) ? " · Tarihsel karşılaştırma" : "");
 
@@ -143,8 +154,8 @@ function baslat(form: HTMLFormElement) {
       y: { label: null, domain: satirlar.map((r) => r.ad) },
       marks: [
         // Türkiye vurgu renginde; emsaller nötr gri (değer etiketi her çubukta, renk tek taşıyıcı değil).
-        Plot.barX(satirlar.filter((r) => !r.tr), { className: "k-emsal-cubuk", x: "v", y: "ad", fill: "var(--dv-2)", fillOpacity: 0.58, insetTop: 5, insetBottom: 5 }),
-        Plot.barX(satirlar.filter((r) => r.tr), { x: "v", y: "ad", fill: "var(--dv-1)", insetTop: 5, insetBottom: 5 }),
+        Plot.barX(satirlar.filter((r) => !r.tr), { className: "k-emsal-cubuk", x: "v", y: "ad", fill: "var(--dv-2)", fillOpacity: 0.58, insetTop: 5, insetBottom: 5, rx: 3 }),
+        Plot.barX(satirlar.filter((r) => r.tr), { x: "v", y: "ad", fill: "var(--dv-1)", insetTop: 5, insetBottom: 5, rx: 3 }),
         Plot.ruleX([0], { stroke: "var(--cizgi)" }),
         Plot.ruleX([s.medyan], { stroke: "var(--metin)", strokeDasharray: "5 3", strokeWidth: 1.5 }),
         ...s.toplamlar.map((t) => Plot.ruleX([t.v], { stroke: "var(--metin)", strokeDasharray: "1 3", strokeWidth: 1.5 })),
@@ -195,6 +206,11 @@ function baslat(form: HTMLFormElement) {
 
   gSec.addEventListener("change", () => yerlestir({ g: gSec.value, d: "" }));
   dSec.addEventListener("change", () => yerlestir({ d: dSec.value }));
+  for (const dugme of grupDugmeleri) dugme.addEventListener("click", () => {
+    const kodlar = dugme.dataset.ulkeler!.split(",");
+    yerlestir({ x: kutular.filter((u) => !kodlar.includes(u.value)).map((u) => u.value) });
+  });
+  gruplar.hidden = false;
   kutular.forEach((u) => u.addEventListener("change", () => yerlestir({ x: kutular.filter((x) => !x.checked && !x.disabled).map((x) => x.value) })));
   form.addEventListener("submit", (e) => e.preventDefault());
   const adrestenKur = () => { const y = oku(); if (hashMetni(y) === hashMetni(durum)) return; durum = y; ciz(); };

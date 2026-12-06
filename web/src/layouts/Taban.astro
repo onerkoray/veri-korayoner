@@ -3,6 +3,8 @@ import "../styles/taban.css";
 import "../styles/veri-tablo.css";
 import { durum, tarih } from "../lib/veri";
 import GostergeArama from "../components/GostergeArama.astro";
+import Simge from "../components/Simge.astro";
+import type { ComponentProps } from "astro/types";
 interface Props { baslik: string; aciklama: string; yol: string; jsonld?: object; dil?: "tr" | "en"; ogGorsel?: string }
 const { baslik, aciklama, yol, jsonld, dil = "tr", ogGorsel } = Astro.props;
 const ing = dil === "en";
@@ -10,6 +12,7 @@ import manifest from "../../../yayin/api/v1/manifest.json";
 const kanonik = new URL(yol, Astro.site).href;
 const menu = ing ? [["/en", "Data guide"], ["/", "Dashboard (TR)"], ["/gezgin", "Explorer (TR)"], ["/api", "API"], ["/koray-oner", "Koray Öner"]]
   : [["/", "Panorama"], ["/gezgin", "Veri gezgini"], ["/karsilastir", "Karşılaştır"], ["/kaynaklar", "Kaynaklar"], ["/api", "API"], ["/yontem", "Yöntem"], ["/koray-oner", "Koray Öner"]];
+const simgeler: Record<string, ComponentProps<typeof Simge>["ad"]> = { "/": "pano", "/gezgin": "grafik", "/karsilastir": "emsal", "/kaynaklar": "veri" };
 const etkin = (h: string) => (h === "/" ? yol === "/" : yol.startsWith(h));
 // Veri durumu derlemede durum.json'dan (site her veri commit'inde yeniden derlenir).
 const d = durum();
@@ -51,8 +54,8 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#211f1c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1422" media="(prefers-color-scheme: dark)">
   <script is:inline src="/tema-erken.js"></script>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
 </head>
@@ -78,7 +81,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
         </button>
       </div>
       <nav aria-label={ing ? "Primary" : "Birincil"}>
-        <ul>{menu.map(([h, a]) => <li><a href={h} aria-current={etkin(h) ? "page" : undefined}>{a}</a></li>)}</ul>
+        <ul>{menu.map(([h, a]) => <li><a href={h} aria-current={etkin(h) ? "page" : undefined}>{simgeler[h] && <Simge ad={simgeler[h]} boy={15} />}{a}</a></li>)}</ul>
       </nav>
     </div>
   </header>
@@ -112,30 +115,30 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   .atla:hover { color: var(--bg); }
   main:focus { outline: none; }
   .ust { border-bottom: 1px solid var(--cizgi); background: var(--yuzey); }
-  .ust-ic { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; flex-wrap: wrap; }
+  .ust-ic { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; min-height: 66px; flex-wrap: wrap; }
   .marka { display: inline-flex; align-items: center; gap: .6rem; font-weight: 750; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
   .marka-isaret { flex: none; display: block; }
   .marka-vurgu { color: var(--marka); }
   /* Masaüstü: marka · menü · araçlar tek satır. Telefon: marka + araçlar, altında yatay kayan menü. */
   .ust-arac { order: 3; display: flex; align-items: center; gap: .5rem; }
   nav { order: 2; min-width: 0; }
-  nav ul { display: flex; gap: .3rem; list-style: none; margin: 0; padding: 0; }
-  nav a { text-decoration: none; color: var(--soluk); display: inline-flex; align-items: center; min-height: 2.25rem; font-size: .9rem; padding: .3rem .55rem; white-space: nowrap; }
-  nav a[aria-current="page"] { color: var(--marka); font-weight: 700; text-decoration: underline; }
+  nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; color: var(--soluk); display: inline-flex; align-items: center; gap: .37rem; min-height: 2.4rem; font-size: .85rem; font-weight: 610; padding: .3rem .6rem; border-radius: 8px; white-space: nowrap; }
+  nav a[aria-current="page"] { color: var(--marka); background: var(--vurgu-acik); font-weight: 730; }
   nav a:hover { background: var(--yuzey-2); color: var(--metin); }
   .ust-durum { display: inline-flex; align-items: center; gap: .4rem; font: 600 .7rem/1 var(--mono); letter-spacing: .03em; color: var(--soluk);
-    text-decoration: none; padding: .45rem .6rem; border: 1px solid var(--cizgi); white-space: nowrap; }
+    text-decoration: none; padding: .5rem .65rem; border: 1px solid var(--cizgi); border-radius: 8px; white-space: nowrap; }
   .ust-durum:hover { color: var(--metin); border-color: var(--metin); }
   .nokta { width: .5rem; height: .5rem; border-radius: 50%; }
   .nokta--iyi { background: var(--dv-iyi); }
   .nokta--uyari { background: var(--dv-kotu); }
   .tema-dugme { visibility: hidden; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .6rem;
-    font: 600 .7rem/1 var(--mono); color: var(--soluk); background: none; border: 1px solid var(--cizgi); cursor: pointer; }
+    font: 650 .75rem/1 var(--font); color: var(--soluk); background: none; border: 1px solid var(--cizgi); border-radius: 8px; cursor: pointer; }
   .tema-dugme:hover { color: var(--metin); border-color: var(--metin); }
   .tema-dugme svg circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
   .tema-dugme svg path { fill: currentColor; }
   @media (max-width: 70rem) { .ust-durum { display: none; } }
-  @media (max-width: 56rem) {
+  @media (max-width: 63rem) {
     .ust-ic { padding-top: .5rem; gap: .5rem 1rem; }
     .ust-arac { order: 2; margin-left: auto; }
     nav { order: 3; flex-basis: 100%; }
@@ -144,8 +147,9 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
     nav ul::-webkit-scrollbar { display: none; }
     nav li:last-child { padding-right: 2rem; }
   }
+  @media (max-width: 23rem) { .ust-ic { column-gap: .4rem; } .ust-arac { gap: .3rem; } .tema-dugme { padding-inline: .45rem; } .tema-ad { position: absolute; clip-path: inset(50%); } }
   main { min-height: 70vh; }
-  .alt { border-top: 1px solid var(--cizgi); margin-top: 4rem; padding-block: 2rem; color: var(--soluk); font-size: .85rem; }
+  .alt { border-top: 1px solid var(--cizgi); margin-top: 4rem; padding-block: 2rem; background: var(--yuzey); color: var(--soluk); font-size: .85rem; }
   .alt p { margin: .3rem 0; max-width: 80ch; }
   .alt-baglantilar, .alt-baglantilar ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
   .alt-baglantilar { justify-content: space-between; margin-bottom: .75rem; }
