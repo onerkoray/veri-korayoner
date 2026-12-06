@@ -54,7 +54,7 @@ function baslat(form: HTMLFormElement) {
   const emsalYukle = (id: string) => {
     const var_ = emsalOnbellek.get(id);
     if (var_) return var_;
-    const istek = fetch(`/api/v1/emsal/${id}.json`, { credentials: "omit", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) })
+    const istek = fetch(`/api/v1/emsal/${id}.json`, { credentials: "same-origin", redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000) })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json() as Promise<{ id: string; ulkeler: Record<string, { donem: string; deger: string | null }[]> }>;
@@ -79,7 +79,7 @@ function baslat(form: HTMLFormElement) {
     const hazir = onbellek.get(s);
     if (hazir) return hazir;
     const istek = new AbortController(), zaman = window.setTimeout(() => istek.abort(), 12_000);
-    const sonuc = fetch(`/api/v1/panel/${s}.json`, { signal: istek.signal, credentials: "omit", redirect: "error", referrerPolicy: "no-referrer" })
+    const sonuc = fetch(`/api/v1/panel/${s}.json`, { signal: istek.signal, credentials: "same-origin", redirect: "error", referrerPolicy: "no-referrer" })
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() as Promise<Panel>; })
       .then((panel) => { onbellek.set(s, panel); return panel; })
       .finally(() => { window.clearTimeout(zaman); if (bekleyen?.istek === istek) bekleyen = undefined; });

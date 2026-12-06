@@ -135,7 +135,7 @@ function baslat(bolum: HTMLDetailsElement) {
     for (const [ad, deger] of new FormData(form)) sorgu.set(ad, String(deger));
     try {
       const yanit = await fetch(`/api/revizyon?${sorgu}`, {
-        credentials: "omit", redirect: "error",
+        credentials: "same-origin", redirect: "error",
         signal: AbortSignal.any([istek.signal, AbortSignal.timeout(10000)]),
       });
       if (istek.signal.aborted) return;
