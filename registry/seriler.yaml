@@ -593,6 +593,30 @@ seriler:
     baglam: "Kamu ve özel araştırma-geliştirme harcamasının GSYH'ye oranı. Uzun vadeli verimlilik ve katma değerli üretim kapasitesinin girdisidir."
     iliskili: [wb-nv-ind-manf-zs-tur, wb-ny-gdp-pcap-pp-kd-tur, wb-it-net-user-zs-tur]
 
+  - id: unesco-arastirmaci-yogunlugu-tr
+    kaynak: unesco_uis
+    kod: RESDEN.INHAB.TFTE
+    ulke: TUR
+    baslik: "Milyon kişi başına araştırmacı"
+    tema: buyume
+    siklik: yillik
+    birim: milyon-kisi-basina
+    gecikme_gun: 1100
+    baglam: "Bir milyon kişi başına tam zaman eşdeğeri Ar-Ge araştırmacısı. Yarı zamanlı araştırma çalışması, araştırmaya ayrılan süre oranında hesaba katılır."
+    iliskili: [wb-gb-xpd-rsdv-gd-zs-tur, unesco-kadin-arastirmaci-payi-tr]
+
+  - id: unesco-kadin-arastirmaci-payi-tr
+    kaynak: unesco_uis
+    kod: FRESP.THC
+    ulke: TUR
+    baslik: "Kadın araştırmacıların payı"
+    tema: toplum
+    siklik: yillik
+    birim: yuzde
+    gecikme_gun: 1100
+    baglam: "Kadın araştırmacıların bütün Ar-Ge araştırmacıları içindeki yüzdesi. Araştırmaya ayrılan süreye göre ağırlıklandırma yapılmadan kişi sayıları kullanılır."
+    iliskili: [unesco-arastirmaci-yogunlugu-tr, wb-gb-xpd-rsdv-gd-zs-tur]
+
   - id: wb-it-net-user-zs-tur
     kaynak: world_bank
     kod: IT.NET.USER.ZS

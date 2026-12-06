@@ -7,7 +7,7 @@ Uluslararası kurumların Türkiye verileri — kaynağıyla, birimiyle, çekild
 günle, lisansıyla ve revizyon geçmişiyle.
 
 **Durum:** yayında ve dizine açık. Kaynaklar: BIS, Dünya Bankası, OECD,
-Eurostat, ILO. ECB'nin lisansı onaylı ama şu an yayımlanan serisi yok.
+Eurostat, ILO ve UNESCO UIS. ECB'nin lisansı onaylı ama şu an yayımlanan serisi yok.
 
 ## Nasıl çalışır
 

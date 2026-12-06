@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-06T14:55:15.408243Z",
+ "uretildi": "2026-12-06T15:01:48.607389Z",
  "kaynaklar": [
   {
    "id": "world_bank",
@@ -151,6 +151,28 @@
    "yayin": {
     "gosterim": true,
     "indirme": true,
+    "api": true
+   }
+  },
+  {
+   "id": "unesco_uis",
+   "ad": "UNESCO UIS — Bilim, Teknoloji ve Yenilik",
+   "kurum": "UNESCO Institute for Statistics (UIS)",
+   "adres": "https://databrowser.uis.unesco.org/",
+   "belge": "https://api.uis.unesco.org/api/public/documentation/",
+   "lisans": "CC BY-SA 4.0",
+   "lisans_kanit": "https://databrowser.uis.unesco.org/terms-and-conditions",
+   "lisans_inceleme": "2026-12-06",
+   "atif_zorunlu": true,
+   "kosullar": [
+    "Atıfta UNESCO Institute for Statistics (UIS), tam kaynak URL’si ve çekim tarihi belirtilir.",
+    "Uyarlamalar CC BY-SA 4.0 ile paylaşılır. UIS’in onayı veya bağlantısı ima edilmez."
+   ],
+   "durum": "aktif",
+   "erisim": "REST JSON",
+   "yayin": {
+    "gosterim": true,
+    "indirme": false,
     "api": true
    }
   },

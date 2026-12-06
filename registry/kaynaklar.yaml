@@ -202,6 +202,26 @@ kaynaklar:
         kurları ECB'nin kendi yayımıdır.
     yayin: { gosterim: true, indirme: true, api: true }
 
+  - id: unesco_uis
+    ad: UNESCO UIS — Bilim, Teknoloji ve Yenilik
+    kurum: UNESCO Institute for Statistics (UIS)
+    adres: https://databrowser.uis.unesco.org/
+    api: https://api.uis.unesco.org/api/public/data/indicators
+    belge: https://api.uis.unesco.org/api/public/documentation/
+    erisim: REST JSON
+    anahtar: false
+    durum: aktif
+    lisans:
+      ad: CC BY-SA 4.0
+      kanit: https://databrowser.uis.unesco.org/terms-and-conditions
+      inceleme_tarihi: 2026-12-06
+      atif_zorunlu: true
+      kosullar:
+        - "Atıfta UNESCO Institute for Statistics (UIS), tam kaynak URL’si ve çekim tarihi belirtilir."
+        - "Uyarlamalar CC BY-SA 4.0 ile paylaşılır. UIS’in onayı veya bağlantısı ima edilmez."
+      not: "JSON seri dosyasında tam sorgu adresi kaynak_not, çekim tarihi cekildi alanındadır."
+    yayin: { gosterim: true, indirme: false, api: true }
+
   - id: tcmb_evds
     ad: TCMB EVDS 3
     kurum: Türkiye Cumhuriyet Merkez Bankası

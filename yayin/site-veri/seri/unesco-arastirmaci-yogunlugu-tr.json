@@ -1,0 +1,178 @@
+{
+ "surum": 1,
+ "id": "unesco-arastirmaci-yogunlugu-tr",
+ "baslik": "Milyon kişi başına araştırmacı",
+ "ulke": "TUR",
+ "siklik": "yillik",
+ "birim": "milyon-kisi-basina",
+ "carpan": 1,
+ "tema": "buyume",
+ "kaynak": {
+  "id": "unesco_uis",
+  "ad": "UNESCO UIS — Bilim, Teknoloji ve Yenilik",
+  "kurum": "UNESCO Institute for Statistics (UIS)",
+  "adres": "https://databrowser.uis.unesco.org/",
+  "belge": "https://api.uis.unesco.org/api/public/documentation/",
+  "lisans": "CC BY-SA 4.0",
+  "lisans_kanit": "https://databrowser.uis.unesco.org/terms-and-conditions",
+  "lisans_inceleme": "2026-12-06",
+  "atif_zorunlu": true,
+  "kosullar": [
+   "Atıfta UNESCO Institute for Statistics (UIS), tam kaynak URL’si ve çekim tarihi belirtilir.",
+   "Uyarlamalar CC BY-SA 4.0 ile paylaşılır. UIS’in onayı veya bağlantısı ima edilmez."
+  ]
+ },
+ "kaynak_kod": "RESDEN.INHAB.TFTE",
+ "kaynak_adi": "Researchers per million inhabitants (FTE)",
+ "kaynak_not": "Ar-Ge anketleri; https://api.uis.unesco.org/api/public/data/indicators?indicator=RESDEN.INHAB.TFTE&geoUnit=TUR&indicatorMetadata=true&footnotes=false",
+ "kaynak_guncelleme": "2026-11-24",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-12-06T15:01:48.607389Z",
+ "izin": {
+  "gosterim": true,
+  "indirme": false,
+  "api": true
+ },
+ "gozlemler": [
+  {
+   "donem": "1996",
+   "deger": "294.0892",
+   "durum": null
+  },
+  {
+   "donem": "1997",
+   "deger": "302.97728",
+   "durum": null
+  },
+  {
+   "donem": "1998",
+   "deger": "298.97969",
+   "durum": null
+  },
+  {
+   "donem": "1999",
+   "deger": "312.68431",
+   "durum": null
+  },
+  {
+   "donem": "2000",
+   "deger": "355.04829",
+   "durum": null
+  },
+  {
+   "donem": "2001",
+   "deger": "344.81485",
+   "durum": null
+  },
+  {
+   "donem": "2002",
+   "deger": "360.00407",
+   "durum": null
+  },
+  {
+   "donem": "2003",
+   "deger": "484.24236",
+   "durum": null
+  },
+  {
+   "donem": "2004",
+   "deger": "496.59332",
+   "durum": null
+  },
+  {
+   "donem": "2005",
+   "deger": "567.50023",
+   "durum": null
+  },
+  {
+   "donem": "2006",
+   "deger": "612.17385",
+   "durum": null
+  },
+  {
+   "donem": "2007",
+   "deger": "705.52013",
+   "durum": null
+  },
+  {
+   "donem": "2008",
+   "deger": "742.74528",
+   "durum": null
+  },
+  {
+   "donem": "2009",
+   "deger": "801.95239",
+   "durum": null
+  },
+  {
+   "donem": "2010",
+   "deger": "882.50416",
+   "durum": null
+  },
+  {
+   "donem": "2011",
+   "deger": "977.26304",
+   "durum": null
+  },
+  {
+   "donem": "2012",
+   "deger": "1100.18611",
+   "durum": null
+  },
+  {
+   "donem": "2013",
+   "deger": "1175.90164",
+   "durum": null
+  },
+  {
+   "donem": "2014",
+   "deger": "1163.53689",
+   "durum": null
+  },
+  {
+   "donem": "2015",
+   "deger": "1136.18026",
+   "durum": null
+  },
+  {
+   "donem": "2016",
+   "deger": "1263.789",
+   "durum": null
+  },
+  {
+   "donem": "2017",
+   "deger": "1420.59574",
+   "durum": null
+  },
+  {
+   "donem": "2018",
+   "deger": "1585.08328",
+   "durum": null
+  },
+  {
+   "donem": "2019",
+   "deger": "1737.57621",
+   "durum": null
+  },
+  {
+   "donem": "2020",
+   "deger": "1964.65668",
+   "durum": null
+  },
+  {
+   "donem": "2021",
+   "deger": "2209.69913",
+   "durum": null
+  },
+  {
+   "donem": "2022",
+   "deger": "2478.67633",
+   "durum": null
+  },
+  {
+   "donem": "2023",
+   "deger": "2644.6573",
+   "durum": null
+  }
+ ]
+}

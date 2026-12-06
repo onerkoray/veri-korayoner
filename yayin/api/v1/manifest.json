@@ -1,7 +1,7 @@
 {
- "release_id": "b0ccf34599a040eaaa4c8d6513d16ad7c6dba1eec6ffaee0863a89252dafb903",
- "series_count": 67,
- "observation_count": 8009,
+ "release_id": "0a497fbef516c75dc510f4dccb4b3648ecfd8dc42d0b38cbaa8df22d9bc2f225",
+ "series_count": 69,
+ "observation_count": 8064,
  "files": [
   {
    "path": "degisiklikler.json",
@@ -10,8 +10,8 @@
   },
   {
    "path": "durum.json",
-   "bytes": 64955,
-   "sha256": "412d197fc4040ae47b95c0256bce531780539b4f83e845978dc203d66b296347"
+   "bytes": 67021,
+   "sha256": "50c4db32af4e6af1d23335a88992bc6f048354946653300d84318f1f4830ecfc"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -250,18 +250,18 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65200,
-   "sha256": "96e8781151d12ae081f22c79951d7264517d027c6bedae3ea09fa0b4dd6bd51e"
+   "bytes": 65657,
+   "sha256": "dcc1d8f23bc3a795e72c81563a4b914cf5a74064db6819fb6bbe8a9aa4ebf081"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "4a346d28d872f39d750d91edeb01740575abd5f303b1549659a01d7ce279223e"
+   "sha256": "083f2de6158f95cb5c60e6a9f54ce0ef14213031c2d03750ae0f422cd22a600a"
   },
   {
    "path": "kaynaklar.json",
-   "bytes": 6756,
-   "sha256": "bb4a21bbff2b808e44d597d22901fae32be36cfa3b910a498421b4b0d741f4d5"
+   "bytes": 7533,
+   "sha256": "5f3106ac3dda1f14f657279e8d372fe2c1841cefb9cbbeb8416d9204f2c5ba26"
   },
   {
    "path": "panel/aylik.csv",
@@ -557,6 +557,16 @@
    "path": "seri/oecd-tuketici-guveni-tr.json",
    "bytes": 20666,
    "sha256": "8b413dff1a27ca603c81337f74b7f0a18e51b77b8898c0e1a75b69d889c06191"
+  },
+  {
+   "path": "seri/unesco-arastirmaci-yogunlugu-tr.json",
+   "bytes": 3308,
+   "sha256": "2b17b0ef571c948e159a6232ed22802aed21430d1005fd3411c74aef81101495"
+  },
+  {
+   "path": "seri/unesco-kadin-arastirmaci-payi-tr.json",
+   "bytes": 3156,
+   "sha256": "c78bbc84c0d3f643e4688d04aba37081c29a3c1635994dc485c44973f3be8996"
   },
   {
    "path": "seri/wb-bn-cab-xoka-gd-zs-tur.csv",
@@ -970,10 +980,10 @@
   },
   {
    "path": "seriler.json",
-   "bytes": 60788,
-   "sha256": "87107d43132019723652f65bbf5972fbe113b178b448b807a5e7f446a4b3e61b"
+   "bytes": 62499,
+   "sha256": "0afb9833891040e693ec43b79a6a4312067ab985e70db7b40bf04ba9b809ddbd"
   }
  ],
- "generated_at": "2026-12-06T14:59:22.794285+00:00",
- "build_id": "47663666368"
+ "generated_at": "2026-12-06T15:03:07.396233+00:00",
+ "build_id": "0a497fbef516c75dc510f4dccb4b3648ecfd8dc42d0b38cbaa8df22d9bc2f225"
 }

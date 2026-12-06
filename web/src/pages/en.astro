@@ -9,7 +9,7 @@ const adlar: Record<string, string> = {
   bankacilik: "Banking and credit", konut: "Housing", "dis-ticaret": "Trade", toplum: "Population and society", enerji: "Energy",
 };
 const siklik: Record<string, string> = { yillik: "Annual", yariyillik: "Semi-annual", ceyreklik: "Quarterly", aylik: "Monthly", haftalik: "Weekly", gunluk: "Daily" };
-const kurum: Record<string, string> = { bis: "BIS", world_bank: "World Bank", oecd: "OECD", ilo: "ILO", eurostat: "Eurostat", ecb: "ECB" };
+const kurum: Record<string, string> = { bis: "BIS", world_bank: "World Bank", oecd: "OECD", ilo: "ILO", eurostat: "Eurostat", ecb: "ECB", unesco_uis: "UNESCO UIS" };
 const konular = temalar();
 const sayi = konular.reduce((n, t) => n + t.seriler.length, 0);
 const kurumlar = [...new Set(konular.flatMap((t) => t.seriler.map((s) => kurum[s.kaynak.id] ?? s.kaynak.ad)))];

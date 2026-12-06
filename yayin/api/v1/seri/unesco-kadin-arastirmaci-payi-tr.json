@@ -1,0 +1,173 @@
+{
+ "surum": 1,
+ "id": "unesco-kadin-arastirmaci-payi-tr",
+ "baslik": "Kadın araştırmacıların payı",
+ "ulke": "TUR",
+ "siklik": "yillik",
+ "birim": "yuzde",
+ "carpan": 1,
+ "tema": "toplum",
+ "kaynak": {
+  "id": "unesco_uis",
+  "ad": "UNESCO UIS — Bilim, Teknoloji ve Yenilik",
+  "kurum": "UNESCO Institute for Statistics (UIS)",
+  "adres": "https://databrowser.uis.unesco.org/",
+  "belge": "https://api.uis.unesco.org/api/public/documentation/",
+  "lisans": "CC BY-SA 4.0",
+  "lisans_kanit": "https://databrowser.uis.unesco.org/terms-and-conditions",
+  "lisans_inceleme": "2026-12-06",
+  "atif_zorunlu": true,
+  "kosullar": [
+   "Atıfta UNESCO Institute for Statistics (UIS), tam kaynak URL’si ve çekim tarihi belirtilir.",
+   "Uyarlamalar CC BY-SA 4.0 ile paylaşılır. UIS’in onayı veya bağlantısı ima edilmez."
+  ]
+ },
+ "kaynak_kod": "FRESP.THC",
+ "kaynak_adi": "Researchers (HC) - % Female",
+ "kaynak_not": "Ar-Ge anketleri; https://api.uis.unesco.org/api/public/data/indicators?indicator=FRESP.THC&geoUnit=TUR&indicatorMetadata=true&footnotes=false",
+ "kaynak_guncelleme": "2026-11-24",
+ "deger_turu": "gozlem",
+ "cekildi": "2026-12-06T15:01:48.607389Z",
+ "izin": {
+  "gosterim": true,
+  "indirme": false,
+  "api": true
+ },
+ "gozlemler": [
+  {
+   "donem": "1997",
+   "deger": "33.44816",
+   "durum": null
+  },
+  {
+   "donem": "1998",
+   "deger": "32.56692",
+   "durum": null
+  },
+  {
+   "donem": "1999",
+   "deger": "33.29369",
+   "durum": null
+  },
+  {
+   "donem": "2000",
+   "deger": "34.32427",
+   "durum": null
+  },
+  {
+   "donem": "2001",
+   "deger": "35.21804",
+   "durum": null
+  },
+  {
+   "donem": "2002",
+   "deger": "35.63994",
+   "durum": null
+  },
+  {
+   "donem": "2003",
+   "deger": "35.8803",
+   "durum": null
+  },
+  {
+   "donem": "2004",
+   "deger": "36.40903",
+   "durum": null
+  },
+  {
+   "donem": "2005",
+   "deger": "36.06063",
+   "durum": null
+  },
+  {
+   "donem": "2006",
+   "deger": "36.27022",
+   "durum": null
+  },
+  {
+   "donem": "2007",
+   "deger": "36.68167",
+   "durum": null
+  },
+  {
+   "donem": "2008",
+   "deger": "36.48835",
+   "durum": null
+  },
+  {
+   "donem": "2009",
+   "deger": "36.28928",
+   "durum": null
+  },
+  {
+   "donem": "2010",
+   "deger": "35.79522",
+   "durum": null
+  },
+  {
+   "donem": "2011",
+   "deger": "35.63717",
+   "durum": null
+  },
+  {
+   "donem": "2012",
+   "deger": "36.15027",
+   "durum": null
+  },
+  {
+   "donem": "2013",
+   "deger": "36.23124",
+   "durum": null
+  },
+  {
+   "donem": "2014",
+   "deger": "36.89133",
+   "durum": null
+  },
+  {
+   "donem": "2015",
+   "deger": "37.46012",
+   "durum": null
+  },
+  {
+   "donem": "2016",
+   "deger": "37.93738",
+   "durum": null
+  },
+  {
+   "donem": "2017",
+   "deger": "37.90501",
+   "durum": null
+  },
+  {
+   "donem": "2018",
+   "deger": "37.19714",
+   "durum": null
+  },
+  {
+   "donem": "2019",
+   "deger": "37.44728",
+   "durum": null
+  },
+  {
+   "donem": "2020",
+   "deger": "37.52957",
+   "durum": null
+  },
+  {
+   "donem": "2021",
+   "deger": "37.18392",
+   "durum": null
+  },
+  {
+   "donem": "2022",
+   "deger": "37.32745",
+   "durum": null
+  },
+  {
+   "donem": "2023",
+   "deger": "37.35034",
+   "durum": null
+  }
+ ]
+}

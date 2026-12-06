@@ -42,4 +42,7 @@ def baglayici(kaynak_id: str, getirici=getir) -> Baglayici:
     if kaynak_id == "eurostat":
         from .eurostat import Eurostat
         return Eurostat(getirici)
+    if kaynak_id == "unesco_uis":
+        from .unesco_uis import UNESCOUIS
+        return UNESCOUIS(getirici)
     raise KeyError(f"bağlayıcı yok: {kaynak_id}")

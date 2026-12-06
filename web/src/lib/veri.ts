@@ -47,7 +47,8 @@ export function gozlemEtiketi(s: Pick<Seri, "deger_turu" | "cekildi">, g: Gozlem
 export function kaynaklar(): Kaynak[] { return oku("api/v1/kaynaklar.json").kaynaklar; }
 export function kisaKurum(kurum: string): string {
   return kurum.replace(/\s*\(.*\)$/, "").replace("Uluslararası Ödemeler Bankası", "BIS")
-    .replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO").replace("Avrupa Merkez Bankası", "ECB");
+    .replace("Avrupa Birliği İstatistik Ofisi", "Eurostat").replace("Uluslararası Çalışma Örgütü", "ILO")
+    .replace("Avrupa Merkez Bankası", "ECB").replace("UNESCO Institute for Statistics", "UNESCO UIS");
 }
 /** Kayıttaki okuma bilgisi (site-veri/seriler.json): bağlam metni, not, ilişkili göstergeler. */
 export interface Baglam { baglam: string | null; not: string | null; iliskili: string[] }
@@ -137,6 +138,7 @@ export function deger(s: Pick<Seri, "birim" | "carpan">, ham: string | number | 
     case "yuzde-puan": return sayi(v, 1) + (kisa ? "" : " yüzde puan");
     case "PPP-2021-USD": return sayi(v, 0) + " SAGP $";
     case "abonelik": return sayi(v, 1) + (kisa ? "" : " hat / 100 kişi");
+    case "milyon-kisi-basina": return sayi(v, 1) + (kisa ? "" : " / milyon kişi");
     case "USD": {
       const a = Math.abs(v);
       if (a >= 1e12) return sayi(v / 1e12, 2) + " trilyon $";
@@ -155,6 +157,7 @@ export function deger(s: Pick<Seri, "birim" | "carpan">, ham: string | number | 
   }
 }
 export function birimAdi(b: string): string {
+  if (b === "milyon-kisi-basina") return "milyon kişi başına araştırmacı";
   return ({ yuzde: "yüzde", "yuzde-gsyh": "GSYH'ye oran, yüzde", "yuzde-puan": "yüzde puan (iki oranın farkı)", USD: "ABD doları, cari", "PPP-2021-USD": "sabit 2021 uluslararası doları (SAGP)", abonelik: "100 kişi başına hat aboneliği", "TRY/USD": "1 ABD doları kaç TL", "TRY/EUR": "1 euro kaç TL", PPS: "satın alma gücü standardı (PPS)", yil: "yıl", kisi: "kişi", endeks: "endeks", puan: "puan (0–100 ölçek)", ay: "ay (ithalatı karşılama)", dogum: "kadın başına doğum" } as Record<string, string>)[b] ?? b;
 }
 export function siklikAdi(s: string): string {

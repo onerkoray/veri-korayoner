@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-06T14:55:15.408243Z",
+ "uretildi": "2026-12-06T15:01:48.607389Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -1290,6 +1290,64 @@
    "deger_turu": "gozlem",
    "api": "/api/v1/seri/wb-gb-xpd-rsdv-gd-zs-tur.json",
    "csv": "/api/v1/seri/wb-gb-xpd-rsdv-gd-zs-tur.csv"
+  },
+  {
+   "id": "unesco-arastirmaci-yogunlugu-tr",
+   "baslik": "Milyon kişi başına araştırmacı",
+   "tema": "buyume",
+   "siklik": "yillik",
+   "birim": "milyon-kisi-basina",
+   "kaynak": "unesco_uis",
+   "son": {
+    "donem": "2023",
+    "deger": "2644.6573",
+    "durum": null
+   },
+   "kaynak_guncelleme": "2026-11-24",
+   "cekildi": "2026-12-06T15:01:48.607389Z",
+   "izin": {
+    "gosterim": true,
+    "indirme": false,
+    "api": true
+   },
+   "baglam": "Bir milyon kişi başına tam zaman eşdeğeri Ar-Ge araştırmacısı. Yarı zamanlı araştırma çalışması, araştırmaya ayrılan süre oranında hesaba katılır.",
+   "not": null,
+   "iliskili": [
+    "wb-gb-xpd-rsdv-gd-zs-tur",
+    "unesco-kadin-arastirmaci-payi-tr"
+   ],
+   "deger_turu": "gozlem",
+   "api": "/api/v1/seri/unesco-arastirmaci-yogunlugu-tr.json",
+   "csv": null
+  },
+  {
+   "id": "unesco-kadin-arastirmaci-payi-tr",
+   "baslik": "Kadın araştırmacıların payı",
+   "tema": "toplum",
+   "siklik": "yillik",
+   "birim": "yuzde",
+   "kaynak": "unesco_uis",
+   "son": {
+    "donem": "2023",
+    "deger": "37.35034",
+    "durum": null
+   },
+   "kaynak_guncelleme": "2026-11-24",
+   "cekildi": "2026-12-06T15:01:48.607389Z",
+   "izin": {
+    "gosterim": true,
+    "indirme": false,
+    "api": true
+   },
+   "baglam": "Kadın araştırmacıların bütün Ar-Ge araştırmacıları içindeki yüzdesi. Araştırmaya ayrılan süreye göre ağırlıklandırma yapılmadan kişi sayıları kullanılır.",
+   "not": null,
+   "iliskili": [
+    "unesco-arastirmaci-yogunlugu-tr",
+    "wb-gb-xpd-rsdv-gd-zs-tur"
+   ],
+   "deger_turu": "gozlem",
+   "api": "/api/v1/seri/unesco-kadin-arastirmaci-payi-tr.json",
+   "csv": null
   },
   {
    "id": "wb-it-net-user-zs-tur",
