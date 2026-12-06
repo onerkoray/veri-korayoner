@@ -6,7 +6,12 @@ name: Veri hattı
 on:
   schedule:
     - cron: "20 5 * * 1-5"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      sadece_revizyon:
+        description: "Mevcut main verilerinden yalnızca revizyon arşivini yenile"
+        type: boolean
+        default: false
   push:
     branches: [main]
   pull_request: {}
@@ -20,6 +25,7 @@ concurrency:
 
 jobs:
   test:
+    if: ${{ !inputs.sadece_revizyon }}
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: pipeline } }
     steps:
@@ -36,6 +42,7 @@ jobs:
         run: uv run veri denetle
 
   arayuz:
+    if: ${{ !inputs.sadece_revizyon }}
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }
     steps:
@@ -55,15 +62,18 @@ jobs:
 
   guncelle:
     needs: test
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.sadece_revizyon))
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    outputs:
+      arsiv_commit: ${{ steps.arsiv.outputs.commit }}
     permissions:
       contents: write     # yalnız bu iş yazar; yalnız veri commit'i
       issues: write
     defaults: { run: { working-directory: pipeline } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { ref: main }
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
       - run: uv sync --locked
       - name: Kaynaklardan çek, doğrula, yayımla
@@ -108,3 +118,40 @@ jobs:
       - name: Kritik sağlık sonucu
         if: steps.saglik.outcome == 'failure'
         run: exit 1
+      - name: Başarılı veri güncellemesinin commit'i
+        id: arsiv
+        if: steps.cek.outcome == 'success'
+        working-directory: .
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  revizyon:
+    name: Revizyon arşivini PostgreSQL’e aktar
+    needs: guncelle
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.sadece_revizyon) ||
+       (needs.guncelle.result == 'success' && needs.guncelle.outputs.arsiv_commit != '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with: { ref: main, fetch-depth: 0, persist-credentials: false }
+      - name: Yayımlanan geçmişten arşivi hazırla
+        env:
+          BASARILI_COMMIT: ${{ needs.guncelle.outputs.arsiv_commit }}
+        run: |
+          if [[ -n "$BASARILI_COMMIT" ]]; then
+            git merge-base --is-ancestor "$BASARILI_COMMIT" HEAD
+          fi
+          python3 revizyon/aktar.py --mevcut-sema --ref HEAD --cikti "$RUNNER_TEMP/revizyon.sql"
+      - name: PostgreSQL arşivini yenile
+        env:
+          REVIZYON_AKTARIM_URL: ${{ secrets.REVIZYON_AKTARIM_URL }}
+          PGCONNECT_TIMEOUT: 15
+          PGSSLROOTCERT: /etc/ssl/certs/ca-certificates.crt
+        run: |
+          if [[ -z "$REVIZYON_AKTARIM_URL" ]]; then
+            echo '::error::REVIZYON_AKTARIM_URL GitHub Actions sırrı eksik.'
+            exit 1
+          fi
+          psql -X --no-password --set=ON_ERROR_STOP=1 --dbname="$REVIZYON_AKTARIM_URL" --file="$RUNNER_TEMP/revizyon.sql"

@@ -545,9 +545,11 @@ test.describe("Sade Panorama", () => {
   test("temalar sekmeyle tek tek görünür; arama bütün temalarda arar", async ({ page }) => {
     await page.goto("/");
     const sekmeler = page.getByRole("tab");
+    const katalog = page.getByRole("region", { name: "Veri gezgini" });
     expect(await sekmeler.count()).toBeGreaterThan(5);
     await expect(sekmeler.first()).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("section.tema:not([hidden])")).toHaveCount(1);
+    await expect(katalog.getByRole("table")).toBeVisible();
     await sekmeler.nth(1).click();
     await expect(sekmeler.nth(1)).toHaveAttribute("aria-selected", "true");
     await expect(page.locator("section.tema:not([hidden])")).toHaveCount(1);
@@ -558,6 +560,9 @@ test.describe("Sade Panorama", () => {
     await page.getByRole("searchbox", { name: "Gösterge, seri kodu veya kurum ara" }).fill("işsizlik");
     await expect(page.locator(".tema-sekme")).toBeHidden();
     expect(await page.locator("section.tema:not([hidden])").count()).toBeGreaterThan(0);
+    await expect(katalog.getByRole("columnheader", { name: "Son değer", exact: true })).toBeVisible();
+    await expect(katalog.getByRole("rowheader").first()).toContainText(/[İi]şsizlik/);
+    await expect(katalog.getByRole("status")).toContainText(/gösterge eşleşti/);
     await page.locator("#panorama-ara").fill("");
     await expect(page.locator(".tema-sekme")).toBeVisible();
     await expect(page.locator("section.tema:not([hidden])")).toHaveCount(1);

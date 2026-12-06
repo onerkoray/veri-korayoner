@@ -17,6 +17,12 @@ psql "$REVIZYON_YAZICI_URL" -f target/revizyon-arsiv.sql
 
 Uygulama için PostgreSQL'de ayrı bir okuma rolüne şemada `USAGE` ve iki tabloda `SELECT` yetkisi verin. Bu rolün bağlantı adresini `REVIZYON_DATABASE_URL` olarak tanımlayın. Aynı proje bir havuzlu PostgreSQL bağlantısı sunuyorsa Vercel işlevinde bu bağlantıyı kullanın.
 
+## Otomatik güncelleme
+
+GitHub Actions’taki **Veri hattı**, `main` dalındaki veri çekimi ve denetimler başarılı olduğunda yayımlanmış Git geçmişinden arşivi yeniler. `REVIZYON_AKTARIM_URL` deposu sırrını ayrı bir PostgreSQL aktarım rolüyle tanımlayın. Bu role `revizyon_pilot` şemasında `USAGE`, `seriler` ve `gozlemler` tablolarında `SELECT`, `INSERT` ve `DELETE` verin. Bağlantı adresinde `sslmode=verify-full` kullanın. Aktarım tek işlemde tamamlanır. Canlı okuma rolü ve Vercel bağlantısı ayrıdır.
+
+GitHub Actions’ta **Veri hattı → Run workflow** altında **Mevcut main verilerinden yalnızca revizyon arşivini yenile** seçeneğiyle mevcut yayından aktarımı yeniden çalıştırabilirsiniz.
+
 ## Vercel önizlemesi
 
 Kök `Cargo.toml` ve `api/revizyon.rs`, Vercel'in Rust işlevi olarak yayımlanır. Astro derlemesi mevcut `web/dist` çıktısını kullanır ve `/api/v1` var olan dosyaları sunmaya devam eder. Vercel projesinde `REVIZYON_DATABASE_URL` değişkenini pilot dalına bağlı **Preview** ortamına ekleyip önizlemeyi yeniden dağıtın. Veritabanı bağlı değilse işlev HTTP 503 döndürür.

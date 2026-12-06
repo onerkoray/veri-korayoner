@@ -66,7 +66,7 @@ def arsiv(commit, kimlik, guncel):
     return satirlar
 
 
-def aktar(ref, cikti):
+def aktar(ref, cikti, mevcut_sema=False):
     if git("rev-parse", "--is-shallow-repository").strip() == "true":
         raise ValueError("İlk kayıtların doğrulanması için deponun tam Git geçmişi gerekli.")
     commit = git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").strip()
@@ -87,8 +87,14 @@ def aktar(ref, cikti):
 
     with cikti.open("w", encoding="utf-8", newline="\n") as dosya_cikti:
         dosya_cikti.write("\\set ON_ERROR_STOP on\nSET client_encoding TO 'UTF8';\nBEGIN;\n")
-        dosya_cikti.write((KLASOR / "sema.sql").read_text(encoding="utf-8"))
-        dosya_cikti.write("\nTRUNCATE revizyon_pilot.gozlemler, revizyon_pilot.seriler;\n")
+        if mevcut_sema:
+            # Okuyucular, işlem tamamlanana kadar önceki arşivi okuyabilir.
+            dosya_cikti.write("SET LOCAL lock_timeout = '15s';\n")
+            dosya_cikti.write("LOCK TABLE revizyon_pilot.gozlemler, revizyon_pilot.seriler IN SHARE ROW EXCLUSIVE MODE;\n")
+            dosya_cikti.write("DELETE FROM revizyon_pilot.gozlemler;\nDELETE FROM revizyon_pilot.seriler;\n")
+        else:
+            dosya_cikti.write((KLASOR / "sema.sql").read_text(encoding="utf-8"))
+            dosya_cikti.write("\nTRUNCATE revizyon_pilot.gozlemler, revizyon_pilot.seriler;\n")
         yaz = csv.writer(dosya_cikti, lineterminator="\n")
         for tablo, satirlar in [("seriler", seriler), ("gozlemler", gozlemler)]:
             dosya_cikti.write(f"COPY revizyon_pilot.{tablo} FROM STDIN WITH (FORMAT csv);\n")
@@ -102,5 +108,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="HEAD", help="Tam geçmişi bulunan Git dalı veya commit.")
     parser.add_argument("--cikti", type=Path, required=True, help="Üretilecek psql komut dosyası.")
+    parser.add_argument("--mevcut-sema", action="store_true", help="Tabloları oluşturmadan mevcut arşivi yenile.")
     args = parser.parse_args()
-    aktar(args.ref, args.cikti)
+    aktar(args.ref, args.cikti, args.mevcut_sema)

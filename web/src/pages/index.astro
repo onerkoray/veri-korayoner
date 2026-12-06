@@ -1,13 +1,12 @@
 ---
 import Taban from "../layouts/Taban.astro";
 import VeriAkisi from "../components/VeriAkisi.astro";
-import Kivilcim from "../components/Kivilcim.astro";
 import KpiKart from "../components/KpiKart.astro";
 import AnaGrafik from "../components/AnaGrafik.astro";
 import Serit from "../components/Serit.astro";
 import Simge from "../components/Simge.astro";
 import SonVeriler from "../components/SonVeriler.astro";
-import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, tarih, grafikKaynagi, siklikAdi, ulkeAdi, durum, kisaKurum } from "../lib/veri";
+import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, tarih, siklikAdi, ulkeAdi, durum, kisaKurum } from "../lib/veri";
 import { donemAdi, tarihselKiyas } from "../lib/okuma.ts";
 import { reelPaket, isaretSuresi, emsalSatirlari } from "../lib/turetilmis";
 import { KISI } from "../lib/kimlik";
@@ -139,8 +138,8 @@ const jsonld = {
   <section class="sar temalar" id="gostergeler" aria-labelledby="tm-baslik">
     <div class="katalog-ust">
       <div>
-        <h2 id="tm-baslik">Bütün göstergeler</h2>
-        <p class="ozet">{gruplar.length} konu · {ss.length} gösterge</p>
+        <h2 id="tm-baslik">Veri gezgini</h2>
+        <p class="ozet">{ss.length} gösterge · <a href="/gezgin">Analizi aç <Simge ad="ileri" boy={14} /></a></p>
       </div>
       <div class="p-arama" hidden>
         <label for="panorama-ara">Gösterge, seri kodu veya kurum ara</label>
@@ -157,25 +156,39 @@ const jsonld = {
   {gruplar.map((g) => (
     <section class="tema" id={`tp-${g.t}`} aria-labelledby={`t-${g.t}`}>
       <h3 id={`t-${g.t}`}>{g.ad}</h3>
-      <ul class="kartlar">
-        {g.liste.map((s) => {
-          const sn = son(s), dg = degisim(s);
-          return (
-            <li class="kart" data-ara={`${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${g.ad}`}>
-              <a href={`/gosterge/${s.id}`} class="kart-bag">
-                <p class="kart-baslik">{s.baslik}</p>
-                <p class="kart-deger sayi">{deger(s, sn?.deger ?? null)}</p>
-                <p class="kart-alt">
-                  <span>{sn && donemAdi(sn.donem)}</span>
-                  {dg && <span class="deg">{dg.metin}</span>}
-                </p>
-                <Kivilcim seri={s} n={s.siklik === "gunluk" ? 250 : s.siklik === "aylik" ? 36 : 20} alan />
-                <p class="kart-kaynak">{grafikKaynagi(s)} · {siklikAdi(s.siklik)}{!s.izin.api && " · yalnız gösterim"}{degerTuru(s) && ` · ${degerTuru(s)!.toLocaleLowerCase("tr")}`}</p>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div class="katalog-panel">
+        <table class="katalog-tablosu" aria-labelledby={`t-${g.t}`}>
+          <thead><tr>
+            <th scope="col">Gösterge</th>
+            <th scope="col" class="katalog-deger">Son değer</th>
+            <th scope="col" class="katalog-donem">Dönem</th>
+            <th scope="col" class="katalog-kaynak">Kaynak</th>
+          </tr></thead>
+          <tbody>
+            {g.liste.map((s) => {
+              const sn = son(s), dg = degisim(s), tur = degerTuru(s);
+              const donem = sn ? donemAdi(sn.donem) : "—";
+              const kaynak = kisaKurum(s.kaynak.kurum);
+              return (
+                <tr data-ara={`${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${kaynak} ${g.ad}`}>
+                  <th scope="row">
+                    <a href={`/gosterge/${s.id}`}>{s.baslik}</a>
+                    {(tur || !s.izin.api) && <small>{[tur, !s.izin.api && "Yalnız gösterim"].filter(Boolean).join(" · ")}</small>}
+                    <small class="katalog-dar">{kaynak} · {siklikAdi(s.siklik)}</small>
+                  </th>
+                  <td class="katalog-deger sayi">
+                    <strong>{deger(s, sn?.deger ?? null)}</strong>
+                    {dg && <small>{dg.metin}</small>}
+                    <small class="katalog-dar">{donem}</small>
+                  </td>
+                  <td class="katalog-donem sayi">{donem}</td>
+                  <td class="katalog-kaynak">{kaynak}<small>{siklikAdi(s.siklik)}</small></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </section>
   ))}
   </section>
@@ -217,7 +230,7 @@ const jsonld = {
     ara.addEventListener("input", () => {
       if (!ara.value.trim()) {
         sekme.hidden = false;
-        paneller.forEach((p) => p.querySelectorAll<HTMLElement>("[data-ara]").forEach((k) => { k.hidden = false; }));
+        paneller.forEach((p) => p.querySelectorAll<HTMLTableRowElement>("[data-ara]").forEach((satir) => { satir.hidden = false; }));
         sec(etkin);
         document.getElementById("p-sonuc")!.replaceChildren();
         return;
@@ -226,9 +239,9 @@ const jsonld = {
       let toplam = 0;
       for (const bolum of paneller) {
         let adet = 0;
-        for (const kart of bolum.querySelectorAll<HTMLElement>("[data-ara]")) {
-          kart.hidden = !eslesir(kart.dataset.ara!, ara.value);
-          if (!kart.hidden) adet++;
+        for (const satir of bolum.querySelectorAll<HTMLTableRowElement>("[data-ara]")) {
+          satir.hidden = !eslesir(satir.dataset.ara!, ara.value);
+          if (!satir.hidden) adet++;
         }
         bolum.hidden = !adet;
         toplam += adet;
@@ -289,6 +302,7 @@ const jsonld = {
   @media (max-width: 33rem) { .manset-giris { font-size: .9rem; } .gezgin-cta a { font-size: .78rem; padding-inline: .6rem; } }
   .katalog-ust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; gap: .7rem 1.5rem; margin-bottom: 1rem; }
   .katalog-ust .ozet { margin: .35rem 0 0; }
+  .katalog-ust .ozet a { display: inline-flex; align-items: center; gap: .22rem; text-underline-offset: .2em; }
   .p-arama:not([hidden]) { display: grid; gap: .25rem; min-width: 0; }
   .p-arama label { font-size: .78rem; font-weight: 650; color: var(--soluk); }
   .arama-kutu { display: flex; align-items: center; gap: .6rem; padding: 0 .75rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); color: var(--soluk); }
@@ -297,7 +311,7 @@ const jsonld = {
   .p-arama input { min-width: 0; width: 100%; min-height: 2.75rem; padding: .25rem 0; border: 0; background: transparent; color: var(--metin); font: inherit; outline: none; }
   .p-arama [role=status] { font-size: .8rem; color: var(--soluk); }
   .p-arama [role=status]:empty { display: none; }
-  .tema[hidden], .kart[hidden] { display: none; }
+  .tema[hidden], .katalog-tablosu tr[hidden] { display: none; }
   @media (max-width: 43rem) { .katalog-ust { grid-template-columns: minmax(0, 1fr); } }
   .nerede { padding-top: clamp(2rem, 4vw, 3rem); }
   .nerede .ozet { margin: .5rem 0 1rem; }
@@ -313,6 +327,7 @@ const jsonld = {
   .tema { padding-block: 1.25rem 0; }
   .tema h3 { margin-bottom: .75rem; font-size: 1.05rem; }
   .tema-sekme:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+  .tema-sekme:not([hidden]) ~ .tema { padding-top: .25rem; }
   .tema-sekme:not([hidden]) ~ .tema h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tema-sekme button { font: 600 .84rem/1 var(--font); padding: .55rem .8rem; min-height: 2.5rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); color: var(--metin); cursor: pointer; }
   .tema-sekme button span { font: 600 .72rem/1 var(--mono); color: var(--soluk); margin-left: .2rem; }
@@ -323,15 +338,26 @@ const jsonld = {
   .devam { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
   .devam a { font-weight: 650; }
   .devam span { color: var(--soluk); font-size: .85rem; }
-  .kartlar { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); }
-  .kart { border: 1px solid var(--cizgi); border-radius: 12px; background: var(--yuzey); min-width: 0; }
-  .kart-bag { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; align-items: center; gap: .42rem .7rem; padding: .8rem; height: 100%; border-radius: inherit; text-decoration: none; }
-  .kart-bag:hover .kart-baslik { text-decoration: underline; }
-  .kart-baslik { grid-column: 1 / -1; margin: 0; font-weight: 650; line-height: 1.35; }
-  .kart-deger { margin: 0; font-size: 1.2rem; font-weight: 720; }
-  .kart-alt { margin: 0; display: grid; gap: .12rem; font-size: .78rem; color: var(--soluk); }
-  .kart-bag > :global(svg) { grid-column: 2; grid-row: 2 / span 2; align-self: center; justify-self: end; }
-  .kart-kaynak { grid-column: 1 / -1; margin: 0; font: .72rem/1.4 var(--font); color: var(--soluk); overflow-wrap: anywhere; }
+  .katalog-panel { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 10px; overflow: hidden; }
+  .katalog-tablosu { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .87rem; }
+  .katalog-tablosu th, .katalog-tablosu td { padding: .67rem 1rem; text-align: start; vertical-align: middle; overflow-wrap: anywhere; }
+  .katalog-tablosu thead { background: var(--yuzey-2); color: var(--soluk); }
+  .katalog-tablosu thead th { font-size: .75rem; font-weight: 650; }
+  .katalog-tablosu tbody tr { border-top: 1px solid var(--cizgi); }
+  .katalog-tablosu tbody tr:hover, .katalog-tablosu tbody tr:focus-within { background: var(--vurgu-acik); }
+  .katalog-tablosu tbody th { font-weight: 635; }
+  .katalog-tablosu a { text-decoration: none; }
+  .katalog-tablosu a:hover, .katalog-tablosu a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
+  .katalog-tablosu small { display: block; margin-top: .14rem; font: .73rem/1.35 var(--font); color: var(--soluk); }
+  .katalog-tablosu .katalog-deger { width: 20%; text-align: end; }
+  .katalog-donem, .katalog-kaynak { width: 17%; }
+  .katalog-tablosu .katalog-dar { display: none; }
+  @media (max-width: 37rem) {
+    .katalog-tablosu th, .katalog-tablosu td { padding-inline: .62rem; }
+    .katalog-tablosu .katalog-deger { width: 43%; }
+    .katalog-donem, .katalog-kaynak { display: none; }
+    .katalog-tablosu .katalog-dar { display: block; }
+  }
   .sirada { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
   .sirada li { border: 1px dashed var(--cizgi); padding: .3rem .6rem; font-size: .85rem; color: var(--soluk); }
 </style>
