@@ -2,6 +2,177 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-07",
+   "seri": "bis-kredi-acigi-tr",
+   "tur": "revizyon",
+   "adet": 70,
+   "ilk": "1996-Q1",
+   "son": "2026-Q1"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-kredi-acigi-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q2",
+   "yeni": "-23.4506"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "oecd-tuketici-guveni-tr",
+   "tur": "revizyon",
+   "adet": 274,
+   "ilk": "2004-01",
+   "son": "2026-10"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "oecd-tuketici-guveni-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "99.56744"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "oecd-is-guveni-tr",
+   "tur": "revizyon",
+   "adet": 428,
+   "ilk": "1991-02",
+   "son": "2026-10"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "oecd-is-guveni-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "99.58908"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q1",
+   "onceki": "25.8",
+   "yeni": "25.7"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q4",
+   "onceki": "27",
+   "yeni": "26.9"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q3",
+   "onceki": "28.8",
+   "yeni": "28.7"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q2",
+   "onceki": "31.5",
+   "yeni": "31.4"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "revizyon",
+   "donem": "2024-Q3",
+   "onceki": "31",
+   "yeni": "30.9"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-borc-servis-orani-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q2",
+   "yeni": "27.4"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q1",
+   "onceki": "49.1",
+   "yeni": "48.9"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q4",
+   "onceki": "49.1",
+   "yeni": "49"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q3",
+   "onceki": "48.8",
+   "yeni": "48.7"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q2",
+   "onceki": "48.9",
+   "yeni": "48.7"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2025-Q1",
+   "onceki": "48",
+   "yeni": "47.9"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2024-Q4",
+   "onceki": "46.8",
+   "yeni": "46.7"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2024-Q3",
+   "onceki": "48.5",
+   "yeni": "48.4"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2024-Q1",
+   "onceki": "53.4",
+   "yeni": "53.3"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "revizyon",
+   "donem": "2021-Q1",
+   "onceki": "86.1",
+   "yeni": "86.2"
+  },
+  {
+   "gun": "2026-12-07",
+   "seri": "bis-ozel-kredi-gsyh-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q2",
+   "yeni": "49"
+  },
+  {
    "gun": "2026-11-30",
    "seri": "oecd-perakende-hacmi-tr",
    "tur": "revizyon",

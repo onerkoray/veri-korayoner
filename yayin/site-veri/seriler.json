@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-06T15:12:19.874183Z",
+ "uretildi": "2026-12-07T17:07:25.710200Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -370,12 +370,12 @@
    "birim": "yuzde-gsyh",
    "kaynak": "bis",
    "son": {
-    "donem": "2026-Q1",
-    "deger": "49.1",
+    "donem": "2026-Q2",
+    "deger": "49",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-07T17:07:25.710200Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -400,12 +400,12 @@
    "birim": "yuzde",
    "kaynak": "bis",
    "son": {
-    "donem": "2026-Q1",
-    "deger": "25.8",
+    "donem": "2026-Q2",
+    "deger": "27.4",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-07T17:07:25.710200Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1595,12 +1595,12 @@
    "birim": "endeks",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-10",
-    "deger": "99.20889",
+    "donem": "2026-11",
+    "deger": "99.58908",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-07T17:07:25.710200Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1625,12 +1625,12 @@
    "birim": "endeks",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-10",
-    "deger": "99.75732",
+    "donem": "2026-11",
+    "deger": "99.56744",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-07T17:07:25.710200Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1715,12 +1715,12 @@
    "birim": "yuzde-puan",
    "kaynak": "bis",
    "son": {
-    "donem": "2026-Q1",
-    "deger": "-24.6759",
+    "donem": "2026-Q2",
+    "deger": "-23.4506",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-07T17:07:25.710200Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

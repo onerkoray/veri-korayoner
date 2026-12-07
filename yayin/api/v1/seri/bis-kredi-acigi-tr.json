@@ -29,7 +29,7 @@
  "kaynak_not": null,
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-07T17:07:25.710200Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -38,102 +38,102 @@
  "gozlemler": [
   {
    "donem": "1996-Q1",
-   "deger": "1.1679",
+   "deger": "1.1681",
    "durum": "A"
   },
   {
    "donem": "1996-Q2",
-   "deger": "1.2238",
+   "deger": "1.2239",
    "durum": "A"
   },
   {
    "donem": "1996-Q3",
-   "deger": "1.9592",
+   "deger": "1.9594",
    "durum": "A"
   },
   {
    "donem": "1996-Q4",
-   "deger": "4.139",
+   "deger": "4.1391",
    "durum": "A"
   },
   {
    "donem": "1997-Q1",
-   "deger": "3.8368",
+   "deger": "3.8369",
    "durum": "A"
   },
   {
    "donem": "1997-Q2",
-   "deger": "4.5777",
+   "deger": "4.5778",
    "durum": "A"
   },
   {
    "donem": "1997-Q3",
-   "deger": "4.3309",
+   "deger": "4.331",
    "durum": "A"
   },
   {
    "donem": "1997-Q4",
-   "deger": "6.5012",
+   "deger": "6.5014",
    "durum": "A"
   },
   {
    "donem": "1998-Q1",
-   "deger": "5.749",
+   "deger": "5.7491",
    "durum": "A"
   },
   {
    "donem": "1998-Q2",
-   "deger": "6.035",
+   "deger": "6.0351",
    "durum": "A"
   },
   {
    "donem": "1998-Q3",
-   "deger": "2.2758",
+   "deger": "2.2759",
    "durum": "A"
   },
   {
    "donem": "1998-Q4",
-   "deger": "2.3685",
+   "deger": "2.3687",
    "durum": "A"
   },
   {
    "donem": "1999-Q1",
-   "deger": "1.8728",
+   "deger": "1.873",
    "durum": "A"
   },
   {
    "donem": "1999-Q2",
-   "deger": "1.2384",
+   "deger": "1.2385",
    "durum": "A"
   },
   {
    "donem": "1999-Q3",
-   "deger": "1.2605",
+   "deger": "1.2606",
    "durum": "A"
   },
   {
    "donem": "1999-Q4",
-   "deger": "0.9284",
+   "deger": "0.9285",
    "durum": "A"
   },
   {
    "donem": "2000-Q1",
-   "deger": "0.1297",
+   "deger": "0.1298",
    "durum": "A"
   },
   {
    "donem": "2000-Q2",
-   "deger": "0.2507",
+   "deger": "0.2508",
    "durum": "A"
   },
   {
    "donem": "2000-Q3",
-   "deger": "0.7968",
+   "deger": "0.7969",
    "durum": "A"
   },
   {
    "donem": "2000-Q4",
-   "deger": "0.1823",
+   "deger": "0.1824",
    "durum": "A"
   },
   {
@@ -143,7 +143,7 @@
   },
   {
    "donem": "2001-Q2",
-   "deger": "2.6246",
+   "deger": "2.6247",
    "durum": "A"
   },
   {
@@ -158,7 +158,7 @@
   },
   {
    "donem": "2002-Q1",
-   "deger": "-3.1676",
+   "deger": "-3.1675",
    "durum": "A"
   },
   {
@@ -168,7 +168,7 @@
   },
   {
    "donem": "2002-Q3",
-   "deger": "-4.3396",
+   "deger": "-4.3395",
    "durum": "A"
   },
   {
@@ -188,7 +188,7 @@
   },
   {
    "donem": "2003-Q3",
-   "deger": "-6.9326",
+   "deger": "-6.9325",
    "durum": "A"
   },
   {
@@ -213,7 +213,7 @@
   },
   {
    "donem": "2004-Q4",
-   "deger": "-3.5482",
+   "deger": "-3.5481",
    "durum": "A"
   },
   {
@@ -248,7 +248,7 @@
   },
   {
    "donem": "2006-Q3",
-   "deger": "7.7097",
+   "deger": "7.7096",
    "durum": "A"
   },
   {
@@ -273,7 +273,7 @@
   },
   {
    "donem": "2007-Q4",
-   "deger": "9.5839",
+   "deger": "9.5838",
    "durum": "A"
   },
   {
@@ -313,7 +313,7 @@
   },
   {
    "donem": "2009-Q4",
-   "deger": "10.1273",
+   "deger": "10.1272",
    "durum": "A"
   },
   {
@@ -338,7 +338,7 @@
   },
   {
    "donem": "2011-Q1",
-   "deger": "13.1671",
+   "deger": "13.167",
    "durum": "A"
   },
   {
@@ -353,7 +353,7 @@
   },
   {
    "donem": "2011-Q4",
-   "deger": "12.74",
+   "deger": "12.7399",
    "durum": "A"
   },
   {
@@ -388,7 +388,7 @@
   },
   {
    "donem": "2013-Q3",
-   "deger": "13.3259",
+   "deger": "13.3258",
    "durum": "A"
   },
   {
@@ -443,12 +443,12 @@
   },
   {
    "donem": "2016-Q2",
-   "deger": "7.1578",
+   "deger": "7.1579",
    "durum": "A"
   },
   {
    "donem": "2016-Q3",
-   "deger": "7.0541",
+   "deger": "7.054",
    "durum": "A"
   },
   {
@@ -458,187 +458,192 @@
   },
   {
    "donem": "2017-Q1",
-   "deger": "8.5521",
+   "deger": "8.5522",
    "durum": "A"
   },
   {
    "donem": "2017-Q2",
-   "deger": "7.0666",
+   "deger": "7.0667",
    "durum": "A"
   },
   {
    "donem": "2017-Q3",
-   "deger": "4.4053",
+   "deger": "4.4051",
    "durum": "A"
   },
   {
    "donem": "2017-Q4",
-   "deger": "3.9854",
+   "deger": "3.9856",
    "durum": "A"
   },
   {
    "donem": "2018-Q1",
-   "deger": "2.9277",
+   "deger": "2.928",
    "durum": "A"
   },
   {
    "donem": "2018-Q2",
-   "deger": "4.0477",
+   "deger": "4.0475",
    "durum": "A"
   },
   {
    "donem": "2018-Q3",
-   "deger": "9.2959",
+   "deger": "9.2947",
    "durum": "A"
   },
   {
    "donem": "2018-Q4",
-   "deger": "-2.5719",
+   "deger": "-2.5713",
    "durum": "A"
   },
   {
    "donem": "2019-Q1",
-   "deger": "-2.6161",
+   "deger": "-2.6144",
    "durum": "A"
   },
   {
    "donem": "2019-Q2",
-   "deger": "-5.0023",
+   "deger": "-5.0032",
    "durum": "A"
   },
   {
    "donem": "2019-Q3",
-   "deger": "-8.2587",
+   "deger": "-8.2618",
    "durum": "A"
   },
   {
    "donem": "2019-Q4",
-   "deger": "-8.3378",
+   "deger": "-8.3377",
    "durum": "A"
   },
   {
    "donem": "2020-Q1",
-   "deger": "-6.4341",
+   "deger": "-6.4256",
    "durum": "A"
   },
   {
    "donem": "2020-Q2",
-   "deger": "0.6994",
+   "deger": "0.6963",
    "durum": "A"
   },
   {
    "donem": "2020-Q3",
-   "deger": "2.7813",
+   "deger": "2.7771",
    "durum": "A"
   },
   {
    "donem": "2020-Q4",
-   "deger": "-3.0969",
+   "deger": "-3.0953",
    "durum": "A"
   },
   {
    "donem": "2021-Q1",
-   "deger": "-4.2193",
+   "deger": "-4.2026",
    "durum": "A"
   },
   {
    "donem": "2021-Q2",
-   "deger": "-9.5724",
+   "deger": "-9.5686",
    "durum": "A"
   },
   {
    "donem": "2021-Q3",
-   "deger": "-13.6621",
+   "deger": "-13.6855",
    "durum": "A"
   },
   {
    "donem": "2021-Q4",
-   "deger": "-5.807",
+   "deger": "-5.795",
    "durum": "A"
   },
   {
    "donem": "2022-Q1",
-   "deger": "-9.5587",
+   "deger": "-9.5346",
    "durum": "A"
   },
   {
    "donem": "2022-Q2",
-   "deger": "-15.6145",
+   "deger": "-15.6136",
    "durum": "A"
   },
   {
    "donem": "2022-Q3",
-   "deger": "-22.3229",
+   "deger": "-22.3604",
    "durum": "A"
   },
   {
    "donem": "2022-Q4",
-   "deger": "-26.4143",
+   "deger": "-26.4064",
    "durum": "A"
   },
   {
    "donem": "2023-Q1",
-   "deger": "-28.344",
+   "deger": "-28.3373",
    "durum": "A"
   },
   {
    "donem": "2023-Q2",
-   "deger": "-24.192",
+   "deger": "-24.1804",
    "durum": "A"
   },
   {
    "donem": "2023-Q3",
-   "deger": "-28.1803",
+   "deger": "-28.2111",
    "durum": "A"
   },
   {
    "donem": "2023-Q4",
-   "deger": "-29.8688",
+   "deger": "-29.8557",
    "durum": "A"
   },
   {
    "donem": "2024-Q1",
-   "deger": "-31.8001",
+   "deger": "-31.833",
    "durum": "A"
   },
   {
    "donem": "2024-Q2",
-   "deger": "-34.0704",
+   "deger": "-34.1211",
    "durum": "A"
   },
   {
    "donem": "2024-Q3",
-   "deger": "-33.6604",
+   "deger": "-33.7273",
    "durum": "A"
   },
   {
    "donem": "2024-Q4",
-   "deger": "-33.8034",
+   "deger": "-33.8794",
    "durum": "A"
   },
   {
    "donem": "2025-Q1",
-   "deger": "-31.11",
+   "deger": "-31.2254",
    "durum": "A"
   },
   {
    "donem": "2025-Q2",
-   "deger": "-28.8665",
+   "deger": "-28.9801",
    "durum": "A"
   },
   {
    "donem": "2025-Q3",
-   "deger": "-27.548",
+   "deger": "-27.661",
    "durum": "A"
   },
   {
    "donem": "2025-Q4",
-   "deger": "-25.9034",
+   "deger": "-26.022",
    "durum": "A"
   },
   {
    "donem": "2026-Q1",
-   "deger": "-24.6759",
+   "deger": "-24.8313",
+   "durum": "A"
+  },
+  {
+   "donem": "2026-Q2",
+   "deger": "-23.4506",
    "durum": "A"
   }
  ]

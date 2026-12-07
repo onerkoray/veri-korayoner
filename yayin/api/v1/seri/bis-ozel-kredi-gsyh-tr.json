@@ -29,7 +29,7 @@
  "kaynak_not": null,
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-07T17:07:25.710200Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -738,7 +738,7 @@
   },
   {
    "donem": "2021-Q1",
-   "deger": "86.1",
+   "deger": "86.2",
    "durum": "A"
   },
   {
@@ -798,7 +798,7 @@
   },
   {
    "donem": "2024-Q1",
-   "deger": "53.4",
+   "deger": "53.3",
    "durum": "A"
   },
   {
@@ -808,37 +808,42 @@
   },
   {
    "donem": "2024-Q3",
-   "deger": "48.5",
+   "deger": "48.4",
    "durum": "A"
   },
   {
    "donem": "2024-Q4",
-   "deger": "46.8",
+   "deger": "46.7",
    "durum": "A"
   },
   {
    "donem": "2025-Q1",
-   "deger": "48",
+   "deger": "47.9",
    "durum": "A"
   },
   {
    "donem": "2025-Q2",
-   "deger": "48.9",
+   "deger": "48.7",
    "durum": "A"
   },
   {
    "donem": "2025-Q3",
-   "deger": "48.8",
+   "deger": "48.7",
    "durum": "A"
   },
   {
    "donem": "2025-Q4",
-   "deger": "49.1",
+   "deger": "49",
    "durum": "A"
   },
   {
    "donem": "2026-Q1",
-   "deger": "49.1",
+   "deger": "48.9",
+   "durum": "A"
+  },
+  {
+   "donem": "2026-Q2",
+   "deger": "49",
    "durum": "A"
   }
  ]
