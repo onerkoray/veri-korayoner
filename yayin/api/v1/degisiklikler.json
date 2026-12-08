@@ -2,6 +2,43 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-08",
+   "seri": "oecd-gsyh-buyume-ceyrek-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q2",
+   "onceki": "1.119024786",
+   "yeni": "1.050089755"
+  },
+  {
+   "gun": "2026-12-08",
+   "seri": "oecd-gsyh-buyume-ceyrek-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q1",
+   "onceki": "0.308188724",
+   "yeni": "0.245069735"
+  },
+  {
+   "gun": "2026-12-08",
+   "seri": "oecd-gsyh-buyume-ceyrek-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q3",
+   "yeni": "0.608335231"
+  },
+  {
+   "gun": "2026-12-08",
+   "seri": "unesco-kadin-arastirmaci-payi-tr",
+   "tur": "yeni-donem",
+   "donem": "2024",
+   "yeni": "37.27898"
+  },
+  {
+   "gun": "2026-12-08",
+   "seri": "unesco-arastirmaci-yogunlugu-tr",
+   "tur": "yeni-donem",
+   "donem": "2024",
+   "yeni": "2866.52373"
+  },
+  {
    "gun": "2026-12-07",
    "seri": "bis-kredi-acigi-tr",
    "tur": "revizyon",

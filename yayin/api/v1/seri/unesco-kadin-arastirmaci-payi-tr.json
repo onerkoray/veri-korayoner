@@ -27,7 +27,7 @@
  "kaynak_not": "Ar-Ge anketleri; https://api.uis.unesco.org/api/public/data/indicators?indicator=FRESP.THC&geoUnit=TUR&indicatorMetadata=true&footnotes=false",
  "kaynak_guncelleme": "2026-11-24",
  "deger_turu": "gozlem",
- "cekildi": "2026-12-06T15:01:48.607389Z",
+ "cekildi": "2026-12-08T16:48:30.144531Z",
  "izin": {
   "gosterim": true,
   "indirme": false,
@@ -167,6 +167,11 @@
   {
    "donem": "2023",
    "deger": "37.35034",
+   "durum": null
+  },
+  {
+   "donem": "2024",
+   "deger": "37.27898",
    "durum": null
   }
  ]

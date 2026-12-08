@@ -1,17 +1,17 @@
 {
- "release_id": "d78880ceee96d0e34bf2129ea47f8b7fa45f5d250c5163318e5f111ba2b08c3f",
+ "release_id": "f5a534663c7600f6e8590fa03d5544fdb76719dd9813c27086a6557de16015fe",
  "series_count": 69,
- "observation_count": 8069,
+ "observation_count": 8072,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 5108,
-   "sha256": "0b5e0986dbd956dfd5a6313f4c72cdc82c72bbd4167695631e15c0517453cae9"
+   "bytes": 5891,
+   "sha256": "f0a63e9b866c85c775599b2e0759234094143f1b7814d53e06043e8d1e3c54e8"
   },
   {
    "path": "durum.json",
    "bytes": 67021,
-   "sha256": "c153ad5ff4c4717b358b0caffa2f27ae70d639a3ec97ae4a220d862d693f2a75"
+   "sha256": "a567b9c3b98d056ef2a885892c38e4ee4614ee3999e341337e0a1d9a7bb3e3c5"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -250,18 +250,18 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65514,
-   "sha256": "7f41565bc71690632b9e1ac5185f08594890a321ce49b9837340d55588ad264e"
+   "bytes": 65079,
+   "sha256": "4a2af63f0674885800c7a03d88def06744e3da70e00b36faff665035da8b8f8a"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "b1b40a7f49dbc6d0ff03574d513bc437846cbf8a25cc66e7b90556cca73ceb01"
+   "sha256": "49db12794df95afaee4ae89a9a44e6c43f8ee7ec428c5a3d6b6f9e494074d708"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "66adcd715f1f1b363450cd63250313414a20ffb3632cfd6883949420c52e467a"
+   "sha256": "043785fe97521e4b285b424830536ac8ea069df7acd8bdfa11ab01030293dbe2"
   },
   {
    "path": "panel/aylik.csv",
@@ -275,13 +275,13 @@
   },
   {
    "path": "panel/ceyreklik.csv",
-   "bytes": 29358,
-   "sha256": "a113b2ab88a801def3cbc3ec989331c235826b4d5b21bc6410c6b1c0cd5d5b4a"
+   "bytes": 29369,
+   "sha256": "81491e05a503f19a11d3930679eda54747610fd796b7119d88c6e15908a47729"
   },
   {
    "path": "panel/ceyreklik.json",
-   "bytes": 104009,
-   "sha256": "b8122d6e5d71220d792088d9dd4284e5be9501110ab9f4a1e09e363eae22ab7e"
+   "bytes": 104056,
+   "sha256": "212407d9a869fb70c5571ba6a2a775d9ffee3faeea48a016461ab2fe57a0320e"
   },
   {
    "path": "panel/yillik.csv",
@@ -290,8 +290,8 @@
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166142,
-   "sha256": "f9c05ffbd0193e9321b6f6d5a1017343a29dc0d34026a6e6fc2d000be5315ce8"
+   "bytes": 166145,
+   "sha256": "a347ad0ca3cba0ce13a2b7fbec956c3688c17eda118c82d7ba93a70f6bde4196"
   },
   {
    "path": "sema/seri.json",
@@ -421,12 +421,12 @@
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "6810a9023b76214cc2ecd99ff7607a9a1fe020eb0ea81cb75a5f06d8a3e94635"
+   "sha256": "c052fbea93a4c3ccec2d97dfcf7fc8ce025a1abd136a2f30bffd38935af86c5d"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "36616b1f7c24f6fdb167dcc39ec545f47fb13d8d928a719826e73d56cac3593a"
+   "sha256": "f732996d4db00b292ccd42e3345cccf41da45ea5d3412641958aeaf4287a3612"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -490,13 +490,13 @@
   },
   {
    "path": "seri/oecd-gsyh-buyume-ceyrek-tr.csv",
-   "bytes": 23941,
-   "sha256": "19dd68ccb117af7ba762c04abf21d06c7b34172daac0f876a4bb1ef12c5d27e7"
+   "bytes": 24132,
+   "sha256": "c590b3a528e6f551cd93886e081f86d20dab7fa3c128e3c618c48b73135f3af2"
   },
   {
    "path": "seri/oecd-gsyh-buyume-ceyrek-tr.json",
-   "bytes": 10442,
-   "sha256": "842faf7eb754bdb603e85b18c97f68073ba6442fe5257e8b02e5b1bcad3f2a3a"
+   "bytes": 10517,
+   "sha256": "e9cd9e9fe8e285c988812b21259673c85677f29dbc982fc0c2b10c250baf7936"
   },
   {
    "path": "seri/oecd-gsyh-buyume-yillik-tr.csv",
@@ -560,13 +560,13 @@
   },
   {
    "path": "seri/unesco-arastirmaci-yogunlugu-tr.json",
-   "bytes": 3308,
-   "sha256": "2b17b0ef571c948e159a6232ed22802aed21430d1005fd3411c74aef81101495"
+   "bytes": 3380,
+   "sha256": "ecb51c9994b78134cc514907ac1322e077b0d244b49b539d2ff12e6572d36fbe"
   },
   {
    "path": "seri/unesco-kadin-arastirmaci-payi-tr.json",
-   "bytes": 3156,
-   "sha256": "c78bbc84c0d3f643e4688d04aba37081c29a3c1635994dc485c44973f3be8996"
+   "bytes": 3226,
+   "sha256": "b178ce4c0161004f5459e2f59124b8312fdd1f09f342a8b6776629839c5036e5"
   },
   {
    "path": "seri/wb-bn-cab-xoka-gd-zs-tur.csv",
@@ -980,10 +980,10 @@
   },
   {
    "path": "seriler.json",
-   "bytes": 62497,
-   "sha256": "772bdb388c749e5a55d7e999012c3b98d47bd1ccbeb02f7489949fcc0ea48553"
+   "bytes": 62498,
+   "sha256": "a2f1519a43711979843444d7e52d04db5936fa5b767029d79ad036d7d2d8fe5a"
   }
  ],
- "generated_at": "2026-12-07T17:12:18.642964+00:00",
- "build_id": "47874783025"
+ "generated_at": "2026-12-08T16:49:46.331550+00:00",
+ "build_id": "48110442634"
 }

@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-07T17:07:25.710200Z",
+ "uretildi": "2026-12-08T16:48:30.144531Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -1299,12 +1299,12 @@
    "birim": "milyon-kisi-basina",
    "kaynak": "unesco_uis",
    "son": {
-    "donem": "2023",
-    "deger": "2644.6573",
+    "donem": "2024",
+    "deger": "2866.52373",
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-24",
-   "cekildi": "2026-12-06T15:01:48.607389Z",
+   "cekildi": "2026-12-08T16:48:30.144531Z",
    "izin": {
     "gosterim": true,
     "indirme": false,
@@ -1328,12 +1328,12 @@
    "birim": "yuzde",
    "kaynak": "unesco_uis",
    "son": {
-    "donem": "2023",
-    "deger": "37.35034",
+    "donem": "2024",
+    "deger": "37.27898",
     "durum": null
    },
    "kaynak_guncelleme": "2026-11-24",
-   "cekildi": "2026-12-06T15:01:48.607389Z",
+   "cekildi": "2026-12-08T16:48:30.144531Z",
    "izin": {
     "gosterim": true,
     "indirme": false,
@@ -1566,12 +1566,12 @@
    "birim": "yuzde",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-Q2",
-    "deger": "1.119024786",
+    "donem": "2026-Q3",
+    "deger": "0.608335231",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-08T16:48:30.144531Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1987,8 +1987,8 @@
     "deger": "110.8",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-05",
-   "cekildi": "2026-12-06T14:55:15.408243Z",
+   "kaynak_guncelleme": "2026-12-08",
+   "cekildi": "2026-12-08T16:48:30.144531Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
