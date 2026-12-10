@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-09T19:02:04.918338Z",
+ "uretildi": "2026-12-10T20:57:14.151335Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -250,12 +250,12 @@
    "birim": "yuzde",
    "kaynak": "bis",
    "son": {
-    "donem": "2026-10",
+    "donem": "2026-11",
     "deger": "36",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-10T20:57:14.151335Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1987,8 +1987,8 @@
     "deger": "110.8",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-09",
-   "cekildi": "2026-12-09T19:02:04.918338Z",
+   "kaynak_guncelleme": "2026-12-10",
+   "cekildi": "2026-12-10T20:57:14.151335Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

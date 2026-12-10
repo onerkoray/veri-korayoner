@@ -1,17 +1,17 @@
 {
- "release_id": "6256d4c67568cc2db892daaee945fa4bdad9f9e43a79e59ad0be97294728c3a5",
+ "release_id": "b7d0d9ec9ab05331366c2677521c927f2b544d35918e5c64c2dd423b2f4bbc38",
  "series_count": 69,
- "observation_count": 8072,
+ "observation_count": 8073,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 5891,
-   "sha256": "f0a63e9b866c85c775599b2e0759234094143f1b7814d53e06043e8d1e3c54e8"
+   "bytes": 6023,
+   "sha256": "b7562cf2decf5faf9e0f388a42958870915149294339160c5024203e65a1d5da"
   },
   {
    "path": "durum.json",
-   "bytes": 67021,
-   "sha256": "4c124751562765efeafbb75cfb6928c6ee9f417d562ab9771479ea665b15e23e"
+   "bytes": 67145,
+   "sha256": "f016bae804fa024b3718d75f9abd0b806a61f944422e4602ecfd7224a3006231"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -30,8 +30,8 @@
   },
   {
    "path": "emsal/bis-politika-faizi-tr.json",
-   "bytes": 227807,
-   "sha256": "c6812d289d4e0b29602dc22b39a3c545a69b057fa1812ac2f84b56da485907fa"
+   "bytes": 227917,
+   "sha256": "815b7259027186bb15c29128928b24ff52716be54a5b2f2d2030ec2838db4839"
   },
   {
    "path": "emsal/bis-tufe-yillik-tr.json",
@@ -250,28 +250,28 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65076,
-   "sha256": "3ad49dccb26fb4722d9415961b9b575878c9d7b69aacc7272450efed7cc7bb4b"
+   "bytes": 65417,
+   "sha256": "d2ac057769c8fbed6758d553545cf95368dd06d7011d1e9a87ba2116d5f529e8"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "dd48bcd69ae9c861ed76f19cb73f1ca9dabdaaa47a01e9f449999f9fa27002ca"
+   "sha256": "b72ac901ad20b9f69853db4570bfb9e8a27540d617f63395cb17364317b820c7"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "4fa6e7da3bc1d0d291d8641b61d825c6b78e86390aeda61c5570d9be59659d50"
+   "sha256": "1ecceccb50337c782368f9341b1dad6b0eafddea1ccb39328158ef69685dae23"
   },
   {
    "path": "panel/aylik.csv",
-   "bytes": 49339,
-   "sha256": "51245b79dabaa1109adf3767780bd2030e378d00013405a3534148b4c58460c3"
+   "bytes": 49341,
+   "sha256": "5a93eb43f16feb88852ff0549a6a982000d41ece528dbea6d738760139d579c2"
   },
   {
    "path": "panel/aylik.json",
-   "bytes": 193439,
-   "sha256": "4fcf1ba62920c590df005c92afb7893b261dd225efafe9b38a7979e161618d27"
+   "bytes": 193468,
+   "sha256": "3368c11b20a5c0ba144988ee4e40882505f59035cc6ae72cd84ad3b3689757ab"
   },
   {
    "path": "panel/ceyreklik.csv",
@@ -281,7 +281,7 @@
   {
    "path": "panel/ceyreklik.json",
    "bytes": 104056,
-   "sha256": "212407d9a869fb70c5571ba6a2a775d9ffee3faeea48a016461ab2fe57a0320e"
+   "sha256": "62d5f72478e528ada299bbccfa154a0fd6f47b73d31cd3d340e3c6fbfbc47602"
   },
   {
    "path": "panel/yillik.csv",
@@ -290,8 +290,8 @@
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166145,
-   "sha256": "a347ad0ca3cba0ce13a2b7fbec956c3688c17eda118c82d7ba93a70f6bde4196"
+   "bytes": 166154,
+   "sha256": "7cec9153b61e5b1218a8fa0280edf02b0ad536180435f5f566009a93bc0cba23"
   },
   {
    "path": "sema/seri.json",
@@ -330,13 +330,13 @@
   },
   {
    "path": "seri/bis-politika-faizi-tr.csv",
-   "bytes": 37139,
-   "sha256": "1a2977c85ccefa82ecb6d859c9fd9006270409fccc1ca0f445709965166ca2f0"
+   "bytes": 37263,
+   "sha256": "101a5a58ea78060a1f1fe18d5e51e7b8aaf03ca21b60be5f3b69ec8307f79b45"
   },
   {
    "path": "seri/bis-politika-faizi-tr.json",
-   "bytes": 21098,
-   "sha256": "125951fd0e0a743009df378e0b839b5deb8f8922d53182f28e4c2b1119e00e8a"
+   "bytes": 21164,
+   "sha256": "6858d9e8899b6c627b2cc69dbc37eb9607e6ab9d86e7e3e934abe2a78e7b0ee3"
   },
   {
    "path": "seri/bis-reel-efektif-kur-tr.csv",
@@ -421,12 +421,12 @@
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "0b58e96d58017f8c036b27fd4c5ea81659023ad5f01990a0e181518af3b80587"
+   "sha256": "e84156a933061b10636f5b41743601d9ba5a083165d873c443aa0ce0b9e156f2"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "39c00e9c39e5dfdbf440178f0c3dc33be030c01e68c5fe7067ff09edd5556182"
+   "sha256": "f188c9543367663694eec886ecdf9b3d3e615b33dc1caec81f570a01ac3390bd"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -981,9 +981,9 @@
   {
    "path": "seriler.json",
    "bytes": 62498,
-   "sha256": "a6172866e284a3146c35bbba1f58bfd7f4b5ebb6cf0de6f35a74d1283ad41636"
+   "sha256": "c9551a1149450c50fec730b4f74136c45d0df3853d589f62349c26ea0e0c1415"
   }
  ],
- "generated_at": "2026-12-09T19:06:43.495179+00:00",
- "build_id": "48380924162"
+ "generated_at": "2026-12-10T21:08:46.398128+00:00",
+ "build_id": "48645710893"
 }

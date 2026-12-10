@@ -2,6 +2,13 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-10",
+   "seri": "bis-politika-faizi-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "36"
+  },
+  {
    "gun": "2026-12-08",
    "seri": "oecd-gsyh-buyume-ceyrek-tr",
    "tur": "revizyon",

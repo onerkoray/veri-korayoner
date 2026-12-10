@@ -29,7 +29,7 @@
  "kaynak_not": "Central Bank of the Republic of Turkey",
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-10T20:57:14.151335Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -1518,6 +1518,11 @@
   },
   {
    "donem": "2026-10",
+   "deger": "36",
+   "durum": "A"
+  },
+  {
+   "donem": "2026-11",
    "deger": "36",
    "durum": "A"
   }
