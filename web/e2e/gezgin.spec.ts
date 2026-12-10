@@ -457,7 +457,7 @@ test.describe("Tema ve başlık", () => {
     const acikVurgu = await vurgu();
     await d.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     const zemin = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(zemin).toBe("rgb(12, 20, 34)");
+    expect(zemin).toBe("rgb(11, 13, 16)");
     expect(await vurgu()).not.toBe(acikVurgu);
     await page.goto("/gezgin");                                    // başka sayfada da ilk boyamadan koyu
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -466,16 +466,24 @@ test.describe("Tema ve başlık", () => {
     expect(hata).toEqual([]);
   });
 
-  test("favicon SVG ve tema renkli; telefonda menü tek satır, etkin öğe görünür", async ({ page, isMobile }) => {
-    await page.goto("/koray-oner");
+  test("favicon SVG ve tema renkli; menü telefonda altta tek satır, masaüstünde solda ve daraltılabilir", async ({ page, isMobile }) => {
+    await page.goto("/kaynaklar");
     await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", "/favicon.svg");
     await expect(page.locator('link[rel="icon"][type="image/png"]')).toHaveAttribute("sizes", "96x96");
     await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("sizes", "180x180");
-    if (!isMobile) return;
-    const ul = page.locator(".ust nav ul");
-    const [h, sh] = await ul.evaluate((e) => [e.clientHeight, e.scrollWidth > e.clientWidth]);
-    expect(h).toBeLessThan(60); expect(sh).toBe(true);
-    await expect(page.locator('.ust nav a[aria-current="page"]')).toBeInViewport();
+    const menu = page.getByRole("navigation", { name: "Birincil" });
+    await expect(menu.locator('a[aria-current="page"]')).toBeInViewport();
+    const kutu = (await menu.locator("ul").boundingBox())!, ekran = page.viewportSize()!;
+    if (isMobile) {
+      expect(kutu.height).toBeLessThan(60);
+      expect(kutu.y + kutu.height).toBeGreaterThan(ekran.height - 20);
+      return;
+    }
+    expect(kutu.x + kutu.width).toBeLessThanOrEqual(241);
+    await page.getByRole("button", { name: "Menüyü daralt" }).click();
+    await page.reload();                                           // tercih bu tarayıcıda kalır
+    expect((await menu.locator("ul").boundingBox())!.width).toBeLessThan(60);
+    await expect(menu.getByRole("link", { name: "Kaynaklar" })).toBeVisible();   // simgeye inen öğenin adı okunur
   });
 });
 

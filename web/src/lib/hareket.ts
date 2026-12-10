@@ -4,7 +4,7 @@ export function konumSeridi() {
   const bolumler = [...main.querySelectorAll<HTMLHeadingElement>("h2")]
     .filter((h) => !h.closest("[hidden], .gizli, dialog") && !h.classList.contains("gizli") && h.textContent!.trim());
   const kaydir = (y: number) => scrollTo({ top: y, behavior: "instant" });
-  const ustBosluk = () => 16;                      // başlık yapışkan değil: yalnız nefes payı
+  const ustBosluk = () => 64;                      // 48 px yapışkan üst çubuk + nefes payı
   const git = (h: HTMLElement) => kaydir(h.getBoundingClientRect().top + scrollY - ustBosluk());
 
   const nav = document.createElement("nav");

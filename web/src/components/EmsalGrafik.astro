@@ -108,12 +108,12 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
   }
 </script>
 <style>
-  .grafik { margin: 1rem 0; border-block: 1px solid var(--cizgi); padding: 1rem 0 .75rem; }
+  .grafik { margin: 8px 0; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); padding: 14px 16px; }
   .grafik-ust { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
-  .donem { display: inline-flex; border: 1px solid var(--cizgi); }
-  .donem button { font: 600 .72rem/1 var(--mono); letter-spacing: .05em; padding: .5rem .7rem; background: none; border: 0; color: var(--soluk); cursor: pointer; }
-  .donem button + button { border-left: 1px solid var(--cizgi); }
-  .donem button[aria-pressed="true"] { background: var(--metin); color: var(--bg); }
+  .donem { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--bg); }
+  .donem[hidden] { display: none; }
+  .donem button { min-height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soluk); font: 400 12px var(--font); cursor: pointer; }
+  .donem button[aria-pressed="true"] { background: var(--kabarik); color: var(--metin); box-shadow: 0 0 0 1px var(--cizgi-2); }
   .tuval { min-width: 0; }
   .tuval :global(svg) { display: block; width: 100%; max-width: 100%; height: auto; overflow: visible; }
   .tuval :global(figure) { margin: 0; max-width: 100%; }
@@ -123,6 +123,6 @@ const veri = JSON.stringify({ birim, cizgiler: [...Object.entries(ulkeler).map((
   path.emsal { stroke: var(--dv-2); stroke-opacity: .55; stroke-width: 1.1; }
   path.toplam { stroke: var(--dv-2); stroke-width: 1.5; stroke-dasharray: 5 4; }
   path.tr { stroke: var(--dv-1); stroke-width: 2.5; }
-  text.uc.tr { fill: var(--metin); font-weight: 700; } text.uc.toplam { fill: var(--soluk); }
+  text.uc.tr { fill: var(--metin); font-weight: 600; } text.uc.toplam { fill: var(--soluk); }
   figcaption { color: var(--soluk); font-size: .82rem; margin-top: .5rem; }
 </style>

@@ -51,7 +51,7 @@ function baslat(bolum: HTMLDetailsElement) {
     ] : [
       Plot.ruleX(gozlemler, { x: "ay", y1: "ilkV", y2: "sonV", stroke: "var(--dv-2)" }),
       Plot.dot(gozlemler, { x: "ay", y: "sonV", fill: "var(--dv-1)", r: 2.4 }),
-      Plot.dot(gozlemler, { x: "ay", y: "ilkV", stroke: "var(--dv-mor)", r: 3 }),
+      Plot.dot(gozlemler, { x: "ay", y: "ilkV", stroke: "var(--dv-yesil)", r: 3 }),
     ];
     const grafik = Plot.plot({
       width: w, height: w < 450 ? 230 : 270, marginLeft: farkGorunumu ? 67 : 50, marginRight: 22,

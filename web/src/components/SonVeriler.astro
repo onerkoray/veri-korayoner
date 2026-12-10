@@ -1,7 +1,6 @@
 ---
 import "../styles/secim.css";
 import Kivilcim from "./Kivilcim.astro";
-import Simge from "./Simge.astro";
 import { deger, degerTuru, degisim, degisiklikler, grafikKaynagi, kisaKurum, onceki, son, tarih, type Seri } from "../lib/veri";
 import { donemAdi, zaman } from "../lib/okuma";
 
@@ -17,9 +16,9 @@ const sonVeriler = seriler.flatMap((s) => {
 const kurumlar = [...new Map(sonVeriler.map(({ s }) => [s.kaynak.id, kisaKurum(s.kaynak.kurum)])).entries()]
   .sort(([, a], [, b]) => a.localeCompare(b, "tr"));
 ---
-<section class="sar hareket" aria-labelledby="h-baslik">
+<section class="hareket kutu" aria-labelledby="h-baslik">
   <div class="hareket-bas">
-    <div><h2 id="h-baslik">Son açıklanan veriler</h2><p>Her göstergenin en son gözlemi, veri dönemine göre sıralanır.</p></div>
+    <div><h2 id="h-baslik">Son açıklanan veriler</h2><p class="kutu-alt">Her göstergenin en son gözlemi, veri dönemine göre sıralı.</p></div>
     <div class="akis-suz" hidden>
       <div class="secim-alani"><label class="secim-etiket" for="akis-kurum">Kurum</label><span class="secim-kutu">
         <select id="akis-kurum"><option value="">Tüm kurumlar</option>{kurumlar.map(([id, ad]) => <option value={id}>{ad}</option>)}</select>
@@ -32,17 +31,17 @@ const kurumlar = [...new Map(sonVeriler.map(({ s }) => [s.kaynak.id, kisaKurum(s
   <div class="akis-panel" data-sayfa-boyu={sayfaBoyu}>
     <div class="kaydir veri-akis-tablosu" role="region" aria-label="Son açıklanan veri tablosu" tabindex="0">
       <table>
-        <thead><tr><th scope="col">Gösterge</th><th scope="col">Dönem</th><th scope="col" class="n">Değer</th><th scope="col" class="n">Önceki</th><th scope="col" class="n">Değişim</th><th scope="col">Seyir</th><th scope="col">Güncelleme</th><th scope="col">Kaynak</th></tr></thead>
+        <thead><tr><th scope="col">Gösterge</th><th scope="col">Dönem</th><th scope="col" class="n">Değer</th><th scope="col" class="n">Önceki</th><th scope="col" class="n">Değişim</th><th scope="col">Son 12</th><th scope="col">Güncelleme</th><th scope="col">Kaynak</th></tr></thead>
         <tbody>
           {sonVeriler.map(({ s, sn, on, dg, olay }, i) => (
             <tr data-kurum={s.kaynak.id} data-tur={olay?.tur} hidden={i >= sayfaBoyu}>
-              <th scope="row"><a href={`/gosterge/${s.id}`}>{s.baslik}</a>{degerTuru(s) && <small>{degerTuru(s)}</small>}</th>
+              <th scope="row"><a href={`/gosterge/${s.id}`}>{s.baslik}</a><small class="seri-kodu" title={grafikKaynagi(s)}>{s.kaynak_kod}{degerTuru(s) && ` · ${degerTuru(s)}`}</small></th>
               <td class="donem-h">{donemAdi(sn.donem)}</td>
               <td class="n sayi">{deger(s, sn.deger)}</td>
               <td class="n sayi soluk-h">{on ? <>{deger(s, on.deger)}<small>{donemAdi(on.donem)}</small></> : "—"}</td>
               <td class="n sayi">{dg ? <span class="yon" data-yon={dg.yon}>{dg.metin}</span> : "—"}</td>
-              <td class="seyir"><Kivilcim seri={s} n={12} kucuk /><small class="grafik-kaynak">{grafikKaynagi(s)}</small></td>
-              <td>{olay ? <span class:list={["hap", olay.tur === "revizyon" ? "hap--uyari" : "hap--bilgi"]} title={`Değişiklik günlüğü, ${tarih(olay.gun)}`}>{olay.tur === "revizyon" ? "revizyon" : "yeni dönem"}</span> : <span class="soluk-h" title="Değişiklik günlüğü 17 Kasım 2026'da başladı">—</span>}</td>
+              <td class="seyir"><Kivilcim seri={s} n={12} kucuk /></td>
+              <td>{olay ? <span class:list={["rozet", olay.tur === "revizyon" ? "rozet--2" : "rozet--1"]} title={`Değişiklik günlüğü, ${tarih(olay.gun)}`}>{olay.tur === "revizyon" ? "revizyon" : "yeni dönem"}</span> : <span class="soluk-h" title="Değişiklik günlüğü 17 Kasım 2026'da başladı">—</span>}</td>
               <td class="kaynak-h">{kisaKurum(s.kaynak.kurum)}</td>
             </tr>
           ))}
@@ -59,7 +58,7 @@ const kurumlar = [...new Map(sonVeriler.map(({ s }) => [s.kaynak.id, kisaKurum(s
   </div>
   {olaylar.length > 0 && (
     <details class="olay-kutu">
-      <summary><Simge ad="tarih" boy={18} /> Kaynakların düzeltmeleri ve yeni dönemleri ({olaylar.length}) <Simge ad="asagi" boy={17} /></summary>
+      <summary>Kaynakların düzeltmeleri ve yeni dönemleri ({olaylar.length})</summary>
       <ul class="olaylar">
         {olaylar.map((o) => {
           const s = seriler.find((seri) => seri.id === o.seri);
@@ -111,36 +110,32 @@ const kurumlar = [...new Map(sonVeriler.map(({ s }) => [s.kaynak.id, kisaKurum(s
   goster();
 </script>
 <style>
-  .hareket { padding-top: clamp(2rem, 4vw, 3rem); display: grid; gap: .9rem; }
-  .hareket-bas { display: flex; justify-content: space-between; align-items: end; gap: .7rem 1.2rem; flex-wrap: wrap; }
-  .hareket-bas p { color: var(--soluk); font-size: .88rem; margin: .35rem 0 0; }
-  .akis-suz:not([hidden]) { display: flex; gap: .55rem; flex-wrap: wrap; }
-  .akis-panel, .olay-kutu { min-width: 0; background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--panel-radius); box-shadow: var(--panel-golge); }
-  .veri-akis-tablosu { border-radius: var(--panel-radius) var(--panel-radius) 0 0; }
-  table { min-width: 54rem; font-size: .85rem; }
-  thead { background: var(--yuzey-2); }
-  th, td { border-bottom-color: var(--cizgi); padding: .76rem .8rem; vertical-align: middle; }
-  tbody th { width: 26%; }
-  tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--yuzey-2) 36%, var(--yuzey)); }
-  tbody tr:hover > * { background: var(--yuzey-2); }
+  .hareket { display: grid; gap: 8px; }
+  .hareket-bas { display: flex; justify-content: space-between; align-items: start; gap: 6px 16px; flex-wrap: wrap; }
+  .hareket-bas h2 { font-size: 13.5px; }
+  .kutu-alt { margin: 1px 0 0; font-size: 12px; color: var(--soluk); }
+  .akis-suz:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; }
+  .akis-suz .secim-alani { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 7px; }
+  .akis-panel { min-width: 0; margin-inline: -16px; }
+  table { min-width: 56rem; font-size: 13px; }
+  th, td { padding: 7px 8px; vertical-align: middle; }
+  thead th { padding-block: 6px; border-top: 1px solid var(--cizgi); }
+  tr > :first-child { padding-left: 16px; } tr > :last-child { padding-right: 16px; }
+  tbody th { width: 34%; font-weight: 500; }
+  tbody tr:hover > * { background: var(--ustunde); }
   tbody tr[hidden] { display: none; }
-  th a { text-decoration: none; font-weight: 650; }
-  th a:hover { text-decoration: underline; }
-  small { display: block; font-size: .72rem; color: var(--soluk); }
+  th a { text-decoration: none; }
+  small { display: block; font-size: 11px; color: var(--silik); }
+  .seri-kodu { font: 10.5px/1.5 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
   .soluk-h, .donem-h { color: var(--soluk); }
+  .soluk-h small { font-size: 10.5px; }
   td.n, .donem-h, .kaynak-h { white-space: nowrap; }
-  .seyir { min-width: 9rem; width: 15%; }
-  .seyir .grafik-kaynak { font-size: .65rem; }
-  .hap { border-radius: 5px; padding: .18rem .38rem; background: var(--yuzey-2); }
-  .akis-sayfa:not([hidden]), .akis-gezinme { display: flex; align-items: center; gap: .5rem; }
-  .akis-sayfa { justify-content: space-between; flex-wrap: wrap; padding: .7rem .85rem; }
-  .akis-sayfa p, .olay-kutu p { color: var(--soluk); font-size: .82rem; margin: 0; }
-  .olay-kutu summary { display: flex; align-items: center; gap: .6rem; cursor: pointer; font-weight: 650; padding: .85rem; list-style: none; }
-  .olay-kutu summary::-webkit-details-marker { display: none; }
-  .olay-kutu summary > :global(svg) { flex: none; color: var(--marka); }
-  .olay-kutu summary > :global(svg:last-child) { margin-inline-start: auto; }
-  .olay-kutu[open] summary > :global(svg:last-child) { transform: rotate(180deg); }
-  .olaylar { margin: 0 .85rem .8rem; padding-left: 1.1rem; display: grid; gap: .5rem; font-size: .88rem; }
-  .olaylar time { color: var(--soluk); font-size: .8rem; margin-right: .4rem; }
-  .olay-kutu p { margin: .85rem; }
+  .akis-sayfa:not([hidden]), .akis-gezinme { display: flex; align-items: center; gap: 6px; }
+  .akis-sayfa { justify-content: space-between; flex-wrap: wrap; padding: 10px 16px 0; border-top: 1px solid var(--cizgi); }
+  .akis-sayfa p, .olay-kutu p { color: var(--soluk); font-size: 12px; margin: 0; }
+  .olay-kutu { font-size: 12.5px; }
+  .olay-kutu summary { cursor: pointer; color: var(--soluk); padding: 2px 0; }
+  .olaylar { margin: 8px 0; padding: 0; list-style: none; display: grid; }
+  .olaylar li { padding: 5px 0; border-top: 1px solid var(--cizgi); }
+  .olaylar time { display: inline-block; min-width: 11ch; color: var(--silik); font: 11.5px var(--mono); margin-right: 8px; }
 </style>

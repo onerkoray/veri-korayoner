@@ -1,0 +1,53 @@
+---
+// Panorama'da bir göstergenin emsal dağılımı tek satırda: ad, Türkiye'nin değeri ve sırası,
+// altında ölçek. Her çentik bir ülke, uzun çentik emsal medyanı, dolu işaret Türkiye.
+// Satır açılınca ülke değerleri ve kaynak görünür. Konum yüzdeyle; betik gerekmez.
+import { ulkeAdi } from "../lib/veri";
+import { donemAdi } from "../lib/okuma.ts";
+import type { Satir } from "../lib/turetilmis";
+interface Props { satir: Satir }
+const { satir: { baslik, href, sira, yaz, atif, trSon } } = Astro.props;
+const hepsi = [...sira.satirlar.map((s) => s.v), ...sira.toplamlar.map((t) => t.v), sira.medyan];
+const lo = Math.min(...hepsi), hi = Math.max(...hepsi), pay = (hi - lo) * 0.03 || 1;
+const x = (v: number) => `left:${(((v - (lo - pay)) / (hi - lo + 2 * pay)) * 100).toFixed(2)}%`;
+const tr = sira.satirlar.find((s) => s.kod === "TUR")!;
+const kisa = baslik.split(",")[0].replace(/ \(hesap\)$/, "").replace("Merkez bankası p", "P");
+---
+<details class="es">
+  <summary>
+    <span class="es-ad">{kisa} <small>{donemAdi(sira.donem)}</small></span>
+    <span class="es-deger">{yaz(tr.v)}</span>
+    <span class="rozet rozet--1" title={`${sira.toplam} ülke içinde yüksekten düşüğe ${sira.sira}. sıra`}>{sira.sira}/{sira.toplam}</span>
+    <span class="es-olcek" role="img" aria-label={`${sira.satirlar.map((s) => `${ulkeAdi(s.kod)} ${yaz(s.v)}`).join(", ")}. Emsal medyanı ${yaz(sira.medyan)}.`}>
+      <i class="es-medyan" style={x(sira.medyan)} title={`Emsal medyanı ${yaz(sira.medyan)}`}></i>
+      {sira.toplamlar.map((t) => <i class="es-toplam" style={x(t.v)} title={`${ulkeAdi(t.kod)} ${yaz(t.v)}`}></i>)}
+      {sira.satirlar.filter((s) => s.kod !== "TUR").map((s) => <i style={x(s.v)} title={`${ulkeAdi(s.kod)} ${yaz(s.v)}`}></i>)}
+      <i class="es-tr" style={x(tr.v)} title={`Türkiye ${yaz(tr.v)}`}></i>
+    </span>
+  </summary>
+  <dl>
+    {sira.satirlar.map((s) => <div class:list={[s.kod === "TUR" && "es-dl-tr"]}><dt>{ulkeAdi(s.kod)}</dt><dd>{yaz(s.v)}</dd></div>)}
+    {sira.toplamlar.map((s) => <div><dt>{ulkeAdi(s.kod)}</dt><dd>{yaz(s.v)}</dd></div>)}
+    <div><dt>Medyan</dt><dd>{yaz(sira.medyan)}</dd></div>
+  </dl>
+  <p class="grafik-kaynak"><a href={href}>{baslik}</a>{trSon !== sira.donem && `. Türkiye'nin son verisi ${donemAdi(trSon)}`}. Kaynak: {atif}</p>
+</details>
+<style>
+  summary { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2px 8px; padding: 8px 0; list-style: none; cursor: pointer; font-size: 13px; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .es-ad { color: var(--vurgu); }
+  .es-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .es-ad small { font-size: 12px; color: var(--soluk); }
+  .es-deger { font: 500 12.5px var(--mono); }
+  .es-olcek { grid-column: 1 / -1; position: relative; height: 18px; }
+  .es-olcek::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--cizgi-2); }
+  .es-olcek i { position: absolute; top: 5px; width: 2px; height: 8px; margin-left: -1px; border-radius: 1px; background: var(--dv-2); opacity: .7; }
+  .es-olcek .es-medyan { top: 1px; height: 16px; width: 1px; background: var(--metin); opacity: .55; }
+  .es-olcek .es-toplam { width: 6px; height: 6px; top: 6px; margin-left: -3px; border: 1.5px solid var(--dv-turuncu); background: var(--yuzey); opacity: 1; }
+  .es-olcek .es-tr { top: 3px; width: 6px; height: 12px; margin-left: -3px; border-radius: 2px; background: var(--dv-1); opacity: 1; }
+  dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 0 14px; margin: 2px 0 0; font-size: 12px; }
+  dl div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-top: 1px solid var(--cizgi); }
+  dt { color: var(--soluk); } dd { margin: 0; font-family: var(--mono); font-size: 11.5px; }
+  .es-dl-tr dt, .es-dl-tr dd { color: var(--marka); font-weight: 600; }
+  .grafik-kaynak { margin: 6px 0 10px; font-size: 11px; }
+</style>

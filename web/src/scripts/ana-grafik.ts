@@ -6,7 +6,7 @@ import { aralikBaslangici, genisTablo, type AnaSeri } from "../lib/ana-grafik-ce
 import { dosyaIndir, grafikIndir, kaynakliSvg } from "../lib/grafik-indir.ts";
 import { ucEtiketleri } from "../lib/grafik-etiket.ts";
 
-const RENK: Record<string, string> = { faiz: "var(--dv-1)", enf: "var(--dv-turuncu)", reel: "var(--dv-mor)" };
+const RENK: Record<string, string> = { faiz: "var(--dv-1)", enf: "var(--dv-turuncu)", reel: "var(--dv-yesil)" };
 const STIL: Record<string, string> = { enf: "6 3", reel: "2 3" };
 const KISA: Record<string, string> = { faiz: "Politika faizi", enf: "Yıllık TÜFE", reel: "Reel faiz" };
 const AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -90,7 +90,7 @@ function kur(tuval: HTMLElement) {
     });
     const p = Plot.plot({
       width: gen, height: boy, marginLeft: 48, marginRight: sag, marginTop: 14,
-      style: { background: "transparent", color: "var(--soluk)", fontSize: "12px", fontVariantNumeric: "tabular-nums" },
+      style: { background: "transparent", color: "var(--soluk)", fontSize: "11px", fontVariantNumeric: "tabular-nums" },
       x: { type: "utc", label: null, ticks: Math.max(3, Math.floor(gen / 120)) },
       y: { nice: true, label: null, tickFormat: (v: number) => yuzde(v, n0) },
       marks: [

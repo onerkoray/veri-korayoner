@@ -1,18 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Gözlem ızgarasının 16 px hali (3×3): 5×5 hücre bu boyutta gürültüye dönüşüyor.
-       Yalnız favicon.ico'nun 16 px karesi için; ikon.mjs okur. -->
-  <rect width="32" height="32" rx="7" fill="#0B111D"/>
-  <g fill="#B5C2D4">
-    <rect x="2.4" y="2.4" width="7.6" height="7.6" rx="1.8" fill-opacity=".32"/>
-    <rect x="12.2" y="2.4" width="7.6" height="7.6" rx="1.8" fill-opacity=".78"/>
-    <rect x="2.4" y="12.2" width="7.6" height="7.6" rx="1.8" fill-opacity=".55"/>
-    <rect x="22" y="12.2" width="7.6" height="7.6" rx="1.8" fill-opacity=".32"/>
-    <rect x="12.2" y="22" width="7.6" height="7.6" rx="1.8" fill-opacity=".78"/>
-    <rect x="22" y="22" width="7.6" height="7.6" rx="1.8" fill-opacity=".12"/>
+  <!-- favicon.svg'nin 16 px hali: hücreler piksel ızgarasına oturur. ikon.mjs okur. -->
+  <rect width="32" height="32" rx="7" fill="#14171d"/>
+  <g fill="#8b919a">
+    <rect x="4" y="4" width="6" height="6" fill-opacity=".35"/><rect x="13" y="4" width="6" height="6" fill-opacity=".62"/>
+    <rect x="4" y="13" width="6" height="6" fill-opacity=".62"/><rect x="22" y="13" width="6" height="6" fill-opacity=".35"/>
+    <rect x="13" y="22" width="6" height="6" fill-opacity=".62"/><rect x="22" y="22" width="6" height="6" fill-opacity=".35"/>
   </g>
-  <g fill="#43D9B8">
-    <rect x="22" y="2.4" width="7.6" height="7.6" rx="1.8"/>
-    <rect x="12.2" y="12.2" width="7.6" height="7.6" rx="1.8"/>
-    <rect x="2.4" y="22" width="7.6" height="7.6" rx="1.8"/>
-  </g>
+  <rect x="4" y="22" width="6" height="6" fill="#7d93f0"/><rect x="13" y="13" width="6" height="6" fill="#7d93f0"/><rect x="22" y="4" width="6" height="6" fill="#c88626"/>
 </svg>

@@ -193,10 +193,10 @@ const secenek: [number, string][] = seri.siklik === "yillik" ? [[0, "Tümü"], [
 <style>
   .grafik { margin: 1.5rem 0; border-block: 1px solid var(--cizgi); padding: 1rem 0 .75rem; }
   .grafik-ust { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
-  .donem { display: inline-flex; flex-wrap: wrap; gap: .2rem; padding: .2rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey-2); }
+  .donem { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--bg); }
   .donem[hidden] { display: none; }
-  .donem button { font: 650 .78rem/1 var(--font); padding: .5rem .7rem; background: none; border: 1px solid transparent; border-radius: 6px; color: var(--soluk); cursor: pointer; }
-  .donem button[aria-pressed="true"] { background: var(--yuzey); color: var(--marka); border-color: var(--cizgi); }
+  .donem button { min-height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soluk); font: 400 12px var(--font); cursor: pointer; }
+  .donem button[aria-pressed="true"] { background: var(--kabarik); color: var(--metin); box-shadow: 0 0 0 1px var(--cizgi-2); }
   .tuval { width: 100%; }
   .tuval { min-width: 0; }
   .tuval :global(svg) { display: block; width: 100%; max-width: 100%; height: auto; overflow: visible; }

@@ -2,17 +2,14 @@
 import "../styles/secim.css";
 import Simge from "./Simge.astro";
 ---
-<button type="button" id="hizli-ara-ac" class="secim-eylem" aria-haspopup="dialog" aria-controls="hizli-ara" hidden><Simge ad="ara" boy={15} /> Ara <kbd aria-hidden="true">/</kbd></button>
+<button type="button" id="hizli-ara-ac" class="komut" aria-haspopup="dialog" aria-controls="hizli-ara" hidden><Simge ad="ara" boy={14} /><span>Gösterge, kurum ya da seri kodu ara</span><kbd aria-hidden="true">Ctrl K</kbd></button>
 <dialog id="hizli-ara" aria-labelledby="hizli-ara-baslik">
-  <div class="hizli-bas">
-    <h2 id="hizli-ara-baslik">Gösterge ara</h2>
-    <button class="secim-eylem" type="button" id="hizli-ara-kapat">Kapat</button>
-  </div>
+  <h2 id="hizli-ara-baslik" class="gizli">Gösterge ara</h2>
   <label class="gizli" for="hizli-ara-sorgu">Gösterge, kurum veya seri kodu</label>
-  <input id="hizli-ara-sorgu" class="secim-girdi" type="search" placeholder="Örn. politika faizi, Gini veya OECD" autocomplete="off" />
+  <input id="hizli-ara-sorgu" type="search" placeholder="Örn. politika faizi, Gini veya OECD" autocomplete="off" />
   <p id="hizli-ara-durum" role="status"></p>
   <ol id="hizli-ara-sonuc"></ol>
-  <a href="/temalar">Bütün veri konuları →</a>
+  <div class="hizli-alt"><span><kbd>↑</kbd> <kbd>↓</kbd> gezin</span><span><kbd>Enter</kbd> aç</span><a href="/temalar">Bütün veri konuları</a><button type="button" id="hizli-ara-kapat">Kapat</button></div>
 </dialog>
 <script>
   import { eslesir, ortakSiklik } from "../lib/gezgin-cekirdek";
@@ -97,17 +94,25 @@ import Simge from "./Simge.astro";
   });
 </script>
 <style>
-  #hizli-ara-ac[hidden] { display: none; }
-  #hizli-ara-ac { display: inline-flex; align-items: center; gap: .3rem; }
-  #hizli-ara-ac kbd { padding-inline: .28rem; margin-inline-start: .12rem; border: 1px solid var(--cizgi); border-radius: 4px; }
-  @media (max-width: 40rem) { #hizli-ara-ac kbd { display: none; } }
-  dialog { width: min(42rem, calc(100vw - 2rem)); max-height: min(82vh, 47rem); border: 1px solid var(--cizgi);
-    padding: 1.25rem; border-radius: var(--panel-radius); box-shadow: 0 24px 60px #08142344; background: var(--yuzey); color: var(--metin); }
-  dialog::backdrop { background: #0b1728a6; backdrop-filter: blur(3px); }
-  .hizli-bas { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .75rem; }
-  #hizli-ara-durum { color: var(--soluk); margin: .5rem 0; font-size: .82rem; min-height: 1.2em; }
-  #hizli-ara-sonuc { padding: 0; margin: 0 0 .75rem; list-style: none; max-height: 43vh; overflow: auto; }
-  #hizli-ara-sonuc :global(li) { padding: .5rem .35rem; border-top: 1px solid var(--cizgi); }
-  #hizli-ara-sonuc :global(small) { display: block; color: var(--soluk); }
-  #hizli-ara-sonuc :global(.hizli-baglar) { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .8rem; }
+  .komut { display: flex; align-items: center; gap: 8px; margin: 0 auto; width: min(520px, 46vw); height: 32px; padding: 0 10px; border: 1px solid var(--cizgi); border-radius: 8px;
+    background: var(--yuzey); color: var(--soluk); font: 400 13px var(--font); cursor: pointer; }
+  .komut[hidden] { display: none; }
+  .komut:hover { border-color: var(--cizgi-2); }
+  .komut > :global(svg) { flex: none; }
+  .komut span { flex: 1; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  @media (max-width: 44rem) { .komut { width: auto; flex: 1; min-width: 0; margin: 0; } .komut kbd { display: none; } }
+  dialog { width: min(620px, 92vw); max-height: min(76vh, 46rem); margin: 12vh auto auto; padding: 0; overflow: hidden; border: 1px solid var(--cizgi-2);
+    border-radius: 12px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); background: var(--kabarik); color: var(--metin); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  #hizli-ara-sorgu { width: 100%; height: 48px; padding: 0 16px; border: 0; border-bottom: 1px solid var(--cizgi); background: none; color: var(--metin); font: 15px var(--font); outline: none; }
+  #hizli-ara-durum { margin: 0; padding: 8px 16px 2px; color: var(--silik); font-size: 11.5px; min-height: 1.2em; }
+  #hizli-ara-sonuc { padding: 4px 6px; margin: 0; list-style: none; max-height: 48vh; overflow: auto; }
+  #hizli-ara-sonuc :global(li) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 7px 10px; border-radius: 7px; font-size: 13px; }
+  #hizli-ara-sonuc :global(li:hover), #hizli-ara-sonuc :global(li:focus-within) { background: var(--vurgu-acik); }
+  #hizli-ara-sonuc :global(li > a) { text-decoration: none; font-weight: 500; }
+  #hizli-ara-sonuc :global(small) { grid-column: 1; color: var(--soluk); font-size: 12px; }
+  #hizli-ara-sonuc :global(.hizli-baglar) { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 10px; font-size: 12px; color: var(--soluk); }
+  .hizli-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--cizgi); font-size: 11.5px; color: var(--soluk); }
+  .hizli-alt button { margin-left: auto; border: 0; background: none; padding: 4px; font: inherit; color: inherit; cursor: pointer; }
+  .hizli-alt button:hover { color: var(--metin); }
 </style>

@@ -23,7 +23,7 @@ const ARALIK: [number, string][] = [[1, "1 yıl"], [3, "3 yıl"], [5, "5 yıl"],
 <section class="ana" aria-labelledby="a-baslik">
   <div class="ana-ust">
     <div class="ana-baslik">
-      <h2 id="a-baslik"><Simge ad="grafik" boy={21} /> Enflasyon ve politika faizi</h2>
+      <h2 id="a-baslik">Enflasyon ve politika faizi</h2>
       <p class="ozet">{ozet} {reelNotu}</p>
     </div>
   </div>
@@ -62,38 +62,37 @@ const ARALIK: [number, string][] = [[1, "1 yıl"], [3, "3 yıl"], [5, "5 yıl"],
   import "../scripts/ana-grafik.ts";
 </script>
 <style>
-  .ana { display: grid; align-content: start; gap: .68rem; min-width: 0; padding: clamp(.85rem, 1.65vw, 1.35rem); border: 1px solid var(--cizgi);
-    border-radius: var(--panel-radius); background: var(--yuzey); box-shadow: var(--panel-golge); }
+  .ana { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 14px 16px; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); }
   .ana-aralik[hidden], .ana-seri[hidden], .ana-eylem[hidden], .ana-incele[hidden] { display: none; }
-  .ana-baslik { display: grid; gap: .4rem; }
-  .ana-baslik h2 { display: flex; align-items: center; gap: .5rem; font-size: clamp(1.15rem, 2.1vw, 1.42rem); }
-  .ana-baslik h2 > :global(svg) { color: var(--marka); flex: none; }
-  .ana-baslik .ozet { margin: 0; font-size: .8rem; max-width: 75ch; }
-  .ana-arac, .ana-aralik, .ana-seri, .ana-eylem { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; }
-  .ana-arac { justify-content: space-between; gap: .6rem; }
-  .ana-aralik { background: var(--yuzey-2); padding: .2rem; border-radius: 8px; }
-  .ana-aralik button, .ana-seri button, .ana-eylem button, .ana-eylem a {
-    font: 650 .75rem/1 var(--font); padding: .35rem .55rem; min-height: 2rem; border: 1px solid var(--cizgi); border-radius: 7px;
-    background: var(--yuzey); color: var(--metin); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; }
-  .ana-aralik button { border-color: transparent; background: transparent; min-height: 1.8rem; }
-  .ana-aralik button[aria-pressed="true"] { background: var(--yuzey); color: var(--marka); border-color: var(--cizgi); }
-  .ana-seri button[aria-pressed="false"] { text-decoration: line-through; color: var(--soluk); }
-  .ana-seri button:hover, .ana-eylem button:hover, .ana-eylem a:hover { border-color: var(--marka); }
-  .ana-isaret { width: .8rem; border-top: 2px solid var(--dv-1); }
+  .ana-baslik h2 { font-size: 13.5px; }
+  .ana-baslik .ozet { margin: 1px 0 0; font-size: 12px; max-width: 90ch; }
+  .ana-arac, .ana-aralik, .ana-seri, .ana-eylem { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+  .ana-arac { justify-content: space-between; }
+  .ana-seri button { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; padding: 0; border: 0; background: none; color: var(--soluk); font: 400 12px var(--font); cursor: pointer; }
+  .ana-seri button[aria-pressed="false"] { text-decoration: line-through; color: var(--silik); }
+  .ana-seri button:hover { color: var(--metin); }
+  .ana-isaret { width: 14px; border-top: 2px solid var(--dv-1); }
   [data-seri="enf"] .ana-isaret { border-top: 2px dashed var(--dv-turuncu); }
-  [data-seri="reel"] .ana-isaret { border-top: 2px dotted var(--dv-mor); }
-  .ana-eylem a { margin-inline-start: auto; color: var(--marka); }
+  [data-seri="reel"] .ana-isaret { border-top: 2px dotted var(--dv-yesil); }
+  .ana-aralik { gap: 2px; padding: 2px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--bg); }
+  .ana-aralik button { min-height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--soluk); font: 400 12px var(--font); cursor: pointer; }
+  .ana-aralik button[aria-pressed="true"] { background: var(--kabarik); color: var(--metin); box-shadow: 0 0 0 1px var(--cizgi-2); }
+  .ana-eylem { gap: 6px; }
+  .ana-eylem button, .ana-eylem a { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 9px; border: 1px solid var(--cizgi); border-radius: 7px; background: var(--kabarik);
+    color: var(--soluk); font: 400 12px var(--font); text-decoration: none; cursor: pointer; }
+  .ana-eylem button:hover, .ana-eylem a:hover { border-color: var(--cizgi-2); color: var(--metin); }
+  .ana-eylem a { margin-inline-start: auto; color: var(--metin); }
   .ana-tuval { min-height: 280px; }
   .ana-tuval :global(svg) { display: block; max-width: 100%; height: auto; overflow: visible; }
   @media (max-width: 36rem) { .ana-tuval { min-height: 245px; } }
-  .ana-durum { margin: -.25rem 0 0; font-size: .75rem; color: var(--soluk); min-height: 1.2em; }
-  .ana-incele { padding-block: .35rem; border-block: 1px solid var(--cizgi); font-size: .8rem; }
-  .ana-incele summary { cursor: pointer; font-weight: 670; color: var(--marka); }
+  .ana-durum { margin: -.25rem 0 0; font: 11px var(--mono); color: var(--silik); min-height: 1.2em; }
+  .ana-incele { font-size: 12px; }
+  .ana-incele summary { cursor: pointer; color: var(--soluk); }
   .ana-incele label { display: block; margin: .6rem 0 .1rem; }
   .ana-incele input { display: block; width: 100%; margin: .3rem 0; accent-color: var(--marka); }
   .ana-ay-degerleri { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .4rem; margin: .6rem 0; }
   .ana-ay-degerleri :global(div) { padding: .35rem .55rem; border-radius: 6px; background: var(--yuzey-2); }
   .ana-ay-degerleri :global(dt) { color: var(--soluk); }
-  .ana-ay-degerleri :global(dd) { margin: 0; font-weight: 700; }
+  .ana-ay-degerleri :global(dd) { margin: 0; font-weight: 600; }
   .grafik-kaynak { margin: 0; }
 </style>

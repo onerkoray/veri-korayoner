@@ -1,8 +1,8 @@
 /* Modern veri tablosu: sitenin bütün tablolarına ortak okuma düzeni (taban.css'teki
    temel tablo stilinin üstüne). Renk yalnız taban.css tokenlarından. */
-tbody tr:hover { background: var(--yuzey-2); }
+tbody tr:hover { background: var(--ustunde); }
 td.n, th.n, .sayi { font-variant-numeric: tabular-nums; }
-tbody th { font-weight: 600; }
+tbody th { font-weight: 500; }
 tbody th a { text-decoration: none; }
 tbody th a:hover { text-decoration: underline; }
 
@@ -26,6 +26,6 @@ td.seyir { width: 7rem; padding-block: .3rem; }
 td.seyir svg { display: block; }
 
 /* Kayan kutu içinde sabit başlık. */
-.tablo-kutu { overflow: auto; border: 1px solid var(--cizgi); }
-.tablo-kutu thead th { position: sticky; top: 0; background: var(--yuzey); z-index: 1; border-bottom: 1px solid var(--metin); }
+.tablo-kutu { overflow: auto; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); }
+.tablo-kutu thead th { position: sticky; top: 0; background: var(--yuzey); z-index: 1; border-bottom: 1px solid var(--cizgi-2); }
 .tablo-kutu:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }

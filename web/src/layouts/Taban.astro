@@ -1,7 +1,7 @@
 ---
 import "../styles/taban.css";
 import "../styles/veri-tablo.css";
-import { durum, tarih } from "../lib/veri";
+import { durum, tarih, seriler, kaynaklar, dolu, kisaKurum, TEMA, TEMA_SIRA } from "../lib/veri";
 import GostergeArama from "../components/GostergeArama.astro";
 import Simge from "../components/Simge.astro";
 import type { ComponentProps } from "astro/types";
@@ -10,9 +10,15 @@ const { baslik, aciklama, yol, jsonld, dil = "tr", ogGorsel } = Astro.props;
 const ing = dil === "en";
 import manifest from "../../../yayin/api/v1/manifest.json";
 const kanonik = new URL(yol, Astro.site).href;
-const menu = ing ? [["/en", "Data guide"], ["/", "Dashboard (TR)"], ["/gezgin", "Explorer (TR)"], ["/api", "API"], ["/koray-oner", "Koray Öner"]]
-  : [["/", "Panorama"], ["/gezgin", "Veri gezgini"], ["/karsilastir", "Karşılaştır"], ["/kaynaklar", "Kaynaklar"], ["/api", "API"], ["/yontem", "Yöntem"], ["/koray-oner", "Koray Öner"]];
-const simgeler: Record<string, ComponentProps<typeof Simge>["ad"]> = { "/": "pano", "/gezgin": "grafik", "/karsilastir": "emsal", "/kaynaklar": "veri" };
+// Sol menü (telefonda alt çubuk): [adres, ad, simge, adet]. Adetler katalogdan.
+const ss = seriler();
+const kurumSeri = kaynaklar().map((k) => ({ ad: kisaKurum(k.kurum), liste: ss.filter((s) => s.kaynak.id === k.id) }))
+  .filter((k) => k.liste.length).map((k) => ({ ad: k.ad, n: k.liste.length, g: k.liste.reduce((t, s) => t + dolu(s).length, 0) })).sort((a, b) => b.g - a.g);
+const gozlem = kurumSeri.reduce((t, k) => t + k.g, 0);
+const temaListesi = TEMA_SIRA.map((t) => ({ t, ad: TEMA[t], n: ss.filter((s) => s.tema === t).length })).filter((t) => t.n);
+type Oge = [string, string, ComponentProps<typeof Simge>["ad"], number?];
+const menu: Oge[] = ing ? [["/en", "Data guide", "dosya"], ["/", "Dashboard (TR)", "pano"], ["/gezgin", "Explorer (TR)", "grafik", ss.length], ["/api", "API", "kod"], ["/koray-oner", "Koray Öner", "kisi"]]
+  : [["/", "Panorama", "pano"], ["/gezgin", "Veri gezgini", "grafik", ss.length], ["/karsilastir", "Karşılaştır", "emsal"], ["/kaynaklar", "Kaynaklar", "veri", kurumSeri.length], ["/api", "API", "kod"], ["/yontem", "Yöntem", "dosya"]];
 const etkin = (h: string) => (h === "/" ? yol === "/" : yol.startsWith(h));
 // Veri durumu derlemede durum.json'dan (site her veri commit'inde yeniden derlenir).
 const d = durum();
@@ -54,54 +60,67 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1422" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/yazi/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script is:inline src="/tema-erken.js"></script>
   {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
 </head>
 <body>
   <a class="atla" href="#ana">{ing ? "Skip to content" : "İçeriğe geç"}</a>
+  <div class="uyg">
   <header class="ust">
-    <div class="sar ust-ic">
-      <a class="marka" href={ing ? "/en" : "/"} aria-label={ing ? "Türkiye Verisi data guide" : "Türkiye Verisi ana sayfa"}>
-        <img class="marka-isaret" src="/favicon.svg" width="32" height="32" alt="">
-        <span>Türkiye <span class="marka-vurgu">Verisi</span></span>
-      </a>
-      <div class="ust-arac">
-        {d && !ing && (
-          <a class="ust-durum" href="/kaynaklar#s-baslik" title={durumBasligi}>
-            <span class:list={["nokta", sorun ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>
-            <span>Veri {kisaTarih}{sorun > 0 && <span class="ust-sorun"> · {sorun} uyarı</span>}</span>
-          </a>
-        )}
-        {!ing && <GostergeArama />}
-        <button type="button" id="tema-dugme" class="tema-dugme" aria-label={ing ? "Theme: System. Press to change theme" : "Tema: Sistem. Değiştirmek için basın"}>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" /></svg>
-          <span class="tema-ad">{ing ? "System" : "Sistem"}</span>
-        </button>
-      </div>
-      <nav aria-label={ing ? "Primary" : "Birincil"}>
-        <ul>{menu.map(([h, a]) => <li><a href={h} aria-current={etkin(h) ? "page" : undefined}>{simgeler[h] && <Simge ad={simgeler[h]} boy={15} />}{a}</a></li>)}</ul>
-      </nav>
+    <button type="button" id="yan-dugme" class="simge-dugme" aria-label={ing ? "Collapse menu" : "Menüyü daralt"} aria-pressed="false" hidden><Simge ad="yan" boy={16} /></button>
+    <a class="marka" href={ing ? "/en" : "/"} aria-label={ing ? "Türkiye Verisi data guide" : "Türkiye Verisi ana sayfa"}>
+      <img class="marka-isaret" src="/favicon.svg" width="24" height="24" alt="">
+      <span class="marka-ad">Türkiye Verisi</span>
+      <small>{ing ? "official series on Turkey" : "kurumların Türkiye serileri"}</small>
+    </a>
+    {!ing && <GostergeArama />}
+    <div class="ust-arac">
+      {ing ? <a class="simge-dugme dil" href="/" lang="tr" aria-label="Türkçe">TR</a> : <a class="simge-dugme dil" href="/en" lang="en" aria-label="English">EN</a>}
+      <button type="button" id="tema-dugme" class="simge-dugme tema-dugme" aria-label={ing ? "Theme: System. Press to change theme" : "Tema: Sistem. Değiştirmek için basın"}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor" /></svg>
+        <span class="tema-ad gizli">{ing ? "System" : "Sistem"}</span>
+      </button>
+      <a class="simge-dugme" href="https://github.com/onerkoray/veri-korayoner" aria-label={ing ? "Source code on GitHub" : "Kaynak kod, GitHub"}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.82 1.23.82.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
     </div>
   </header>
+  <div class="yan">
+    <nav aria-label={ing ? "Primary" : "Birincil"}>
+      <ul>{menu.map(([h, a, simge, n]) => <li><a href={h} title={a} aria-current={etkin(h) ? "page" : undefined}><Simge ad={simge} boy={16} /><span class="yan-ad">{a}</span>{n && <span class="yan-n" aria-hidden="true">{n}</span>}</a></li>)}</ul>
+    </nav>
+    {!ing && <nav class="yan-konular" aria-label="Konular">
+      <p class="yan-bas" aria-hidden="true">Konular</p>
+      <ul>{temaListesi.map((t) => <li><a href={`/tema/${t.t}`} aria-current={yol === `/tema/${t.t}` ? "page" : undefined}><span class="yan-ad">{t.ad}</span><span class="yan-n" aria-hidden="true">{t.n}</span></a></li>)}</ul>
+    </nav>}
+    {d && !ing && <div class="sayac">
+      <p><b>{gozlem.toLocaleString("tr-TR")} gözlem</b></p>
+      <span class="sayac-cubuk" aria-hidden="true">{kurumSeri.map((k) => <i style={`flex:${k.g}`} title={`${k.ad}: ${k.g.toLocaleString("tr-TR")} gözlem`}></i>)}</span>
+      <p>{ss.length} seri, {kurumSeri.length} kurum. <a href="/kaynaklar#s-baslik" title={durumBasligi}>Son kontrol {kisaTarih}</a>.</p>
+      {sorun > 0 && <p class="sayac-uyari"><a href="/kaynaklar#s-baslik">{sorun} seride uyarı</a></p>}
+    </div>}
+    <p class="yan-imza">{ing ? "Built by" : "Geliştiren"} <a href="/koray-oner">Koray Öner</a></p>
+  </div>
+  <div class="orta">
   <main id="ana" tabindex="-1"><slot /></main>
   <footer class="alt">
-    <div class="sar alt-ic">
-      <div class="alt-baglantilar">
-        <p>{ing ? "Maintained by" : "Hazırlayan"} <a href="/koray-oner">Koray Öner</a></p>
-        <ul aria-label={ing ? "Site links" : "Site bağlantıları"}>
-          <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
-          <li><a href="https://github.com/onerkoray/veri-korayoner">{ing ? "Source code" : "Kaynak kod"}</a></li>
-          <li><a href="/feed.xml">{ing ? "Data updates (RSS)" : "Veri değişiklikleri (RSS)"}</a></li>
-          <li><a href="/temalar">{ing ? "Topics (TR)" : "Veri konuları"}</a></li>
-          <li><a href="/gizlilik">{ing ? "Privacy (TR)" : "Gizlilik ve KVKK"}</a></li>
-          <li>{ing ? <a href="/" lang="tr">Türkçe</a> : <a href="/en" lang="en">English</a>}</li>
-        </ul>
-      </div>
+    <div class="sar">
       <p>{ing ? "An independent project. Each series is subject to its source licence. Cite the original provider when reusing data." : "Kurumlardan bağımsızdır; resmî kurum sitesi değildir. Her seri kendi kaynağının lisansıyla yayımlanır; kullanırken asıl kaynağa atıf yapın. Yatırım tavsiyesi değildir."}</p>
+      <ul aria-label={ing ? "Site links" : "Site bağlantıları"}>
+        <li>{ing ? "Maintained by" : "Geliştiren"} <a href="/koray-oner">Koray Öner</a></li>
+        <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
+        <li><a href="https://asof.korayoner.dev/">asof</a></li>
+        <li><a href="https://translationum.korayoner.dev/">Translationum</a></li>
+        <li><a href="/yontem">{ing ? "Method (TR)" : "Yöntem"}</a></li>
+        <li><a href="/temalar">{ing ? "Topics (TR)" : "Veri konuları"}</a></li>
+        <li><a href="/feed.xml">{ing ? "Data updates (RSS)" : "Veri değişiklikleri (RSS)"}</a></li>
+        <li><a href="/gizlilik">{ing ? "Privacy (TR)" : "Gizlilik ve KVKK"}</a></li>
+      </ul>
     </div>
   </footer>
+  </div>
+  </div>
   <script>
     import { konumSeridi } from "../lib/hareket";
     konumSeridi();
@@ -109,50 +128,81 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
 </body>
 </html>
 <style>
-  .atla { position: absolute; z-index: 50; inset: .5rem auto auto .5rem; transform: translateY(-150%);
-    padding: .55rem .8rem; background: var(--metin); color: var(--bg); }
+  .atla { position: fixed; z-index: 60; inset: .5rem auto auto .5rem; transform: translateY(-150%);
+    padding: .55rem .8rem; border-radius: 8px; background: var(--metin); color: var(--bg); }
   .atla:focus { transform: none; }
   .atla:hover { color: var(--bg); }
+  main { min-height: calc(100vh - 130px); padding-bottom: 8px; }
   main:focus { outline: none; }
-  .ust { border-bottom: 1px solid var(--cizgi); background: var(--yuzey); }
-  .ust-ic { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; min-height: 66px; flex-wrap: wrap; }
-  .marka { display: inline-flex; align-items: center; gap: .6rem; font-weight: 750; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
+
+  /* Kabuk: üst çubuk 48 px, solda 240 px menü, ortada içerik. */
+  .uyg { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: var(--ust-boy) 1fr; min-height: 100vh; }
+  .ust { grid-column: 1 / -1; position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px;
+    height: var(--ust-boy); padding: 0 12px 0 14px; border-bottom: 1px solid var(--cizgi); background: var(--bg); }
+  .marka { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .marka:hover { color: inherit; }
   .marka-isaret { flex: none; display: block; }
-  .marka-vurgu { color: var(--marka); }
-  /* Masaüstü: marka · menü · araçlar tek satır. Telefon: marka + araçlar, altında yatay kayan menü. */
-  .ust-arac { order: 3; display: flex; align-items: center; gap: .5rem; }
-  nav { order: 2; min-width: 0; }
-  nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
-  nav a { text-decoration: none; color: var(--soluk); display: inline-flex; align-items: center; gap: .37rem; min-height: 2.4rem; font-size: .85rem; font-weight: 610; padding: .3rem .6rem; border-radius: 8px; white-space: nowrap; }
-  nav a[aria-current="page"] { color: var(--marka); background: var(--vurgu-acik); font-weight: 730; }
-  nav a:hover { background: var(--yuzey-2); color: var(--metin); }
-  .ust-durum { display: inline-flex; align-items: center; gap: .4rem; font: 600 .7rem/1 var(--mono); letter-spacing: .03em; color: var(--soluk);
-    text-decoration: none; padding: .5rem .65rem; border: 1px solid var(--cizgi); border-radius: 8px; white-space: nowrap; }
-  .ust-durum:hover { color: var(--metin); border-color: var(--metin); }
-  .nokta { width: .5rem; height: .5rem; border-radius: 50%; }
-  .nokta--iyi { background: var(--dv-iyi); }
-  .nokta--uyari { background: var(--dv-kotu); }
-  .tema-dugme { visibility: hidden; display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .6rem;
-    font: 650 .75rem/1 var(--font); color: var(--soluk); background: none; border: 1px solid var(--cizgi); border-radius: 8px; cursor: pointer; }
-  .tema-dugme:hover { color: var(--metin); border-color: var(--metin); }
-  .tema-dugme svg circle { fill: none; stroke: currentColor; stroke-width: 1.6; }
-  .tema-dugme svg path { fill: currentColor; }
-  @media (max-width: 70rem) { .ust-durum { display: none; } }
-  @media (max-width: 63rem) {
-    .ust-ic { padding-top: .5rem; gap: .5rem 1rem; }
-    .ust-arac { order: 2; margin-left: auto; }
-    nav { order: 3; flex-basis: 100%; }
-    nav ul { overflow-x: auto; scrollbar-width: none; gap: .25rem; padding: .18rem .15rem .5rem;
-    }
-    nav ul::-webkit-scrollbar { display: none; }
-    nav li:last-child { padding-right: 2rem; }
+  .marka small { font-weight: 400; font-size: .86rem; color: var(--soluk); }
+  .ust-arac { display: flex; gap: 2px; margin-left: auto; }
+  .simge-dugme { width: 32px; height: 32px; display: grid; place-items: center; flex: none; padding: 0; border: 1px solid transparent; border-radius: 7px;
+    background: none; color: var(--soluk); cursor: pointer; text-decoration: none; }
+  .simge-dugme[hidden] { display: none; }
+  .simge-dugme:hover { background: var(--ustunde); color: var(--metin); border-color: var(--cizgi); }
+  .simge-dugme.dil { font: 600 .82rem var(--mono); }
+  .tema-dugme { visibility: hidden; position: relative; }
+
+  .yan { position: sticky; top: var(--ust-boy); align-self: start; height: calc(100vh - var(--ust-boy)); height: calc(100dvh - var(--ust-boy));
+    overflow-y: auto; padding: 10px 8px 16px; border-right: 1px solid var(--cizgi); background: var(--yuzey); }
+  .yan ul { list-style: none; margin: 0; padding: 0; }
+  .yan nav a { display: flex; align-items: center; gap: 9px; min-height: 30px; padding: 0 8px; border-radius: 6px; font-size: 13px; color: var(--soluk); text-decoration: none; }
+  .yan nav a:hover { background: var(--ustunde); color: var(--metin); }
+  .yan nav a[aria-current="page"] { background: var(--vurgu-acik); color: var(--metin); }
+  .yan nav :global(svg) { flex: none; }
+  .yan-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .yan-n { margin-left: auto; font: 11px var(--mono); color: var(--silik); }
+  .yan-bas { margin: 16px 8px 6px; font-size: 11.5px; color: var(--silik); }
+  .yan-konular a { min-height: 27px; }
+  .sayac { margin: 14px 4px 0; padding: 10px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--kabarik); font-size: 12px; color: var(--soluk); }
+  .sayac p { margin: 0; }
+  .sayac b { font-weight: 600; color: var(--metin); }
+  .sayac-cubuk { display: flex; gap: 2px; height: 4px; margin: 8px 0 6px; }
+  .sayac-cubuk i { border-radius: 2px; background: var(--dv-2); opacity: .45; min-width: 3px; }
+  .sayac-cubuk i:nth-child(1) { background: var(--dv-1); opacity: 1; }
+  .sayac-cubuk i:nth-child(2) { background: var(--dv-turuncu); opacity: 1; }
+  .sayac-cubuk i:nth-child(3) { opacity: 1; }
+  .sayac-uyari a { color: var(--dv-kotu); }
+  .yan-imza { margin: 12px 8px 0; font-size: 11.5px; color: var(--silik); }
+  .orta { min-width: 0; }
+
+  .alt { padding: 20px 0 28px; font-size: 11.5px; line-height: 1.6; color: var(--silik); }
+  .alt p { margin: 0 0 .4rem; max-width: 110ch; }
+  .alt a { color: var(--soluk); }
+  .alt ul { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; list-style: none; margin: 0; padding: 0; }
+
+  /* Daraltılmış menü: yalnız simgeler. */
+  :global(:root[data-yan="dar"]) .uyg { grid-template-columns: 56px minmax(0, 1fr); }
+  :global(:root[data-yan="dar"]) :is(.yan-konular, .sayac, .yan-imza, .yan-n) { display: none; }
+  :global(:root[data-yan="dar"]) .yan-ad { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  :global(:root[data-yan="dar"]) .yan nav a { justify-content: center; }
+  @media (max-width: 74rem) { .marka small { display: none; } }
+  @media (max-width: 64rem) and (min-width: 44.01rem) {
+    .uyg { grid-template-columns: 56px minmax(0, 1fr); }
+    .yan-konular, .sayac, .yan-imza, .yan-n, #yan-dugme { display: none; }
+    .yan-ad { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+    .yan nav a { justify-content: center; }
   }
-  @media (max-width: 23rem) { .ust-ic { column-gap: .4rem; } .ust-arac { gap: .3rem; } .tema-dugme { padding-inline: .45rem; } .tema-ad { position: absolute; clip-path: inset(50%); } }
-  main { min-height: 70vh; }
-  .alt { border-top: 1px solid var(--cizgi); margin-top: 4rem; padding-block: 2rem; background: var(--yuzey); color: var(--soluk); font-size: .85rem; }
-  .alt p { margin: .3rem 0; max-width: 80ch; }
-  .alt-baglantilar, .alt-baglantilar ul { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; }
-  .alt-baglantilar { justify-content: space-between; margin-bottom: .75rem; }
-  .alt-baglantilar ul { list-style: none; margin: 0; padding: 0; }
-  .alt-baglantilar a { display: inline-block; padding-block: .35rem; }
+  /* Telefon: menü altta sabit çubuk (Translationum'daki gibi); diğer bağlantılar altlıkta. */
+  @media (max-width: 44rem) {
+    .uyg, :global(:root[data-yan="dar"]) .uyg { grid-template-columns: minmax(0, 1fr); }
+    .ust { gap: 6px; padding: 0 8px 0 10px; }
+    #yan-dugme, .yan-konular, .sayac, .yan-imza, .yan-n { display: none; }
+    .yan { position: fixed; inset: auto 0 0; top: auto; z-index: 30; height: auto; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border: 0; border-top: 1px solid var(--cizgi); overflow: visible; }
+    .yan ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    .yan nav a { flex-direction: column; justify-content: center; gap: 2px; height: 46px; padding: 0 2px; font-size: 10.5px; }
+    .yan .yan-ad, :global(:root[data-yan="dar"]) .yan .yan-ad { position: static; width: auto; height: auto; clip-path: none; max-width: 100%; }
+    .yan li:nth-child(n+6) { display: none; }
+    .alt { padding-bottom: 84px; }
+  }
+  @media (max-width: 26rem) { .marka-ad { display: none; } }
+  @media print { .ust, .yan { display: none; } .uyg { display: block; } }
 </style>

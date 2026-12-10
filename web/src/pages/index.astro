@@ -3,11 +3,10 @@ import Taban from "../layouts/Taban.astro";
 import VeriAkisi from "../components/VeriAkisi.astro";
 import KpiKart from "../components/KpiKart.astro";
 import AnaGrafik from "../components/AnaGrafik.astro";
-import Serit from "../components/Serit.astro";
-import Simge from "../components/Simge.astro";
+import EmsalSatir from "../components/EmsalSatir.astro";
 import SonVeriler from "../components/SonVeriler.astro";
 import VeriKapsami from "../components/VeriKapsami.astro";
-import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, tarih, siklikAdi, ulkeAdi, durum, kisaKurum } from "../lib/veri";
+import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, siklikAdi, ulkeAdi, durum, kisaKurum } from "../lib/veri";
 import { donemAdi, tarihselKiyas } from "../lib/okuma.ts";
 import { reelPaket, isaretSuresi, emsalSatirlari } from "../lib/turetilmis";
 import { KISI } from "../lib/kimlik";
@@ -17,7 +16,6 @@ const ss = seriler();
 const ks = kaynaklar();
 const gruplar = TEMA_SIRA.map((t) => ({ t, ad: TEMA[t], liste: ss.filter((s) => s.tema === t) })).filter((g) => g.liste.length);
 const saglik = durum();
-const sonKontrol = saglik?.last_attempt_at === undefined ? saglik?.son_kontrol ?? null : saglik.last_attempt_at;
 const durumOf = (id: string) => saglik?.seriler.find((r) => r.id === id);
 
 const reel = reelPaket();
@@ -38,11 +36,11 @@ const satirlar = guncelSatirlar.filter((r) => MANSET.has(r.href));
 
 // Panorama KPI'ları: her biri yayımlanmış bir seriden (reel faiz bu sitenin hesabı, işaretli).
 const KPI = [
-  { id: "bis-tufe-yillik-tr", ad: "Yıllık enflasyon", simge: "enflasyon" },
-  { id: "bis-politika-faizi-tr", ad: "Politika faizi", simge: "faiz" },
-  { id: "wb-ny-gdp-mktp-kd-zg-tur", ad: "Reel GSYH büyümesi", simge: "buyume" },
-  { id: "eurostat-issizlik-aylik-tr", ad: "İşsizlik oranı", simge: "isgucu" },
-  { id: "wb-bn-cab-xoka-gd-zs-tur", ad: "Cari işlemler dengesi", simge: "denge" },
+  { id: "bis-tufe-yillik-tr", ad: "Yıllık enflasyon" },
+  { id: "bis-politika-faizi-tr", ad: "Politika faizi" },
+  { id: "wb-ny-gdp-mktp-kd-zg-tur", ad: "Reel GSYH büyümesi" },
+  { id: "eurostat-issizlik-aylik-tr", ad: "İşsizlik oranı" },
+  { id: "wb-bn-cab-xoka-gd-zs-tur", ad: "Cari denge / GSYH" },
 ] as const;
 const kpiler = KPI.flatMap(({ id, ...k }) => {
   const s = ss.find((x) => x.id === id);
@@ -63,62 +61,38 @@ const jsonld = {
 <Taban baslik="Türkiye Verisi — uluslararası kurumların Türkiye serileri ve emsal karşılaştırması" aciklama="BIS, Dünya Bankası, OECD, Eurostat ve ILO'nun Türkiye verileri: emsal ülkelerle sıralama, reel faiz hesabı, revizyon kaydı, lisansıyla açık API." yol="/" jsonld={jsonld}>
   <div class="sar pano">
     <header class="giris">
-      <div>
-        <p class="giris-etiket"><Simge ad="pano" boy={15} /> Ekonomi panosu</p>
-        <h1 id="p-baslik">Türkiye Ekonomik Görünümü</h1>
-        <p class="manset-giris">Enflasyon, büyüme ve işgücü verilerini izleyin. Türkiye’yi emsal ekonomilerle karşılaştırın.</p>
-      </div>
-      <div class="gezgin-cta">
-        <a href="#gostergeler"><Simge ad="ara" boy={16} /> Katalogda ara</a>
-        <a href="/gezgin">Veri gezginini açın <Simge ad="ileri" boy={16} /></a>
-      </div>
+      <h1 id="p-baslik">Türkiye Ekonomik Görünümü</h1>
+      <p>{ss.length} gösterge, {new Set(ss.map((s) => s.kaynak.id)).size} uluslararası kurumdan. Enflasyon, büyüme ve işgücü verileri kaynağıyla birlikte; Türkiye’nin emsal ekonomiler arasındaki yeri her göstergede hesaplı. Aramak için <kbd>Ctrl K</kbd>, aşağıdaki <a href="#gostergeler">Katalogda ara</a> ya da serileri üst üste çizen <a href="/gezgin">Veri gezgini</a>.</p>
     </header>
-  </div>
 
-  <section class="sar kpiler" aria-labelledby="k-baslik">
-    <div class="bolum-baslik">
-      <h2 id="k-baslik">Temel göstergeler</h2>
-      {sonKontrol && <a class="bulten-tarih" href="/kaynaklar#s-baslik"><Simge ad="tarih" boy={15} /> Son kontrol <time datetime={sonKontrol}>{tarih(sonKontrol)}</time></a>}
-    </div>
-    <ul class="kpi-izgara">
-      {kpiler.map(({ s, ad, simge }) => <KpiKart seri={s} ad={ad} href={`/gosterge/${s.id}`} simge={simge} durum={durumOf(s.id)} />)}
-      {reel && <KpiKart seri={reel.seri} ad="Reel faiz (ex post)" href="/hesap/reel-politika-faizi" simge="reel" hesap />}
-    </ul>
-  </section>
+    <section aria-labelledby="k-baslik">
+      <h2 id="k-baslik" class="gizli">Temel göstergeler</h2>
+      <ul class="kpi-izgara">
+        {kpiler.map(({ s, ad }) => <KpiKart seri={s} ad={ad} href={`/gosterge/${s.id}`} durum={durumOf(s.id)} />)}
+        {reel && <KpiKart seri={reel.seri} ad="Reel faiz, ex post" href="/hesap/reel-politika-faizi" hesap />}
+      </ul>
+    </section>
 
-  <div class="sar">
     <div class:list={["pano-izgara", !reel && "pano-izgara--tek"]}>
       {reel && <AnaGrafik faiz={reel.faiz} enf={reel.enf} reel={reel.r} reelNotu={reelNotu} />}
-      <VeriKapsami kaynaklar={ks} seriler={ss} ozet={saglik?.ozet} />
+      {satirlar.length > 0 && (
+        <section class="nerede kutu" aria-labelledby="n-baslik">
+          <h2 id="n-baslik">Türkiye nerede?</h2>
+          <p class="kutu-alt">Türkiye’nin değeri ve emsaller arasındaki sırası. Ülke değerleri ve kaynak için satırı açın.</p>
+          <ul class="satirlar">{satirlar.map((r) => <li><EmsalSatir satir={r} /></li>)}</ul>
+          <p class="gosterim" aria-hidden="true"><span><i class="g-tr"></i>Türkiye</span><span><i class="g-em"></i>emsal ülke</span><span><i class="g-med"></i>emsal medyanı</span><span><i class="g-ab"></i>AB-27</span></p>
+          <p class="devam"><a href="/karsilastir#k-son">Emsal karşılaştırmalarını aç</a>. Emsal kümesi: {["BRA", "MEX", "ZAF", "POL", "HUN", "IND", "IDN", "CHL", "COL"].map(ulkeAdi).join(", ")}; Eurostat’ta AB üyeleri.</p>
+        </section>
+      )}
     </div>
-  </div>
 
-  {satirlar.length > 0 && (
-    <section class="sar nerede" aria-labelledby="n-baslik">
-      <h2 id="n-baslik">Türkiye nerede?</h2>
-      <p class="ozet">Yeşil nokta Türkiye’yi, gri noktalar emsal ülkeleri, dikey çizgi ise emsal medyanını gösterir.</p>
-      <ul class="satirlar">
-        {satirlar.map((r) => (
-          <li>
-            <div class="satir-bas">
-              <a href={r.href}>{r.baslik}</a>
-              <span class="satir-yer">{donemAdi(r.sira.donem)} · {r.sira.sira === 1 ? "en yüksek" : r.sira.sira === r.sira.toplam ? "en düşük" : `${r.sira.toplam} ülke içinde ${r.sira.sira}.`}{r.trSon !== r.sira.donem && ` (Türkiye'nin son verisi ${donemAdi(r.trSon)})`} · {r.kaynak}</span>
-            </div>
-            <Serit sira={r.sira} yaz={r.yaz} atif={r.atif} ayrinti />
-          </li>
-        ))}
-      </ul>
-      <p class="devam"><a href="/karsilastir#k-son">Emsal karşılaştırmalarını aç →</a> <span>Emsal kümesi: {["BRA", "MEX", "ZAF", "POL", "HUN", "IND", "IDN", "CHL", "COL"].map(ulkeAdi).join(", ")}; Eurostat'ta AB üyeleri.</span></p>
-    </section>
-  )}
+    <SonVeriler seriler={ss} />
 
-  <SonVeriler seriler={ss} />
-
-  <section class="sar temalar" id="gostergeler" aria-labelledby="tm-baslik">
+  <section class="temalar kutu" id="gostergeler" aria-labelledby="tm-baslik">
     <div class="katalog-ust">
       <div>
         <h2 id="tm-baslik">Veri gezgini</h2>
-        <p class="ozet">{ss.length} gösterge · <a href="/gezgin">Analizi aç <Simge ad="ileri" boy={14} /></a></p>
+        <p class="kutu-alt">{ss.length} göstergenin son değeri, konuya göre. Birlikte çizmek için <a href="/gezgin">analizi açın</a>.</p>
       </div>
       <div class="p-arama" hidden>
         <label for="panorama-ara">Gösterge, seri kodu veya kurum ara</label>
@@ -172,16 +146,19 @@ const jsonld = {
   ))}
   </section>
 
-  <section class="sar akis-bolum" aria-labelledby="akis-h">
-    <h2 id="akis-h">Veri nasıl geliyor</h2>
-    <VeriAkisi kisa etiket={false} />
-  </section>
-
-  <section class="sar sirada-bolum">
-    <h2>Sırada</h2>
-    <p class="ozet">Lisansı ve erişimi doğrulandıkça eklenecek kaynaklar. Planlanan bir kaynak, kullanım şartı okunup kanıt adresi kayda geçmeden yayımlanmaz. <a href="/kaynaklar">Bütün kaynaklar ve durumları</a></p>
-    <ul class="sirada">{ks.filter((k) => !k.yayin.gosterim).map((k) => <li>{k.kurum}</li>)}</ul>
-  </section>
+    <div class="uclu">
+      <VeriKapsami kaynaklar={ks} seriler={ss} ozet={saglik?.ozet} />
+      <section class="kutu" aria-labelledby="akis-h">
+        <h2 id="akis-h">Veri nasıl geliyor</h2>
+        <VeriAkisi kisa etiket={false} />
+      </section>
+      <section class="kutu" aria-labelledby="sirada-h">
+        <h2 id="sirada-h">Sırada</h2>
+        <p class="kutu-alt">Kullanım şartı okunup kanıt adresi kayda geçmeden kaynak yayımlanmaz. <a href="/kaynaklar">Bütün kaynaklar ve durumları</a></p>
+        <ul class="sirada">{ks.filter((k) => !k.yayin.gosterim).map((k) => <li>{k.kurum}</li>)}</ul>
+      </section>
+    </div>
+  </div>
   <script>
     import { eslesir } from "../lib/gezgin-cekirdek";
     // Tema sekmeleri: JS yoksa bütün temalar alt alta açık kalır.
@@ -238,85 +215,64 @@ const jsonld = {
   </script>
 </Taban>
 <style>
-  .pano { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
-  .giris { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1rem 1.75rem; }
-  .giris-etiket { display: flex; align-items: center; gap: .45rem; color: var(--marka); font-weight: 700; font-size: .8rem; margin: 0 0 .65rem; }
-  .giris h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: -.05em; text-wrap: unset; }
-  .manset-giris { max-width: 65ch; margin: .7rem 0 0; color: var(--soluk); }
-  .gezgin-cta { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .gezgin-cta a { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-height: 2.65rem; padding: .42rem .78rem;
-    background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 8px; font-size: .83rem; font-weight: 670; text-decoration: none; }
-  .gezgin-cta a:last-child { color: var(--yuzey); background: var(--marka); border-color: var(--marka); }
-  .gezgin-cta a:hover { border-color: var(--marka); }
-  .gezgin-cta a:last-child:hover { color: var(--marka); background: var(--vurgu-acik); }
-  .bulten-tarih { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .38rem; color: var(--soluk); font-size: .76rem; text-decoration: none; }
-  .bulten-tarih time { color: var(--metin); font-weight: 670; }
-  .bulten-tarih:hover time { text-decoration: underline; }
-  .kpiler { padding-top: clamp(1.25rem, 2.75vw, 2.1rem); }
-  .bolum-baslik { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; margin-bottom: .65rem; }
-  .kpi-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--sutunlar); gap: clamp(.55rem, 1.25vw, 1rem); }
-  .pano-izgara { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: clamp(.8rem, 1.55vw, 1.35rem); margin-top: clamp(.85rem, 1.8vw, 1.35rem); }
+  .pano { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
+  .giris h1 { font-size: 15px; letter-spacing: -.01em; }
+  .giris p { margin: 2px 0 0; max-width: 88ch; font-size: 13px; line-height: 1.55; color: var(--soluk); }
+  .giris a, .kutu-alt a, .devam a { color: var(--metin); }
+  .kpi-izgara { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 78rem) { .kpi-izgara { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 40rem) { .kpi-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pano-izgara { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
   .pano-izgara--tek { grid-template-columns: 1fr; }
-  @media (max-width: 54rem) { .pano-izgara { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 33rem) { .manset-giris { font-size: .9rem; } .gezgin-cta a { font-size: .78rem; padding-inline: .6rem; } }
-  .katalog-ust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); align-items: start; gap: .7rem 1.5rem; margin-bottom: 1rem; }
-  .katalog-ust .ozet { margin: .35rem 0 0; }
-  .katalog-ust .ozet a { display: inline-flex; align-items: center; gap: .22rem; text-underline-offset: .2em; }
-  .p-arama:not([hidden]) { display: grid; gap: .25rem; min-width: 0; }
-  .p-arama label { font-size: .78rem; font-weight: 650; color: var(--soluk); }
-  .arama-kutu { display: flex; align-items: center; gap: .6rem; padding: 0 .75rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); color: var(--soluk); }
-  .arama-kutu svg { flex: none; }
-  .arama-kutu:focus-within { outline: 2px solid var(--vurgu); outline-offset: 2px; }
-  .p-arama input { min-width: 0; width: 100%; min-height: 2.75rem; padding: .25rem 0; border: 0; background: transparent; color: var(--metin); font: inherit; outline: none; }
-  .p-arama [role=status] { font-size: .8rem; color: var(--soluk); }
+  .uclu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 72rem) { .pano-izgara, .uclu { grid-template-columns: minmax(0, 1fr); } }
+  .kutu h2 { font-size: 13.5px; }
+  .kutu-alt { margin: 1px 0 8px; font-size: 12px; color: var(--soluk); }
+  .nerede { display: flex; flex-direction: column; }
+  .satirlar { list-style: none; margin: 0; padding: 0; }
+  .satirlar li + li { border-top: 1px solid var(--cizgi); }
+  .gosterim { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: auto 0 0; padding-top: 10px; font-size: 12px; color: var(--soluk); }
+  .gosterim i { display: inline-block; margin-right: 6px; background: var(--dv-2); width: 2px; height: 9px; border-radius: 1px; vertical-align: -1px; }
+  .gosterim .g-tr { width: 8px; height: 8px; border-radius: 2px; background: var(--dv-1); }
+  .gosterim .g-med { width: 1px; height: 13px; background: var(--metin); vertical-align: -3px; }
+  .gosterim .g-ab { width: 7px; height: 7px; border: 1.5px solid var(--dv-turuncu); background: none; }
+  .devam { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--silik); }
+  .temalar { scroll-margin-top: calc(var(--ust-boy) + 12px); }
+  .katalog-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 6px 24px; }
+  .p-arama:not([hidden]) { display: grid; gap: 4px; flex: 0 1 24rem; min-width: 0; }
+  .p-arama label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .arama-kutu { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--bg); color: var(--silik); }
+  .arama-kutu svg { flex: none; width: 15px; }
+  .arama-kutu:focus-within { border-color: var(--vurgu); }
+  .p-arama input { min-width: 0; width: 100%; border: 0; background: transparent; color: var(--metin); font: 13px var(--font); outline: none; }
+  .p-arama [role=status] { font-size: 12px; color: var(--soluk); }
   .p-arama [role=status]:empty { display: none; }
   .tema[hidden], .katalog-tablosu tr[hidden] { display: none; }
-  @media (max-width: 43rem) { .katalog-ust { grid-template-columns: minmax(0, 1fr); } }
-  .nerede { padding-top: clamp(2rem, 4vw, 3rem); }
-  .nerede .ozet { margin: .5rem 0 1rem; }
-  .satirlar { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; grid-template-columns: var(--sutunlar); align-items: start; }
-  .satirlar li { min-width: 0; grid-column: span 6; padding: 1rem; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); box-shadow: var(--panel-golge); }
-  @media (max-width: 48rem) { .satirlar li { grid-column: 1 / -1; } }
-  .satir-bas { display: flex; justify-content: space-between; gap: .3rem 1rem; flex-wrap: wrap; align-items: baseline; }
-  .satir-bas a { font-weight: 650; text-decoration: none; }
-  .satir-bas a:hover { text-decoration: underline; }
-  .satir-yer { font-size: .8rem; color: var(--soluk); }
-  .temalar { padding-block: 2.5rem 0; }
-  .temalar > .ozet { margin: .5rem 0 1rem; }
-  .tema { padding-block: 1.25rem 0; }
-  .tema h3 { margin-bottom: .75rem; font-size: 1.05rem; }
-  .tema-sekme:not([hidden]) { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
-  .tema-sekme:not([hidden]) ~ .tema { padding-top: .25rem; }
+  .tema h3 { margin: 14px 0 4px; font-size: 13px; }
+  .tema-sekme:not([hidden]) { display: flex; gap: 2px; margin: 6px -16px 0; padding: 0 8px; border-bottom: 1px solid var(--cizgi); overflow-x: auto; scrollbar-width: thin; }
   .tema-sekme:not([hidden]) ~ .tema h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .tema-sekme button { font: 600 .84rem/1 var(--font); padding: .55rem .8rem; min-height: 2.5rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--yuzey); color: var(--metin); cursor: pointer; }
-  .tema-sekme button span { font: 600 .72rem/1 var(--mono); color: var(--soluk); margin-left: .2rem; }
-  .tema-sekme button:hover { border-color: var(--metin); }
-  .tema-sekme button[aria-selected="true"] { border-color: var(--marka); color: var(--marka); background: var(--vurgu-acik); }
-  .sirada-bolum { padding-block: 2.5rem 0; }
-  .akis-bolum { padding-block: 2.5rem 0; display: grid; gap: .8rem; }
-  .devam { margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
-  .devam a { font-weight: 650; }
-  .devam span { color: var(--soluk); font-size: .85rem; }
-  .katalog-panel { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 10px; overflow: hidden; }
-  .katalog-tablosu { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .87rem; }
-  .katalog-tablosu th, .katalog-tablosu td { padding: .67rem 1rem; text-align: start; vertical-align: middle; overflow-wrap: anywhere; }
-  .katalog-tablosu thead { background: var(--yuzey-2); color: var(--soluk); }
-  .katalog-tablosu thead th { font-size: .75rem; font-weight: 650; }
-  .katalog-tablosu tbody tr { border-top: 1px solid var(--cizgi); }
-  .katalog-tablosu tbody tr:hover, .katalog-tablosu tbody tr:focus-within { background: var(--vurgu-acik); }
-  .katalog-tablosu tbody th { font-weight: 635; }
+  .tema-sekme button { flex: none; padding: 8px 9px 9px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--soluk); font: 400 13px var(--font); white-space: nowrap; cursor: pointer; }
+  .tema-sekme button span { font: 11px var(--mono); color: var(--silik); margin-left: 2px; }
+  .tema-sekme button:hover { color: var(--metin); }
+  .tema-sekme button:focus-visible { outline-offset: -2px; }
+  .tema-sekme button[aria-selected="true"] { color: var(--metin); border-bottom-color: var(--metin); }
+  .katalog-panel { margin-inline: -16px; }
+  .katalog-tablosu { table-layout: fixed; font-size: 13px; }
+  .katalog-tablosu th, .katalog-tablosu td { padding: 7px 16px; vertical-align: middle; overflow-wrap: anywhere; }
+  .katalog-tablosu tbody tr:hover, .katalog-tablosu tbody tr:focus-within { background: var(--ustunde); }
+  .katalog-tablosu tbody th { font-weight: 500; }
   .katalog-tablosu a { text-decoration: none; }
-  .katalog-tablosu a:hover, .katalog-tablosu a:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
-  .katalog-tablosu small { display: block; margin-top: .14rem; font: .73rem/1.35 var(--font); color: var(--soluk); }
+  .katalog-tablosu small { display: block; font: 11px/1.4 var(--font); color: var(--silik); }
+  .katalog-tablosu strong { font-weight: 500; }
   .katalog-tablosu .katalog-deger { width: 20%; text-align: end; }
-  .katalog-donem, .katalog-kaynak { width: 17%; }
+  .katalog-donem, .katalog-kaynak { width: 17%; color: var(--soluk); }
+  .katalog-tablosu td.katalog-donem { text-align: start; }
   .katalog-tablosu .katalog-dar { display: none; }
   @media (max-width: 37rem) {
-    .katalog-tablosu th, .katalog-tablosu td { padding-inline: .62rem; }
     .katalog-tablosu .katalog-deger { width: 43%; }
     .katalog-donem, .katalog-kaynak { display: none; }
     .katalog-tablosu .katalog-dar { display: block; }
   }
-  .sirada { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 1rem 0 0; }
-  .sirada li { border: 1px dashed var(--cizgi); padding: .3rem .6rem; font-size: .85rem; color: var(--soluk); }
+  .sirada { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .sirada li { padding: 6px 0; border-top: 1px solid var(--cizgi); }
 </style>

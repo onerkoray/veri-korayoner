@@ -1,35 +1,25 @@
 ---
 import Taban from "../layouts/Taban.astro";
-import Simge from "../components/Simge.astro";
-import type { ComponentProps } from "astro/types";
 import { temalar } from "../lib/temalar";
 const liste = temalar();
-const simgeler: Record<string, ComponentProps<typeof Simge>["ad"]> = {
-  buyume: "buyume", enflasyon: "enflasyon", "dis-sektor": "denge", isgucu: "isgucu",
-  "doviz-rezerv": "veri", "para-politikasi": "faiz", "kamu-maliyesi": "dosya", bankacilik: "kurum",
-  konut: "katman", "dis-ticaret": "denge", toplum: "pano", enerji: "reel",
-};
 ---
 <Taban baslik="Türkiye veri konuları | Türkiye Verisi" aciklama="Türkiye göstergelerinin konu dizini. Enflasyon, büyüme, işgücü, kamu maliyesi ve diğer veri grupları." yol="/temalar">
   <article class="sar metin">
     <h1>Veri konuları</h1>
     <ul class="tema-dizini">
       {liste.map((t) => <li><a href={`/tema/${t.id}`}>
-        <span class="tema-ust"><span class="tema-simge"><Simge ad={simgeler[t.id] ?? "katman"} /></span><Simge ad="dis" boy={17} /></span>
-        <h2>{t.ad}</h2><p>{t.baglam}</p><span class="tema-adet">{t.seriler.length} gösterge</span>
+        <h2>{t.ad} <span class="tema-adet">{t.seriler.length}</span></h2><p>{t.baglam}</p>
       </a></li>)}
     </ul>
   </article>
 </Taban>
 <style>
-  article { padding-top: 2rem; }
-  .tema-dizini { list-style: none; padding: 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .tema-dizini li { border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); box-shadow: var(--panel-golge); }
-  .tema-dizini li:hover { border-color: var(--marka); }
-  .tema-dizini a { display: grid; grid-template-rows: auto auto 1fr auto; gap: .5rem; padding: .9rem; color: var(--metin); border-radius: inherit; height: 100%; text-decoration: none; }
-  .tema-ust { display: flex; align-items: center; justify-content: space-between; color: var(--marka); }
-  .tema-simge { display: grid; place-items: center; width: 36px; height: 36px; background: var(--vurgu-acik); border-radius: 9px; }
-  .tema-dizini h2 { margin: 0; font-size: 1.15rem; }
-  .tema-dizini p { margin: 0; color: var(--soluk); font-size: .89rem; }
-  .tema-adet { color: var(--marka); font-size: .8rem; font-weight: 650; }
+  article { padding-top: 16px; }
+  .tema-dizini { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .tema-dizini li { border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); }
+  .tema-dizini li:hover { border-color: var(--cizgi-2); }
+  .tema-dizini a { display: block; padding: 12px 14px; color: var(--metin); border-radius: inherit; height: 100%; text-decoration: none; }
+  .tema-dizini h2 { display: flex; justify-content: space-between; font-size: 13.5px; }
+  .tema-dizini p { margin: 2px 0 0; color: var(--soluk); font-size: 12.5px; }
+  .tema-adet { font: 400 11px/1.8 var(--mono); color: var(--silik); }
 </style>

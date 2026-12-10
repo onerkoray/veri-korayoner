@@ -7,6 +7,7 @@
   try {
     var t = localStorage.getItem(ANAHTAR);
     if (t === "light" || t === "dark") kok.setAttribute("data-theme", t);
+    if (localStorage.getItem("veri.yan") === "dar") kok.setAttribute("data-yan", "dar");
   } catch (e) { /* depolama kapalı: sistem teması */ }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -31,9 +32,19 @@
       yaz();
       b.style.visibility = "visible";
     }
-    /* Telefonda menü yatay kayar: etkin sayfa görünür olsun. */
-    var etkin = document.querySelector('.ust nav a[aria-current="page"]');
-    var serit = etkin && etkin.closest("ul");
-    if (serit && serit.scrollWidth > serit.clientWidth) serit.scrollLeft = etkin.offsetLeft - (serit.clientWidth - etkin.offsetWidth) / 2;
+    /* Sol menüyü simgelere daraltma; tercih bu tarayıcıda kalır. */
+    var y = document.getElementById("yan-dugme");
+    if (y) {
+      var dar = function () { return kok.getAttribute("data-yan") === "dar"; };
+      y.hidden = false;
+      y.setAttribute("aria-pressed", String(dar()));
+      y.addEventListener("click", function () {
+        var acik = dar();
+        if (acik) kok.removeAttribute("data-yan"); else kok.setAttribute("data-yan", "dar");
+        y.setAttribute("aria-pressed", String(!acik));
+        try { if (acik) localStorage.removeItem("veri.yan"); else localStorage.setItem("veri.yan", "dar"); } catch (e) { /* yalnız bu sayfa */ }
+        dispatchEvent(new Event("resize"));
+      });
+    }
   });
 })();

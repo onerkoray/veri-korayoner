@@ -218,29 +218,29 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
   import "../scripts/api-dene.ts";
 </script>
 <style>
-  .metin { padding-block: clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1rem; max-width: 1120px; }
-  .api-bas { display: grid; gap: .7rem; padding-bottom: 1rem; border-bottom: 1px solid var(--metin); }
-  .api-bas h1 { font: 650 clamp(2.3rem, 4.4vw, 3.8rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+  .metin { padding-block: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 1160px; }
+  .api-bas { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--cizgi); }
+  .api-bas h1 { font-size: 15px; }
   .api-kunye { color: var(--soluk); font-size: .82rem; }
-  .api-gecis { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; font-weight: 650; }
+  .api-gecis { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; font-weight: 500; }
   .api-katalog { display: grid; gap: .65rem; }
   .api-katalog > p { color: var(--soluk); font-size: .88rem; }
   .k-filtreler:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: .65rem;
     border-block: 1px solid var(--cizgi); padding: .75rem 0; }
   .k-filtre-ozet { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .45rem; flex-wrap: wrap; }
-  .k-tablo { max-height: 25rem; border-bottom: 1px solid var(--cizgi); }
+  .k-tablo { max-height: 25rem; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); }
   .k-tablo[hidden], .k-tablo tr[hidden] { display: none; }
   .k-tablo table { min-width: 34rem; font-size: .83rem; }
-  .k-tablo thead { position: sticky; top: 0; background: var(--yuzey-2); z-index: 1; }
+  .k-tablo thead { position: sticky; top: 0; background: var(--yuzey); z-index: 1; box-shadow: 0 1px var(--cizgi); }
   .k-tablo small { display: block; color: var(--soluk); font-weight: 400; overflow-wrap: anywhere; }
   .k-tablo code { font-size: .7rem; }
   .k-adresler { display: flex; flex-wrap: wrap; gap: .2rem .55rem; align-items: center; }
   .k-dene { display: none; }
-  .k-dene[data-hazir], .k-adresler a { display: inline-flex; align-items: center; min-height: 2rem; padding: .14rem .38rem;
-    border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--vurgu); font: 650 .72rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+  .k-dene[data-hazir], .k-adresler a { display: inline-flex; align-items: center; min-height: 2rem; padding: .14rem .5rem; border-radius: 6px;
+    border: 1px solid var(--cizgi); background: var(--yuzey); color: var(--vurgu); font: 500 .72rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
   .k-dene[data-hazir]:hover, .k-adresler a:hover { border-color: var(--soluk); background: var(--yuzey-2); }
   .d-eylem a[hidden] { display: none; }
-  .d-eylem a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .8rem; }
+  .d-eylem a { display: inline-flex; align-items: center; min-height: 30px; font-size: .8rem; }
   @media (max-width: 42rem) {
     .k-filtreler:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .k-ara-alan { grid-column: 1 / -1; }
@@ -252,17 +252,17 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
     .k-tablo th[scope="row"], .k-tablo td:last-child { grid-column: 1 / -1; }
     .k-tablo .sayi { text-align: right; }
   }
-  h2 { font-size: 1.2rem; margin-top: 1.25rem; }
+  h2 { font-size: 15px; margin-top: 1.25rem; }
   h3 { font-size: .95rem; margin: .4rem 0 0; }
   p, ul { margin: 0; max-width: 70ch; }
   ul { padding-left: 1.2rem; display: grid; gap: .3rem; }
-  pre { border-block: 1px solid var(--cizgi); padding: 1rem 0; overflow-x: auto; margin: 0; }
+  pre { border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); padding: 12px 14px; overflow-x: auto; margin: 0; }
   code { font: .85rem/1.5 var(--mono); }
-  .dene { display: grid; gap: .8rem; border-block: 1px solid var(--cizgi); padding: 1rem 0; }
+  .dene { display: grid; gap: .8rem; border: 1px solid var(--cizgi); border-radius: var(--panel-radius); background: var(--yuzey); padding: 14px 16px; }
   .d-seri:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: .65rem; }
   @media (max-width: 37rem) { .d-seri:not([hidden]) { grid-template-columns: minmax(0, 1fr); } }
   .d-eylem { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .d-eylem button { font: 600 .78rem/1 var(--mono); padding: .6rem .9rem; min-height: 2.5rem; background: none; color: var(--metin); border: 1px solid var(--metin); cursor: pointer; }
+  .d-eylem button { font: 400 .86rem/1 var(--font); padding: 0 12px; min-height: 32px; border-radius: 8px; background: var(--kabarik); color: var(--metin); border: 1px solid var(--cizgi); cursor: pointer; }
   .d-eylem button[type="submit"] { background: var(--metin); color: var(--bg); }
   .d-eylem button:disabled { opacity: .45; cursor: not-allowed; }
   .d-eylem button:focus-visible, .d-yanit:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }

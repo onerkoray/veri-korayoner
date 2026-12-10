@@ -17,7 +17,7 @@ const kucuk = readFileSync(fileURLToPath(new URL("./favicon-16.svg", import.meta
 // (köşe yuvarlaması ve kenar çizgisi atılır).
 async function png(boy, tam = false, kaynak = svg) {
   const s = await tarayici.newPage({ viewport: { width: boy, height: boy }, deviceScaleFactor: 1 });
-  const govde = (tam ? kaynak.replace('rx="7" fill="#0B111D"', 'fill="#0B111D"').replace(/<rect x="\.5"[^>]*stroke[^>]*\/>/, "") : kaynak)
+  const govde = (tam ? kaynak.replace('rx="7" fill="#14171d"', 'fill="#14171d"') : kaynak)
     .replace("<svg ", `<svg width="${boy}" height="${boy}" `);
   await s.setContent(`<!doctype html><html><body style="margin:0;background:transparent">${govde}</body></html>`);
   const b = await s.screenshot({ omitBackground: true, clip: { x: 0, y: 0, width: boy, height: boy } });

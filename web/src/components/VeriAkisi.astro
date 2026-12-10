@@ -1,5 +1,4 @@
 ---
-import Simge from "./Simge.astro";
 import { kaynaklar, seriler, durum, tarih, kisaKurum } from "../lib/veri";
 import manifest from "../../../yayin/api/v1/manifest.json";
 interface Props { kisa?: boolean; etiket?: boolean }
@@ -14,11 +13,11 @@ const uyarilar = [
 ].filter(Boolean);
 const sayi = (n: number) => n.toLocaleString("tr-TR");
 const adimlar = [
-  { ad: "Kaynak", simge: "kurum", deger: `${aktif.length} kurum`, alt: aktif.map((k) => kisaKurum(k.kurum)).join(" · ") },
-  { ad: "Çekim", simge: "indir", deger: "Her iş günü", alt: "08.20 TSİ. Zaman aşımı ve 5xx hatasında beş deneme, ardından ikinci tur." },
-  { ad: "Doğrulama", simge: "kontrol", deger: "3 kontrol", alt: "Lisans izni, kaynak kodu ve ülke eşleşmesi, yayımlanmış dönemlerin korunması." },
-  { ad: "Yayın", simge: "veri", deger: `${sayi(manifest.series_count)} seri`, alt: `${sayi(manifest.observation_count)} gözlem · ${manifest.files.length} dosya, her biri SHA-256 özetli` },
-  { ad: "Kullanım", simge: "grafik", deger: "Site ve API", alt: "Grafik, emsal karşılaştırması, JSON, CSV ve Parquet." },
+  { ad: "Kaynak", deger: `${aktif.length} kurum`, alt: aktif.map((k) => kisaKurum(k.kurum)).join(" · ") },
+  { ad: "Çekim", deger: "Her iş günü", alt: "08.20 TSİ. Zaman aşımı ve 5xx hatasında beş deneme, ardından ikinci tur." },
+  { ad: "Doğrulama", deger: "3 kontrol", alt: "Lisans izni, kaynak kodu ve ülke eşleşmesi, yayımlanmış dönemlerin korunması." },
+  { ad: "Yayın", deger: `${sayi(manifest.series_count)} seri`, alt: `${sayi(manifest.observation_count)} gözlem · ${manifest.files.length} dosya, her biri SHA-256 özetli` },
+  { ad: "Kullanım", deger: "Site ve API", alt: "Grafik, emsal karşılaştırması, JSON, CSV ve Parquet." },
 ] as const;
 ---
 <figure class="akis" aria-labelledby="akis-baslik">
@@ -27,46 +26,21 @@ const adimlar = [
     {d && <span class="akis-durum"><span class:list={["nokta", uyarilar.length ? "nokta--uyari" : "nokta--iyi"]} aria-hidden="true"></span>Son kontrol {tarih(sonKontrol)} · {uyarilar.length ? uyarilar.join(" · ") : `${d.ozet.yayinda}/${d.ozet.seri} seri yayında`}</span>}
   </figcaption>
   <ol class="akis-adimlar">
-    {adimlar.map((a) => (
-      <li>
-        <details open={!kisa}>
-          <summary>
-            <span class="akis-simge"><Simge ad={a.simge} /></span>
-            <span class="akis-ad">{a.ad}</span>
-            <span class="akis-deger">{a.deger}</span>
-            <Simge ad="asagi" boy={15} />
-          </summary>
-          <p class="akis-alt">{a.alt}</p>
-        </details>
-      </li>
-    ))}
+    {adimlar.map((x) => <li><span class="akis-ad">{x.ad}</span><span class="akis-deger">{x.deger}</span><p>{x.alt}</p></li>)}
   </ol>
-  {kisa && <p class="akis-devam"><a href="/yontem">Yöntemi incele →</a></p>}
+  {kisa && <p class="akis-devam"><a href="/yontem">Yöntemi incele</a></p>}
 </figure>
 <style>
-  .akis { margin: 0; display: grid; gap: .9rem; }
-  .akis figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; align-items: baseline; }
-  .nokta { width: .5rem; height: .5rem; border-radius: 50%; flex: none; }
-  .nokta--iyi { background: var(--dv-iyi); } .nokta--uyari { background: var(--dv-kotu); }
-  .akis-durum { display: inline-flex; align-items: center; gap: .45rem; font-size: .84rem; color: var(--soluk); }
-  .akis-adimlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; }
-  .akis-adimlar li { position: relative; min-width: 0; }
-  .akis-adimlar li + li::before { content: ""; position: absolute; left: -.71rem; top: 2.1rem; width: .43rem; height: .43rem;
-    border-top: 1.5px solid var(--marka); border-right: 1.5px solid var(--marka); transform: rotate(45deg); }
-  .akis-adimlar details { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 12px; box-shadow: var(--panel-golge); }
-  .akis-adimlar summary { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: .1rem .48rem;
-    align-items: center; padding: .75rem; list-style: none; cursor: pointer; border-radius: inherit; }
-  .akis-adimlar summary::-webkit-details-marker { display: none; }
-  .akis-adimlar summary:hover { background: var(--yuzey-2); }
-  .akis-simge { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; color: var(--marka); background: var(--vurgu-acik); border-radius: 8px; }
-  .akis-ad { font-weight: 650; font-size: .87rem; }
-  .akis-deger { grid-column: 2; font-size: .8rem; font-weight: 600; color: var(--soluk); }
-  .akis-adimlar summary > :global(svg) { grid-column: 3; grid-row: 1 / span 2; color: var(--marka); }
-  .akis-adimlar details[open] summary > :global(svg) { transform: rotate(180deg); }
-  .akis-alt { font-size: .8rem; line-height: 1.45; color: var(--soluk); margin: 0 .75rem .75rem; }
-  .akis-devam { margin: 0; font-size: .9rem; font-weight: 650; }
-  @media (max-width: 67rem) {
-    .akis-adimlar { grid-template-columns: 1fr; }
-    .akis-adimlar li + li::before { left: 1.6rem; top: -.77rem; transform: rotate(135deg); }
-  }
+  .akis { margin: 0; }
+  .akis figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; align-items: baseline; }
+  .nokta { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .nokta--iyi { background: var(--dv-iyi); } .nokta--uyari { background: var(--dv-turuncu); }
+  .akis-durum { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--soluk); }
+  .akis-adimlar { list-style: none; margin: 4px 0 0; padding: 0; }
+  .akis-adimlar li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 12px; padding: 7px 0; border-top: 1px solid var(--cizgi); font-size: 13px; }
+  .akis-adimlar li:first-child { border-top: 0; }
+  .akis-ad { grid-row: span 2; }
+  .akis-deger { font: 500 12px var(--mono); }
+  .akis-adimlar p { margin: 1px 0 0; font-size: 12px; color: var(--soluk); }
+  .akis-devam { margin: 8px 0 0; font-size: 12px; color: var(--soluk); }
 </style>
