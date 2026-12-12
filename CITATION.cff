@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Yazılıma atıfta kullanılan sürümü belirtin. Her veri serisi için kaynak kurumu, seri kodunu, veri tarihini ve kaynak lisansını ayrıca belirtin."
+title: "Türkiye Verisi"
+type: software
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+repository-code: "https://github.com/onerkoray/veri-korayoner"
+url: "https://veri.korayoner.dev/"
+license: MIT
+abstract: "Türkiye için uluslararası göstergeler, emsal ülke karşılaştırmaları ve kaynak, lisans ve revizyon bilgileriyle veri gezgini."
