@@ -110,8 +110,23 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
       <ul aria-label={ing ? "Site links" : "Site bağlantıları"}>
         <li>{ing ? "Maintained by" : "Geliştiren"} <a href="/koray-oner">Koray Öner</a></li>
         <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
-        <li><a href="https://asof.korayoner.dev/">asof</a></li>
-        <li><a href="https://translationum.korayoner.dev/">Translationum</a></li>
+        <!-- kd:directory -->
+        <li><a href="https://oss.korayoner.dev/" hreflang="en">{ing ? "Open source" : "Açık kaynak projeleri"}</a></li>
+        <li><details><summary>{ing ? "More projects" : "Diğer projeler"}</summary>
+          <ul>
+            <li><a href="https://asof.korayoner.dev/">asof</a></li>
+            <li><a href="https://blastmap.korayoner.dev/">blastmap</a></li>
+            <li><a href="https://claimtrace.korayoner.dev/">ClaimTrace</a></li>
+            <li><a href="https://cloakdb.korayoner.dev/">CloakDB</a></li>
+            <li><a href="https://config-replay.korayoner.dev/">Config Replay</a></li>
+            <li><a href="https://locale-cases.korayoner.dev/">Locale Cases</a></li>
+            <li><a href="https://stunt.korayoner.dev/">Stunt</a></li>
+            <li><a href="https://translationum.korayoner.dev/">Translationum</a></li>
+            <li><a href="https://trueup.korayoner.dev/">trueup</a></li>
+            <li><a href="https://wordtrail.korayoner.dev/">wordtrail</a></li>
+          </ul>
+        </details></li>
+        <!-- /kd:directory -->
         <li><a href="/yontem">{ing ? "Method (TR)" : "Yöntem"}</a></li>
         <li><a href="/temalar">{ing ? "Topics (TR)" : "Veri konuları"}</a></li>
         <li><a href="/feed.xml">{ing ? "Data updates (RSS)" : "Veri değişiklikleri (RSS)"}</a></li>
