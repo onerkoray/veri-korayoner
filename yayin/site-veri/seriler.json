@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-10T20:57:14.151335Z",
+ "uretildi": "2026-12-13T20:06:18.465301Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -430,12 +430,12 @@
    "birim": "endeks",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-10",
-    "deger": "100.8727",
+    "donem": "2026-11",
+    "deger": "101.0071",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-13T20:06:18.465301Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1536,12 +1536,12 @@
    "birim": "yuzde",
    "kaynak": "oecd",
    "son": {
-    "donem": "2026-Q2",
-    "deger": "2.557978446",
+    "donem": "2026-Q3",
+    "deger": "2.186140373",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-13T20:06:18.465301Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1987,8 +1987,8 @@
     "deger": "110.8",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-10",
-   "cekildi": "2026-12-10T20:57:14.151335Z",
+   "kaynak_guncelleme": "2026-12-11",
+   "cekildi": "2026-12-13T20:06:18.465301Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -2013,8 +2013,8 @@
     "deger": "206.2",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-09",
-   "cekildi": "2026-12-09T19:02:04.918338Z",
+   "kaynak_guncelleme": "2026-12-12",
+   "cekildi": "2026-12-13T20:06:18.465301Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

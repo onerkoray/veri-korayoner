@@ -2,6 +2,44 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-13",
+   "seri": "oecd-gsyh-buyume-yillik-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q2",
+   "onceki": "2.557978446",
+   "yeni": "2.423571774"
+  },
+  {
+   "gun": "2026-12-13",
+   "seri": "oecd-gsyh-buyume-yillik-tr",
+   "tur": "revizyon",
+   "donem": "2026-Q1",
+   "onceki": "2.59049764",
+   "yeni": "2.525942507"
+  },
+  {
+   "gun": "2026-12-13",
+   "seri": "oecd-gsyh-buyume-yillik-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q3",
+   "yeni": "2.186140373"
+  },
+  {
+   "gun": "2026-12-13",
+   "seri": "oecd-oncu-gosterge-tr",
+   "tur": "revizyon",
+   "adet": 463,
+   "ilk": "1987-12",
+   "son": "2026-10"
+  },
+  {
+   "gun": "2026-12-13",
+   "seri": "oecd-oncu-gosterge-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "101.0071"
+  },
+  {
    "gun": "2026-12-10",
    "seri": "bis-politika-faizi-tr",
    "tur": "yeni-donem",
