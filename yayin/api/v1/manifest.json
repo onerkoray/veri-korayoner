@@ -1,5 +1,5 @@
 {
- "release_id": "d5791a54a667e583af217e9a6202ca598370e218c8fbcc172620ea3fd79cb6aa",
+ "release_id": "cc6d2ecd284cfcf5de5f7ceae05264c92b003be14cad0aa350ae1ed443d11aeb",
  "series_count": 69,
  "observation_count": 8075,
  "files": [
@@ -11,7 +11,7 @@
   {
    "path": "durum.json",
    "bytes": 67021,
-   "sha256": "fae60e8b36ff88c4c1327d00230211a65d61efc49138ba78c4d24fdc503c8b0a"
+   "sha256": "cb0c4db1dd5b2d4dd8a3794158441b4ade86ca1b17db289c8b14542879ba1fac"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -261,7 +261,7 @@
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "55686df31de04fe37d83a255d2dc1b70ada53c5a6c63f53782dc0c1c48f41b7b"
+   "sha256": "b458f175922b1921356e75134fa634b34fa9dbbd804658befa5f46b066b5fd85"
   },
   {
    "path": "panel/aylik.csv",
@@ -981,9 +981,9 @@
   {
    "path": "seriler.json",
    "bytes": 62498,
-   "sha256": "5d8a891823b75ff8ec765e7f40932012c475600694c0636834c8e23d10e79b8b"
+   "sha256": "e94fd41ca6be63714d3b2e9b0a51fafb627ac25a80cebff9e12e455ad85eb609"
   }
  ],
- "generated_at": "2026-12-13T20:11:21.386777+00:00",
- "build_id": "49157373676"
+ "generated_at": "2026-12-14T22:53:03.096195+00:00",
+ "build_id": "49412408537"
 }
