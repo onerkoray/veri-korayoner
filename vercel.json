@@ -69,6 +69,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "veri-korayoner.vercel.app"
+        }
+      ],
+      "destination": "https://veri.korayoner.dev/$1",
+      "permanent": true
+    },
+    {
       "source": "/gizlilik",
       "destination": "https://korayoner.dev/gizlilik/#veri-sitesi",
       "permanent": false
