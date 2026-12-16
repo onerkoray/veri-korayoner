@@ -1,5 +1,5 @@
 {
- "release_id": "cc6d2ecd284cfcf5de5f7ceae05264c92b003be14cad0aa350ae1ed443d11aeb",
+ "release_id": "0c322d3b2c798c24603c1122ce3b0886ce9ae6a87824bc523c0b09e486a05f63",
  "series_count": 69,
  "observation_count": 8075,
  "files": [
@@ -11,7 +11,7 @@
   {
    "path": "durum.json",
    "bytes": 67021,
-   "sha256": "cb0c4db1dd5b2d4dd8a3794158441b4ade86ca1b17db289c8b14542879ba1fac"
+   "sha256": "94e89f460509e97b9cbe955fb1fc1deb1294f5188a61173def25c7aca891b172"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -250,18 +250,18 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 64407,
-   "sha256": "a25e96b409a086ae8f7be0b198c7d22fab6c8447671d8c97507a0cf74696ed29"
+   "bytes": 64420,
+   "sha256": "c567411974112ca73ffa44ef6ecf9a5a6fa07e448e04cb506d5abdec8cbe2fa2"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "17016e7c06a44c12e499dbbc6ec87f8bdf259884dd53feb478710e30ac5615e1"
+   "sha256": "05f623d6844796f5a7ef174b5a9b662406ec4b418809d1f696db15d42bf803f6"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "b458f175922b1921356e75134fa634b34fa9dbbd804658befa5f46b066b5fd85"
+   "sha256": "dda4e22417cbd5ca8883f1c3d5e3169b2f546845ac3a680a88a1754d149d98d1"
   },
   {
    "path": "panel/aylik.csv",
@@ -421,12 +421,12 @@
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "e5194897af3467a9aa23f887e67160aa972e5896dc42d1897f85db27af015793"
+   "sha256": "5fde73e2380cdd005b66accdf86423e03e86657bc90a5bba83403e2d6d4b6712"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "1ee47b9f2e6a053ab8db3cdce90f5d65283d0643bfb34e1393906ffe2962592c"
+   "sha256": "35502bdc11c81cc004f20b5aac999e2894751e73280f2bc6e574157943f44a38"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -981,9 +981,9 @@
   {
    "path": "seriler.json",
    "bytes": 62498,
-   "sha256": "e94fd41ca6be63714d3b2e9b0a51fafb627ac25a80cebff9e12e455ad85eb609"
+   "sha256": "ee313de5f3d9b12f8751373eac7ec60ef6a83befe610d93ebe4e0dfa12404645"
   }
  ],
- "generated_at": "2026-12-14T22:53:03.096195+00:00",
- "build_id": "49412408537"
+ "generated_at": "2026-12-16T01:22:09.669230+00:00",
+ "build_id": "49691303336"
 }
