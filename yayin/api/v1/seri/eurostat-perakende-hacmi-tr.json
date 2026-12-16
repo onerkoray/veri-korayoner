@@ -26,9 +26,9 @@
  "kaynak_kod": "sts_trtu_m/M.VOL_SLS.G47.SCA.I21.TR",
  "kaynak_adi": "sts_trtu_m",
  "kaynak_not": null,
- "kaynak_guncelleme": "2026-12-12",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-12-13T20:06:18.465301Z",
+ "cekildi": "2026-12-16T16:01:51.601281Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -857,7 +857,7 @@
   },
   {
    "donem": "2023-09",
-   "deger": "140.2",
+   "deger": "140.1",
    "durum": null
   },
   {
@@ -872,7 +872,7 @@
   },
   {
    "donem": "2023-12",
-   "deger": "147.6",
+   "deger": "147.7",
    "durum": null
   },
   {
@@ -892,7 +892,7 @@
   },
   {
    "donem": "2024-04",
-   "deger": "153.7",
+   "deger": "153.6",
    "durum": null
   },
   {
@@ -902,27 +902,27 @@
   },
   {
    "donem": "2024-06",
-   "deger": "155.8",
+   "deger": "155.7",
    "durum": null
   },
   {
    "donem": "2024-07",
-   "deger": "158.6",
+   "deger": "158.5",
    "durum": null
   },
   {
    "donem": "2024-08",
-   "deger": "160.8",
+   "deger": "160.7",
    "durum": null
   },
   {
    "donem": "2024-09",
-   "deger": "164.2",
+   "deger": "164.0",
    "durum": null
   },
   {
    "donem": "2024-10",
-   "deger": "164.7",
+   "deger": "164.9",
    "durum": null
   },
   {
@@ -952,92 +952,97 @@
   },
   {
    "donem": "2025-04",
-   "deger": "177.1",
+   "deger": "177.0",
    "durum": null
   },
   {
    "donem": "2025-05",
-   "deger": "179.3",
+   "deger": "179.2",
    "durum": null
   },
   {
    "donem": "2025-06",
-   "deger": "182.0",
+   "deger": "181.9",
    "durum": null
   },
   {
    "donem": "2025-07",
-   "deger": "183.1",
+   "deger": "182.9",
    "durum": null
   },
   {
    "donem": "2025-08",
-   "deger": "184.7",
+   "deger": "184.5",
    "durum": null
   },
   {
    "donem": "2025-09",
-   "deger": "189.6",
+   "deger": "189.1",
    "durum": null
   },
   {
    "donem": "2025-10",
-   "deger": "189.3",
+   "deger": "190.5",
    "durum": null
   },
   {
    "donem": "2025-11",
-   "deger": "191.7",
+   "deger": "192.1",
    "durum": null
   },
   {
    "donem": "2025-12",
-   "deger": "194.5",
+   "deger": "194.8",
    "durum": null
   },
   {
    "donem": "2026-01",
-   "deger": "199.0",
-   "durum": null
-  },
-  {
-   "donem": "2026-02",
-   "deger": "197.9",
-   "durum": null
-  },
-  {
-   "donem": "2026-03",
-   "deger": "203.0",
-   "durum": null
-  },
-  {
-   "donem": "2026-04",
    "deger": "199.1",
    "durum": null
   },
   {
-   "donem": "2026-05",
-   "deger": "202.8",
+   "donem": "2026-02",
+   "deger": "197.8",
    "durum": null
   },
   {
-   "donem": "2026-06",
-   "deger": "203.0",
-   "durum": null
-  },
-  {
-   "donem": "2026-07",
+   "donem": "2026-03",
    "deger": "202.7",
    "durum": null
   },
   {
+   "donem": "2026-04",
+   "deger": "198.7",
+   "durum": null
+  },
+  {
+   "donem": "2026-05",
+   "deger": "202.2",
+   "durum": null
+  },
+  {
+   "donem": "2026-06",
+   "deger": "202.2",
+   "durum": null
+  },
+  {
+   "donem": "2026-07",
+   "deger": "201.7",
+   "durum": null
+  },
+  {
    "donem": "2026-08",
-   "deger": "205.9",
+   "deger": "204.7",
    "durum": null
   },
   {
    "donem": "2026-09",
-   "deger": "206.2",
+   "deger": "205.4",
+   "durum": null
+  },
+  {
+   "donem": "2026-10",
+   "deger": "204.6",
    "durum": null
   }
  ]

@@ -1,17 +1,17 @@
 {
- "release_id": "0c322d3b2c798c24603c1122ce3b0886ce9ae6a87824bc523c0b09e486a05f63",
+ "release_id": "f7441f51fe086a849c87ee1626b4b631672eda88e0cecceed92acdd1b5b1ad77",
  "series_count": 69,
- "observation_count": 8075,
+ "observation_count": 8076,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 6798,
-   "sha256": "2fe298411b79c330c249fe3401c19e2d0e2ccf70585c73ff0900d00b22a91eab"
+   "bytes": 7092,
+   "sha256": "639c2b5e270ec54f0ff5498e5899b83967719ccdc68a240df2b59a49778e9900"
   },
   {
    "path": "durum.json",
    "bytes": 67021,
-   "sha256": "94e89f460509e97b9cbe955fb1fc1deb1294f5188a61173def25c7aca891b172"
+   "sha256": "e8361d132835331f587b824f2aab6dc7914e69273036c5e64e2ea05655ddcac0"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -250,48 +250,48 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 64420,
-   "sha256": "c567411974112ca73ffa44ef6ecf9a5a6fa07e448e04cb506d5abdec8cbe2fa2"
+   "bytes": 65189,
+   "sha256": "4237f41e9b6400b9b72adc42f713d1249dd828a29466e2257688fbb6825d7e9a"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "05f623d6844796f5a7ef174b5a9b662406ec4b418809d1f696db15d42bf803f6"
+   "sha256": "3c534a1be032232f17aa94ae1a95fa290999b29294355f7f3314dc23d3081194"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "dda4e22417cbd5ca8883f1c3d5e3169b2f546845ac3a680a88a1754d149d98d1"
+   "sha256": "565d80b2e08305285afd70e0787b3628b6c885905cebfd7d727b51baa7e7d3b3"
   },
   {
    "path": "panel/aylik.csv",
-   "bytes": 49367,
-   "sha256": "3b844e155f8fe5158fad7bc8374073a8eff9bdabea13dba9228868e5946969ba"
+   "bytes": 49372,
+   "sha256": "7ef2d1624672fc9f44a43c9934017f0639cfcc5092f6af775c7bd9f82167725d"
   },
   {
    "path": "panel/aylik.json",
-   "bytes": 193545,
-   "sha256": "c92bfa5715a95d460b51f2ac2c3efc05145a286fe1cc65e44b60aae91b9e6a51"
+   "bytes": 193580,
+   "sha256": "27431dc1b042f701451c487157a0af31941c38bf4b2cd38e509953f6c1b6bde9"
   },
   {
    "path": "panel/ceyreklik.csv",
-   "bytes": 29381,
-   "sha256": "ba70fe45b2eaa93b15988ba11b52a2ff98597d38423bbe69a29b39c077da7da4"
+   "bytes": 29389,
+   "sha256": "0eef3e418f07c6539088da474fbc0181579bd6012b120cd208fcc19bc98054e9"
   },
   {
    "path": "panel/ceyreklik.json",
-   "bytes": 104106,
-   "sha256": "6b894acf82e40e30a82060d2175497675ebd0364c2047fd8a808b0d53c5db2a9"
+   "bytes": 104150,
+   "sha256": "db4d29345e676b9f082314bf2f274901e5e6e5eb90bc13110a3630deeef01c8a"
   },
   {
    "path": "panel/yillik.csv",
-   "bytes": 45327,
-   "sha256": "35efaa2faba732c30cd0056a7f3c743f307f22ce1b6ff314c95a248a10f8a959"
+   "bytes": 45331,
+   "sha256": "95aafda12d428930581bf3970636d3098813a006f6962994f016b816360572d8"
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166158,
-   "sha256": "60d758d0093a41cd1b579c6820abae5cae6d7dc522f0850c10740469553d6da1"
+   "bytes": 166156,
+   "sha256": "d89cb15f78afb69fe821c87b2950994c9445275a81808670875d8af994351fbf"
   },
   {
    "path": "sema/seri.json",
@@ -410,23 +410,23 @@
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.csv",
-   "bytes": 31670,
-   "sha256": "7087c13f6d8e8a6ae54b5faab5290cfa5a5b2f5ed2233e6e68c657236c82adc0"
+   "bytes": 31828,
+   "sha256": "c8156a7a01d07c84966b6fb138329f15d9656ada72096f701657a07b69bfa6f1"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.json",
-   "bytes": 15111,
-   "sha256": "595a07788525705702ff0d7019f001850d32fad9de97cd16fbe686c44387b685"
+   "bytes": 15181,
+   "sha256": "a22d9285a985d9bbc1cedc497adc8cce9a4f4f24284edcd95c705aca3f6cc3ce"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
    "bytes": 74438,
-   "sha256": "5fde73e2380cdd005b66accdf86423e03e86657bc90a5bba83403e2d6d4b6712"
+   "sha256": "9292f8b0b54e4740b2ef08c92606dd0684172afda025411e8d75602546db11af"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.json",
    "bytes": 34974,
-   "sha256": "35502bdc11c81cc004f20b5aac999e2894751e73280f2bc6e574157943f44a38"
+   "sha256": "6460c2eb1aeae209e9923d6c06333c91775460f2d428746870611a3b3debc03c"
   },
   {
    "path": "seri/ilo-emek-payi-tr.csv",
@@ -981,9 +981,9 @@
   {
    "path": "seriler.json",
    "bytes": 62498,
-   "sha256": "ee313de5f3d9b12f8751373eac7ec60ef6a83befe610d93ebe4e0dfa12404645"
+   "sha256": "1c4588e73dd784c9abb0922cd82433036b6af8befb0aa26464d480f27982c185"
   }
  ],
- "generated_at": "2026-12-16T01:22:09.669230+00:00",
- "build_id": "49691303336"
+ "generated_at": "2026-12-16T16:07:05.912644+00:00",
+ "build_id": "49840403432"
 }
