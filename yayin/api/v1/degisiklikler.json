@@ -2,6 +2,361 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-17",
+   "seri": "eurostat-sanayi-uretimi-tr",
+   "tur": "revizyon",
+   "adet": 18,
+   "ilk": "2023-06",
+   "son": "2026-08"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "eurostat-sanayi-uretimi-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-10",
+   "yeni": "110.2"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-defl-kd-zg-tur",
+   "tur": "revizyon",
+   "adet": 33,
+   "ilk": "1961",
+   "son": "2025"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-fm-lbl-bmny-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "42.405460458804",
+   "yeni": "42.2581971379247"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-fm-lbl-bmny-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "43.4651622053406",
+   "yeni": "43.3788199570269"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-gc-tax-totl-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "17.6239296509985",
+   "yeni": "17.5793012702938"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-gc-tax-totl-gd-zs-tur",
+   "tur": "yeni-donem",
+   "donem": "2025",
+   "yeni": "19.4123097686436"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-gc-dod-totl-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "25.5128667788107",
+   "yeni": "25.4646071339997"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-gc-dod-totl-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2023",
+   "onceki": "31.1237728765421",
+   "yeni": "31.1237889136776"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-gc-dod-totl-gd-zs-tur",
+   "tur": "yeni-donem",
+   "donem": "2025",
+   "yeni": "26.7357280200768"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-bx-klt-dinv-wd-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "0.812061289822783",
+   "yeni": "0.809241206605539"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-bx-klt-dinv-wd-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "0.85805283285706",
+   "yeni": "0.856348336497175"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-imp-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "25.0849063722672",
+   "yeni": "25.0004332812059"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-imp-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "27.0305829100406",
+   "yeni": "27.1380051435305"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-exp-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "24.8497719904256",
+   "yeni": "24.7479641074328"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-exp-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "27.5682232095509",
+   "yeni": "27.6596197345116"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gds-totl-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "31.4314825422833",
+   "yeni": "31.4257351785146"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gds-totl-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "31.2687962544311",
+   "yeni": "31.2441053077987"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-gdi-ftot-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "30.5913560700498",
+   "yeni": "30.7146222812911"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ne-gdi-ftot-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "31.3157272627937",
+   "yeni": "31.2760590374948"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "37300.7485739354",
+   "yeni": "37402.1028741348"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "36154.490436557",
+   "yeni": "36206.2950247626"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2022",
+   "onceki": "33520.8111384208",
+   "yeni": "33520.8111384209"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2019",
+   "onceki": "28741.0535082701",
+   "yeni": "28741.0535082702"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2018",
+   "onceki": "28780.3036458151",
+   "yeni": "28780.3036458152"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2017",
+   "onceki": "28194.688309381",
+   "yeni": "28194.6883093811"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "2015",
+   "onceki": "25984.8027306177",
+   "yeni": "25984.8027306178"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-pp-kd-tur",
+   "tur": "revizyon",
+   "donem": "1990",
+   "onceki": "12184.1995945303",
+   "yeni": "12184.1995944417"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "eurostat-hicp-yillik-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "30.1"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-10",
+   "onceki": "110.33",
+   "yeni": "110.21"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-09",
+   "onceki": "108.29",
+   "yeni": "108.23"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-08",
+   "onceki": "108.12",
+   "yeni": "108.06"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-07",
+   "onceki": "109.37",
+   "yeni": "109.31"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-06",
+   "onceki": "108.69",
+   "yeni": "108.63"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-05",
+   "onceki": "108.43",
+   "yeni": "108.37"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-04",
+   "onceki": "108.86",
+   "yeni": "108.8"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-03",
+   "onceki": "107.34",
+   "yeni": "107.46"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-02",
+   "onceki": "105.14",
+   "yeni": "105.26"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "revizyon",
+   "donem": "2026-01",
+   "onceki": "104.79",
+   "yeni": "104.89"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "bis-reel-efektif-kur-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "110.42"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-bn-cab-xoka-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "-1.89933817058389",
+   "yeni": "-1.89274225009628"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-bn-cab-xoka-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "-0.958485187243091",
+   "yeni": "-0.956581185006749"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-mktp-kd-zg-tur",
+   "tur": "revizyon",
+   "adet": 33,
+   "ilk": "1961",
+   "son": "2025"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-cd-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "18599.4420922378",
+   "yeni": "18664.2583349925"
+  },
+  {
+   "gun": "2026-12-17",
+   "seri": "wb-ny-gdp-pcap-cd-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "15892.7157287241",
+   "yeni": "15924.3489729937"
+  },
+  {
    "gun": "2026-12-16",
    "seri": "eurostat-perakende-hacmi-tr",
    "tur": "revizyon",

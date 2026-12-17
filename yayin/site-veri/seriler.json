@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-16T16:01:51.601281Z",
+ "uretildi": "2026-12-17T12:57:38.343125Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -41,11 +41,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "18599.4420922378",
+    "deger": "18664.2583349925",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -71,11 +71,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "3.60462514082589",
+    "deger": "3.73749951566431",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -104,8 +104,8 @@
     "deger": "34.8811700293777",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -131,11 +131,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "-1.89933817058389",
+    "deger": "-1.89274225009628",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -164,8 +164,8 @@
     "deger": "572791987609.5",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -194,8 +194,8 @@
     "deger": "8.52",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -224,8 +224,8 @@
     "deger": "185567690700.458",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -310,12 +310,12 @@
    "birim": "endeks",
    "kaynak": "bis",
    "son": {
-    "donem": "2026-10",
-    "deger": "110.33",
+    "donem": "2026-11",
+    "deger": "110.42",
     "durum": "A"
    },
    "kaynak_guncelleme": null,
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -460,12 +460,12 @@
    "birim": "yuzde",
    "kaynak": "eurostat",
    "son": {
-    "donem": "2026-10",
-    "deger": "29.7",
+    "donem": "2026-11",
+    "deger": "30.1",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-01",
-   "cekildi": "2026-12-01T23:57:21.621661Z",
+   "kaynak_guncelleme": "2026-12-17",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -520,11 +520,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "37300.7485739354",
+    "deger": "37402.1028741348",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -550,11 +550,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "30.5913560700498",
+    "deger": "30.7146222812911",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -580,11 +580,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "31.4314825422833",
+    "deger": "31.4257351785146",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -610,11 +610,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "24.8497719904256",
+    "deger": "24.7479641074328",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -640,11 +640,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "25.0849063722672",
+    "deger": "25.0004332812059",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -670,11 +670,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "0.812061289822783",
+    "deger": "0.809241206605539",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -703,8 +703,8 @@
     "deger": "43.7",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -733,8 +733,8 @@
     "deger": "77.421",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -763,8 +763,8 @@
     "deger": "85878556",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -999,12 +999,12 @@
    "birim": "yuzde-gsyh",
    "kaynak": "world_bank",
    "son": {
-    "donem": "2024",
-    "deger": "25.5128667788107",
+    "donem": "2025",
+    "deger": "26.7357280200768",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1029,12 +1029,12 @@
    "birim": "yuzde-gsyh",
    "kaynak": "world_bank",
    "son": {
-    "donem": "2024",
-    "deger": "17.6239296509985",
+    "donem": "2025",
+    "deger": "19.4123097686436",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1060,11 +1060,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "42.405460458804",
+    "deger": "42.2581971379247",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1090,11 +1090,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "36.4253414432254",
+    "deger": "36.4538095926788",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1123,8 +1123,8 @@
     "deger": "5.127654800312",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1983,12 +1983,12 @@
    "birim": "endeks",
    "kaynak": "eurostat",
    "son": {
-    "donem": "2026-09",
-    "deger": "110.8",
+    "donem": "2026-10",
+    "deger": "110.2",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-16",
-   "cekildi": "2026-12-16T16:01:51.601281Z",
+   "kaynak_guncelleme": "2026-12-17",
+   "cekildi": "2026-12-17T12:57:38.343125Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

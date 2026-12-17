@@ -22,9 +22,9 @@
  "kaynak_kod": "NE.GDI.FTOT.ZS",
  "kaynak_adi": "Gross fixed capital formation (% of GDP)",
  "kaynak_not": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-17T12:57:38.343125Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -353,12 +353,12 @@
   },
   {
    "donem": "2024",
-   "deger": "31.3157272627937",
+   "deger": "31.2760590374948",
    "durum": null
   },
   {
    "donem": "2025",
-   "deger": "30.5913560700498",
+   "deger": "30.7146222812911",
    "durum": null
   }
  ]

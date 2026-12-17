@@ -29,7 +29,7 @@
  "kaynak_not": null,
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-17T12:57:38.343125Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -1958,52 +1958,57 @@
   },
   {
    "donem": "2026-01",
-   "deger": "104.79",
+   "deger": "104.89",
    "durum": "A"
   },
   {
    "donem": "2026-02",
-   "deger": "105.14",
+   "deger": "105.26",
    "durum": "A"
   },
   {
    "donem": "2026-03",
-   "deger": "107.34",
+   "deger": "107.46",
    "durum": "A"
   },
   {
    "donem": "2026-04",
-   "deger": "108.86",
+   "deger": "108.8",
    "durum": "A"
   },
   {
    "donem": "2026-05",
-   "deger": "108.43",
+   "deger": "108.37",
    "durum": "A"
   },
   {
    "donem": "2026-06",
-   "deger": "108.69",
+   "deger": "108.63",
    "durum": "A"
   },
   {
    "donem": "2026-07",
-   "deger": "109.37",
+   "deger": "109.31",
    "durum": "A"
   },
   {
    "donem": "2026-08",
-   "deger": "108.12",
+   "deger": "108.06",
    "durum": "A"
   },
   {
    "donem": "2026-09",
-   "deger": "108.29",
+   "deger": "108.23",
    "durum": "A"
   },
   {
    "donem": "2026-10",
-   "deger": "110.33",
+   "deger": "110.21",
+   "durum": "A"
+  },
+  {
+   "donem": "2026-11",
+   "deger": "110.42",
    "durum": "A"
   }
  ]

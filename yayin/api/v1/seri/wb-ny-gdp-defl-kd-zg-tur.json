@@ -22,9 +22,9 @@
  "kaynak_kod": "NY.GDP.DEFL.KD.ZG",
  "kaynak_adi": "Inflation, GDP deflator (annual %)",
  "kaynak_not": "Country official statistics, National Statistical Offices (NSOs);\nNational Accounts data files, Central Banks;\nStaff estimates, World Bank (WB)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-17T12:57:38.343125Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -38,157 +38,157 @@
   },
   {
    "donem": "1961",
-   "deger": "4.37340043959567",
+   "deger": "4.3734004342965",
    "durum": null
   },
   {
    "donem": "1962",
-   "deger": "5.78893779037439",
+   "deger": "5.78893779549907",
    "durum": null
   },
   {
    "donem": "1963",
-   "deger": "6.41669448029047",
+   "deger": "6.41669448129673",
    "durum": null
   },
   {
    "donem": "1964",
-   "deger": "2.35243651899208",
+   "deger": "2.35243651360202",
    "durum": null
   },
   {
    "donem": "1965",
-   "deger": "4.11785566096448",
+   "deger": "4.11785566215673",
    "durum": null
   },
   {
    "donem": "1966",
-   "deger": "5.94759067350772",
+   "deger": "5.94759067312043",
    "durum": null
   },
   {
    "donem": "1967",
-   "deger": "5.93989052660015",
+   "deger": "5.93989052523006",
    "durum": null
   },
   {
    "donem": "1968",
-   "deger": "4.76015624386716",
+   "deger": "4.76015624746373",
    "durum": null
   },
   {
    "donem": "1969",
-   "deger": "6.87631710287739",
+   "deger": "6.87631710297916",
    "durum": null
   },
   {
    "donem": "1970",
-   "deger": "8.64450444669372",
+   "deger": "8.64450444559559",
    "durum": null
   },
   {
    "donem": "1971",
-   "deger": "16.9020871544942",
+   "deger": "16.9020871534221",
    "durum": null
   },
   {
    "donem": "1972",
-   "deger": "10.9756760490107",
+   "deger": "10.975676048655",
    "durum": null
   },
   {
    "donem": "1973",
-   "deger": "21.9302187016978",
+   "deger": "21.9302187040156",
    "durum": null
   },
   {
    "donem": "1974",
-   "deger": "28.9923473546043",
+   "deger": "28.9923473533868",
    "durum": null
   },
   {
    "donem": "1975",
-   "deger": "21.3092400682887",
+   "deger": "21.3092400706587",
    "durum": null
   },
   {
    "donem": "1976",
-   "deger": "15.6126574914859",
+   "deger": "15.6126574878784",
    "durum": null
   },
   {
    "donem": "1977",
-   "deger": "24.0890232450354",
+   "deger": "24.0890232485374",
    "durum": null
   },
   {
    "donem": "1978",
-   "deger": "47.5411467102414",
+   "deger": "47.5411467100876",
    "durum": null
   },
   {
    "donem": "1979",
-   "deger": "76.7208667189398",
+   "deger": "76.7208667151378",
    "durum": null
   },
   {
    "donem": "1980",
-   "deger": "93.0032247916415",
+   "deger": "93.0032247930539",
    "durum": null
   },
   {
    "donem": "1981",
-   "deger": "44.0570704966979",
+   "deger": "44.0570704947673",
    "durum": null
   },
   {
    "donem": "1982",
-   "deger": "28.2268344007078",
+   "deger": "28.2268344036613",
    "durum": null
   },
   {
    "donem": "1983",
-   "deger": "26.2582454161427",
+   "deger": "26.2582454139838",
    "durum": null
   },
   {
    "donem": "1984",
-   "deger": "48.2368326072073",
+   "deger": "48.2368326093157",
    "durum": null
   },
   {
    "donem": "1985",
-   "deger": "53.054476874505",
+   "deger": "53.0544768721949",
    "durum": null
   },
   {
    "donem": "1986",
-   "deger": "36.0068855504432",
+   "deger": "36.0068855525394",
    "durum": null
   },
   {
    "donem": "1987",
-   "deger": "33.6122290331458",
+   "deger": "33.6122290322934",
    "durum": null
   },
   {
    "donem": "1988",
-   "deger": "69.0181311101416",
+   "deger": "69.0181311095122",
    "durum": null
   },
   {
    "donem": "1989",
-   "deger": "75.4048306122696",
+   "deger": "75.4048306115214",
    "durum": null
   },
   {
    "donem": "1990",
-   "deger": "58.2443981066747",
+   "deger": "58.2443981091769",
    "durum": null
   },
   {
    "donem": "1991",
-   "deger": "59.1641068854034",
+   "deger": "59.1641068842455",
    "durum": null
   },
   {
@@ -353,12 +353,12 @@
   },
   {
    "donem": "2024",
-   "deger": "59.2800755919836",
+   "deger": "59.3687562074679",
    "durum": null
   },
   {
    "donem": "2025",
-   "deger": "36.4253414432254",
+   "deger": "36.4538095926788",
    "durum": null
   }
  ]

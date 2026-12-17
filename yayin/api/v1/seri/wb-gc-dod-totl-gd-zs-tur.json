@@ -22,9 +22,9 @@
  "kaynak_kod": "GC.DOD.TOTL.GD.ZS",
  "kaynak_adi": "Central government debt, total (% of GDP)",
  "kaynak_not": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-17T12:57:38.343125Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -348,12 +348,17 @@
   },
   {
    "donem": "2023",
-   "deger": "31.1237728765421",
+   "deger": "31.1237889136776",
    "durum": null
   },
   {
    "donem": "2024",
-   "deger": "25.5128667788107",
+   "deger": "25.4646071339997",
+   "durum": null
+  },
+  {
+   "donem": "2025",
+   "deger": "26.7357280200768",
    "durum": null
   }
  ]
