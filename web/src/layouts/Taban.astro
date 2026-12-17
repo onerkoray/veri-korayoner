@@ -5,11 +5,21 @@ import { durum, tarih, seriler, kaynaklar, dolu, kisaKurum, TEMA, TEMA_SIRA } fr
 import GostergeArama from "../components/GostergeArama.astro";
 import Simge from "../components/Simge.astro";
 import type { ComponentProps } from "astro/types";
+import { KISI } from "../lib/kimlik";
 interface Props { baslik: string; aciklama: string; yol: string; jsonld?: object; dil?: "tr" | "en"; ogGorsel?: string }
 const { baslik, aciklama, yol, jsonld, dil = "tr", ogGorsel } = Astro.props;
 const ing = dil === "en";
 import manifest from "../../../yayin/api/v1/manifest.json";
 const kanonik = new URL(yol, Astro.site).href;
+// Katalogdaki veri kaynaklarının yazarlarına dokunmadan sayfa imzasını bağla.
+const imza = {
+  "@context": "https://schema.org", "@type": "WebPage", url: kanonik,
+  author: KISI,
+};
+const sema = jsonld && "@graph" in jsonld && Array.isArray(jsonld["@graph"])
+  && jsonld["@graph"].some(item => item?.["@id"] === KISI["@id"] && item["@type"] === "Person")
+  ? jsonld : jsonld ? [jsonld, imza] : imza;
+
 // Sol menü (telefonda alt çubuk): [adres, ad, simge, adet]. Adetler katalogdan.
 const ss = seriler();
 const kurumSeri = kaynaklar().map((k) => ({ ad: kisaKurum(k.kurum), liste: ss.filter((s) => s.kaynak.id === k.id) }))
@@ -64,7 +74,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
   <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/yazi/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script is:inline src="/tema-erken.js"></script>
-  {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld).replaceAll("<", "\\u003c")} />}
+  <script type="application/ld+json" set:html={JSON.stringify(sema).replaceAll("<", "\\u003c")} />
 </head>
 <body>
   <a class="atla" href="#ana">{ing ? "Skip to content" : "İçeriğe geç"}</a>
@@ -100,7 +110,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
       <p>{ss.length} seri, {kurumSeri.length} kurum. <a href="/kaynaklar#s-baslik" title={durumBasligi}>Son kontrol {kisaTarih}</a>.</p>
       {sorun > 0 && <p class="sayac-uyari"><a href="/kaynaklar#s-baslik">{sorun} seride uyarı</a></p>}
     </div>}
-    <p class="yan-imza">{ing ? "Built by" : "Geliştiren"} <a href="/koray-oner">Koray Öner</a></p>
+    <p class="yan-imza">{ing ? "Built by" : "Geliştiren"} <a href="https://korayoner.dev/hakkimda/">Koray Öner</a></p>
   </div>
   <div class="orta">
   <main id="ana" tabindex="-1"><slot /></main>
@@ -108,7 +118,7 @@ const kisaTarih = tarih(sonKontrol).replace(/ \d{4}$/, "");
     <div class="sar">
       <p>{ing ? "An independent project. Each series is subject to its source licence. Cite the original provider when reusing data." : "Kurumlardan bağımsızdır; resmî kurum sitesi değildir. Her seri kendi kaynağının lisansıyla yayımlanır; kullanırken asıl kaynağa atıf yapın. Yatırım tavsiyesi değildir."}</p>
       <ul aria-label={ing ? "Site links" : "Site bağlantıları"}>
-        <li>{ing ? "Maintained by" : "Geliştiren"} <a href="/koray-oner">Koray Öner</a></li>
+        <li>{ing ? "Maintained by" : "Geliştiren"} <a href="https://korayoner.dev/hakkimda/">Koray Öner</a></li>
         <li><a href="https://korayoner.dev/">korayoner.dev</a></li>
         <!-- kd:directory -->
         <li><a href="https://oss.korayoner.dev/" hreflang="en">{ing ? "Open source" : "Açık kaynak projeleri"}</a></li>
