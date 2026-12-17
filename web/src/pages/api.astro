@@ -20,7 +20,7 @@ const secenek = {
 const UC: [string, string][] = [
   ["/api/v1/manifest.json", "Yayın kimliği, dosya boyutları ve SHA-256 özetleri"], ["/api/v1/seriler.json", "Katalog"], ["/api/v1/kaynaklar.json", "Kaynaklar"], ["/api/v1/durum.json", "Sağlık ve tazelik"],
   ["/api/v1/degisiklikler.json", "Değişiklik günlüğü"], ["/api/v1/seri/{id}.json", "Tek seri (JSON)"], ["/api/v1/seri/{id}.csv", "Tek seri (CSV)"],
-  ["/api/v1/emsal/{id}.json", "Emsal ülkeler"], ["/api/v1/panel/{siklik}.json", "Panel (JSON)"], ["/api/v1/panel/{siklik}.csv", "Panel (CSV)"],
+  ["/api/v1/emsal/{id}.json", "Emsal ülkeler"], ["/api/v1/karsilastirma.json", "Türkiye ve emsaller özeti"], ["/api/v1/panel/{siklik}.json", "Panel (JSON)"], ["/api/v1/panel/{siklik}.csv", "Panel (CSV)"],
   ["/api/v1/sema/seri.json", "Tek seri JSON Schema"], ["/api/v1/openapi.json", "OpenAPI 3.1 arayüz tanımı"],
 ];
 const py = `import json, urllib.request
@@ -75,7 +75,7 @@ const DONEM: [string, string, string][] = [
   <article class="sar metin">
     <header class="api-bas"><p class="etiket">Türkiye Verisi / Geliştirici</p>
     <h1>Açık veri API’si</h1>
-    <p class="ozet">Anahtar gerekmez. CDN’deki dosyalar CORS ile okunabilir. Yanıtlar beş dakika önbellekte tutulabilir. Yalnız API üzerinden yeniden yayına izin verilen seriler listelenir.</p>
+    <p class="ozet">Anahtar gerekmez. CDN’deki dosyalar CORS ile okunabilir. Yanıtlar beş dakika önbellekte tutulabilir, sonra sunucuya sorulur. Yalnız API üzerinden yeniden yayına izin verilen seriler listelenir.</p>
     <p class="api-kunye"><strong>{ss.length} seri</strong> · {kurumlar.length} kurum · JSON / CSV / Parquet</p>
     <nav class="api-gecis" aria-label="API sayfası"><a href="#seri-katalogu">Seri kataloğu</a><a href="#deneyin">İstek konsolu</a><a href="#ornekler">Kod örnekleri</a></nav>
     </header>
@@ -122,6 +122,7 @@ const DONEM: [string, string, string][] = [
         <tr><th scope="row"><code>/api/v1/panel/&#123;aylik|ceyreklik|yillik&#125;.csv</code></th><td>Panel veri seti, geniş biçim: satır dönem, sütun seri; dönem ortalaması, yalnız tam dönemler. İndirme izni olan bütün seriler.</td></tr>
         <tr><th scope="row"><code>/api/v1/panel/&#123;aylik|ceyreklik|yillik&#125;.json</code></th><td>Aynı panel, uzun biçim: her seri için <code>[donem, ort, son, n, tam]</code>; eksik dönemler işaretli, seri metaverisi ve yöntem notuyla. <a href="/gezgin">Veri gezgini</a> bu dosyaları okur.</td></tr>
         <tr><th scope="row"><code>/api/v1/emsal/&#123;id&#125;.json</code></th><td>Aynı serinin emsal ülkelerdeki değerleri (alfa-3 ülke kodu → gözlemler). Yalnız emsali tanımlı seriler. <a href="/karsilastir">Ülke karşılaştırması</a> bu dosyaları okur.</td></tr>
+        <tr><th scope="row"><a href="/api/v1/karsilastirma.json"><code>/api/v1/karsilastirma.json</code></a></th><td>Türkiye ve emsaller: emsali olan her seride son karşılaştırılabilir dönemde Türkiye’nin sırası (yüksekten düşüğe), emsal medyanı, en düşük ve en yüksek değer; <code>seyir</code> aynı hesabı her dönem için verir. Değerler kurumun, sıra ve medyan bu sitenin hesabıdır. <a href="/karsilastir">Ülke karşılaştırması</a> ile aynı kural.</td></tr>
         <tr><th scope="row"><code>/api/v1/degisiklikler.json</code></th><td>Değişiklik günlüğü: kaynakların açıkladığı yeni dönemler ve önceki değerleri düzelttiği revizyonlar, tarihiyle, yeniden eskiye.</td></tr>
         <tr><th scope="row"><code>/api/v1/gozlemler.parquet</code></th><td>API izinli bütün gözlemler, uzun biçim. DECIMAL(38,14) 14 ondalık basamağa yuvarlar. Tam basamaklar JSON ve CSV’de korunur.</td></tr>
         <tr><th scope="row"><code>/api/v1/gozlemler.parquet.sha256</code></th><td>Parquet dosyasının SHA-256 özeti, <code>sha256sum</code> biçiminde: indirdiğiniz dosyayı <code>sha256sum -c gozlemler.parquet.sha256</code> ile doğrulayın.</td></tr>
@@ -175,6 +176,9 @@ curl -sO ${kok}/api/v1/gozlemler.parquet && curl -sO ${kok}/api/v1/gozlemler.par
       <tbody>{ALAN.map(([a, b]) => <tr><th scope="row"><code>{a}</code></th><td>{b}</td></tr>)}</tbody>
     </table></div>
 
+    <h2 id="karsilastirma">Türkiye ve emsaller: <code>/api/v1/karsilastirma.json</code></h2>
+    <p>Emsal dosyası olan her seri için tek kayıt. <code>son</code> son karşılaştırılabilir dönemdir: Türkiye’nin değeri olan ve emsal ülkelerin en az %60’ının (en az 2) değeri bulunan dönem. <code>sira</code> 1 ise Türkiye en yüksek değerdir; yüksek değerin iyi ya da kötü olduğu göstergeye bağlıdır, dosya yargı taşımaz. Medyan, en düşük ve en yüksek Türkiye hariç emsallerindir; toplamlar (AB-27, <code>EUU</code>) sıraya girmez, <code>toplamlar</code> altında ayrı durur. <code>tarihsel: true</code>, karşılaştırma döneminin Türkiye’nin son gözleminden iki yıldan eski olduğunu söyler.</p>
+    <p><code>seyir</code> satırları <code>[donem, tr, medyan, en_dusuk, en_yuksek, sira, toplam]</code> sırasındadır; değerler kayıpsız metin, sıra ve toplam tam sayıdır. Dosya zaman damgası taşımaz: veri değişmedikçe bayt bayt aynı kalır.</p>
     <h2>Dönem biçimi</h2>
     <div class="kaydir" tabindex="0" role="region" aria-label="Veri dönemi biçimleri tablosu"><table>
       <thead><tr><th scope="col">Sıklık</th><th scope="col">Biçim</th><th scope="col">Örnek</th></tr></thead>
@@ -210,7 +214,7 @@ Erişim: ${kok}/api/v1/seri/${ornek.id}.json, <erişim tarihi>.`}</code></pre>
   <section class="sar">
     <h2>Yayın bütünlüğü</h2>
     <p><a href="/api/v1/manifest.json">Manifest</a> dosyaları UTF-8 yol, bayt sayısı ve SHA-256 özetiyle listeler. JSON ve CSV metin, Parquet ikili biçimdedir. İndirilen gövdenin özetini hesaplayarak dosyayı doğrulayabilirsiniz. HTML içindeki <code>veri-release</code> metaverisi manifestteki <code>release_id</code> ile eşleşir.</p>
-    <p>API önbellek süresi bir saattir. Yenileme sırasında önbellek bir güne kadar eski yanıt sunabilir. Sunucu ETag döndürdüğünde sonraki istekte If-None-Match kullanabilirsiniz.</p>
+    <p>API yanıtları <code>Cache-Control: public, max-age=300, must-revalidate</code> ile gelir: önbellek bir yanıtı en çok beş dakika kullanır, sonra sunucuya sorar. Sunucu ETag döndürdüğünde sonraki istekte If-None-Match kullanabilirsiniz; değişmeyen dosya 304 ile döner.</p>
     <p>Sağlık kaydında <code>source_published_at</code> kaynağın bildirdiği güncelleme tarihidir. Kesin yayın ve dağıtım zamanı bilinmediğinde ilgili alanlar boştur. <code>lag_days</code>, gözlem döneminin sonuna tahmini tolerans eklendikten sonraki aşımı ölçer.</p>
   </section>
 </Taban>

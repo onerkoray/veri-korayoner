@@ -20,7 +20,7 @@ from .ag import KULLANICI
 
 IZINLI = frozenset({"veri.korayoner.dev"})
 KARSILASTIR = ("api/v1/manifest.json", "api/v1/seriler.json", "api/v1/kaynaklar.json", "api/v1/durum.json",
-               "api/v1/gozlemler.parquet.sha256")
+               "api/v1/gozlemler.parquet.sha256", "api/v1/karsilastirma.json")
 ORNEK = 12
 SAYFALAR = ("/", "/gezgin", "/karsilastir", "/kaynaklar", "/api", "/yontem", "/hesap/reel-politika-faizi")
 

@@ -4,6 +4,7 @@
   veri katalog                    yalnız kataloğu yeniden yaz
   veri denetle                    kayıt ve yayımlanmış dosyaları ağsız doğrula (CI)
   veri panel                      panel veri setini yeniden yaz
+  veri karsilastirma              Türkiye–emsal özetini (api/v1/karsilastirma.json) yeniden yaz
   veri saglik                     durum.json'a göre kırmızı/uyarı; kırmızıda çıkış 1
   veri canli [--taban URL]        canlı API dosyaları depodakiyle aynı mı (yayın sonrası)
 
@@ -19,7 +20,7 @@ from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
 
-from . import canli, durum, gol, manifest, panel
+from . import canli, durum, gol, karsilastirma, manifest, panel
 from .ag import AgHatasi, getir, istemci_ac
 from .baglayicilar import baglayici
 from .kayit import KOK, kaynaklar, seriler
@@ -75,6 +76,7 @@ def _guncelle(secili, cikti, getirici, uyu=None):
     katalog(ks, ss, cikti, simdi)
     print('göl  ' + ('yazıldı' if gol.yaz(cikti) else 'aynı'))
     print(f"panel  {len(panel.yaz(cikti, _yaz_atomik))} dosya yazıldı")
+    print("karşılaştırma  " + ("yazıldı" if karsilastirma.yaz(cikti, _yaz_atomik) else "aynı"))
     d = durum.yaz(cikti, ss, ks, izin, sonuc, datetime.now(UTC), _yaz_atomik, denemeler=denemeler)
     print(f"durum  {d['ozet']}")
     manifest.yaz(cikti)
@@ -189,6 +191,13 @@ def denetle(cikti: Path = CIKTI) -> int:
         for t in json.loads(yol.read_text(encoding="utf-8"))["seriler"]:
             if t["id"] not in indirilebilir:
                 sorun.append(f"{yol.relative_to(cikti)}: indirme izni olmayan seri panelde: {t['id']}")
+    kyol = cikti / "api" / "v1" / "karsilastirma.json"
+    if (cikti / "api" / "v1" / "emsal").exists():
+        try:
+            if not kyol.exists() or kyol.read_text(encoding="utf-8") != karsilastirma.metin(cikti):
+                sorun.append("api/v1/karsilastirma.json: eksik ya da emsal ve seri dosyalarından üretilmemiş")
+        except (ValueError, KeyError, OSError) as e:
+            sorun.append(f"api/v1/karsilastirma.json: üretilemedi ({type(e).__name__})")
     for x in sorun:
         print("  SORUN  " + x)
     print(f"{len(ks)} kaynak, {len(ss)} seri; {len(sorun)} sorun.")
@@ -202,6 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--seri", action="append")
     alt.add_parser("katalog")
     alt.add_parser("panel")
+    alt.add_parser("karsilastirma")
     alt.add_parser("saglik")
     alt.add_parser("denetle")
     c = alt.add_parser("canli")
@@ -221,6 +231,10 @@ def main(argv: list[str] | None = None) -> int:
             print("  " + x)
         print(f"canlı: {len(sorun)} sorun ({a.taban})")
         return 1 if sorun else 0
+    if a.komut == "karsilastirma":
+        print("karşılaştırma  " + ("yazıldı" if karsilastirma.yaz(CIKTI, _yaz_atomik) else "aynı"))
+        manifest.yaz(CIKTI)
+        return 0
     if a.komut == "panel":
         print(f"panel  {len(panel.yaz(CIKTI, _yaz_atomik))} dosya yazıldı")
         manifest.yaz(CIKTI)

@@ -19,6 +19,7 @@ Her serinin kaynak kurumu, seri kodu, birimi ve kullanım izni kendi sayfasında
 - [API açıklaması](https://veri.korayoner.dev/api): Uç noktalar, alan sözlüğü ve örnekler.
 - [OpenAPI 3.1](https://veri.korayoner.dev/api/v1/openapi.json): Sürümlü veri arayüzünün makinece okunabilir tanımı.
 - [Seri kataloğu](https://veri.korayoner.dev/api/v1/seriler.json): API ile yeniden yayına izin verilen seriler.
+- [Türkiye ve emsaller özeti](https://veri.korayoner.dev/api/v1/karsilastirma.json): Emsali olan her seride Türkiye'nin sırası, emsal medyanı ve aralığı, dönem dönem.
 - [Yayın manifesti](https://veri.korayoner.dev/api/v1/manifest.json): Yayın kimliği ve dosya özetleri.
 - [Gözlemler (Parquet)](https://veri.korayoner.dev/api/v1/gozlemler.parquet): API kapsamındaki gözlemler.
 - [Veri değişiklikleri (RSS)](https://veri.korayoner.dev/feed.xml): Yeni gözlemler ve revizyonlar.

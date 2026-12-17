@@ -19,6 +19,8 @@ Eurostat, ILO ve UNESCO UIS. ECB'nin lisansı onaylı ama şu an yayımlanan ser
 - `pipeline/` — Python veri hattı (uv). Komutlar aşağıda.
 - `yayin/api/v1/` — kamuya açık statik API (JSON, izinliyse CSV). Sözleşme:
   v1'de alan silinmez, yalnız eklenir.
+  `karsilastirma.json` emsali olan her seride Türkiye'nin sırasını, emsal
+  medyanını ve aralığını dönem dönem verir (`uv run veri karsilastirma`).
 - `yayin/site-veri/` — sitenin derlemede okuduğu dosyalar; kamuya açık değildir.
 - Her commit o günün vintage'ıdır: `git log -p yayin/` bir gözlemin ilk
   açıklanan değerini ve her düzeltmesini gösterir.

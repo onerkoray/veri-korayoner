@@ -1,5 +1,5 @@
 {
- "release_id": "f7441f51fe086a849c87ee1626b4b631672eda88e0cecceed92acdd1b5b1ad77",
+ "release_id": "87f39dd81ecfcf56a74ba8d78644f3b6d40ee3e7206d1f4f1706fd758e43e727",
  "series_count": 69,
  "observation_count": 8076,
  "files": [
@@ -257,6 +257,11 @@
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
    "sha256": "3c534a1be032232f17aa94ae1a95fa290999b29294355f7f3314dc23d3081194"
+  },
+  {
+   "path": "karsilastirma.json",
+   "bytes": 335464,
+   "sha256": "e62f149bf1226ab384cb19ae0e9e7dfa7655ba673faad189b251100c663ac46c"
   },
   {
    "path": "kaynaklar.json",
@@ -984,6 +989,6 @@
    "sha256": "1c4588e73dd784c9abb0922cd82433036b6af8befb0aa26464d480f27982c185"
   }
  ],
- "generated_at": "2026-12-16T16:07:05.912644+00:00",
- "build_id": "49840403432"
+ "generated_at": "2026-12-17T11:45:15.633424+00:00",
+ "build_id": "87f39dd81ecfcf56a74ba8d78644f3b6d40ee3e7206d1f4f1706fd758e43e727"
 }

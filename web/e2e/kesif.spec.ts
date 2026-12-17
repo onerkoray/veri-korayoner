@@ -69,6 +69,9 @@ test("İngilizce rehber, OpenAPI, hesaplar, kart ve gömülü grafik üretilir",
   const openapi = await (await request.get("/api/v1/openapi.json")).json();
   expect(openapi.openapi).toBe("3.1.0");
   expect(openapi.paths["/seri/{id}.json"].get.operationId).toBe("getSeriesJson");
+  expect(openapi.paths["/karsilastirma.json"].get.operationId).toBe("getPeerComparison");
+  const ozet = await (await request.get("/api/v1/karsilastirma.json")).json();
+  expect(ozet.sutunlar).toEqual(["donem", "tr", "medyan", "en_dusuk", "en_yuksek", "sira", "toplam"]);
   const kart = await (await request.get(`/kart/${seri}.png`)).body();
   expect([kart.readUInt32BE(16), kart.readUInt32BE(20)]).toEqual([1200, 630]);
   await page.goto(`/embed/${seri}`);
