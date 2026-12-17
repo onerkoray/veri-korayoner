@@ -46,8 +46,10 @@ def donem_sonu(d: str) -> date:
 
 
 # Hata iletisinden sınıf (ag.AgHatasi iletileri ve bağlayıcı istisna adları).
-# Sıra önemli: "5 denemede alınamadı (HTTP 503)" önce 5xx'e düşmeli, 4xx'e değil.
+# Sıra önemli: kesici iletileri en önce; "5 denemede alınamadı (HTTP 503)" önce 5xx'e düşmeli, 4xx'e değil.
 HATA_SINIFLARI = (
+    (r"devre açık", "circuit_open"),          # iletide altta yatan hata da geçer; önce bu
+    (r"süre bütçesi doldu", "run_budget"),
     (r"ConnectTimeout|ConnectError", "connect_timeout"),
     (r"ReadTimeout|WriteTimeout|PoolTimeout", "read_timeout"),
     (r"ToplamSüreAşıldı", "total_timeout"),

@@ -24,6 +24,9 @@ from veri import ag, canli, durum, manifest
     ("KaynakUyusmazligi", "schema"),
     ("JSONDecodeError", "schema"),
     ("ZeroDivisionError", "other"),
+    ("devre açık: api.worldbank.org art arda yanıt vermedi (5 denemede alınamadı (ReadTimeout)); istek atılmadı",
+     "circuit_open"),
+    ("koşu süre bütçesi doldu; istek atılmadı", "run_budget"),
     (None, None),
 ])
 def test_hata_sinifi(ileti, sinif):
@@ -172,3 +175,128 @@ def test_gecici_hata_ikinci_turda_yeniden_denenir_kalici_denenmez(tmp_path):
     beklenen.clear()
     assert cli._guncelle(["wb-ny-gdp-mktp-cd-tur"], tmp_path, kalici, uyu=beklenen.append) == 1
     assert beklenen == []                       # 4xx kalıcı: ikinci tur yok
+
+
+# ---------------------------------------------------------------- kesici
+class _Saat:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+
+def test_kesici_art_arda_hatada_acar_basarida_kapanir():
+    cagri = []
+
+    def getirici(url):
+        cagri.append(url)
+        if "worldbank" in url:
+            raise ag.AgHatasi("5 denemede alınamadı (HTTP 502)")
+        return b"ok"
+
+    d = ag.Devre(getirici, esik=3, saat=_Saat())
+    for _ in range(3):
+        with pytest.raises(ag.AgHatasi, match="HTTP 502"):
+            d("https://api.worldbank.org/v2/a")
+    for _ in range(5):                                   # açık: ağa çıkmadan düşer
+        with pytest.raises(ag.AgHatasi, match="devre açık"):
+            d("https://api.worldbank.org/v2/b")
+    assert sum("worldbank" in u for u in cagri) == 3
+    assert d("https://stats.bis.org/x") == b"ok"          # başka host etkilenmez
+    assert durum.hata_sinifi(str(pytest.raises(ag.AgHatasi, d, "https://api.worldbank.org/v2/c").value)) \
+        == "circuit_open"
+
+
+def test_kesici_kalici_hatada_acmaz_basari_sayaci_sifirlar():
+    sira = iter(["502", "502", "ok", "502", "502", "404", "404", "404", "ok"])
+
+    def getirici(url):
+        x = next(sira)
+        if x == "502":
+            raise ag.AgHatasi("5 denemede alınamadı (HTTP 502)")
+        if x == "404":
+            raise ag.AgHatasi("HTTP 404")
+        return b"ok"
+
+    d = ag.Devre(getirici, esik=3, saat=_Saat())
+    for _ in range(9):
+        try:
+            d("https://api.worldbank.org/v2/x")
+        except ag.AgHatasi as e:
+            assert "devre" not in str(e)
+    assert d.acik == {}
+
+
+def test_kesici_yari_acik_tek_deneme_hakki():
+    durumlar = {"cevap": False}
+
+    def getirici(url):
+        if not durumlar["cevap"]:
+            raise ag.AgHatasi("5 denemede alınamadı (ReadTimeout)")
+        return b"ok"
+
+    d = ag.Devre(getirici, esik=2, saat=_Saat())
+    for _ in range(2):
+        with pytest.raises(ag.AgHatasi):
+            d("https://api.worldbank.org/v2/x")
+    d.yari_ac()
+    with pytest.raises(ag.AgHatasi, match="ReadTimeout"):    # hak kullanıldı, hâlâ düşük
+        d("https://api.worldbank.org/v2/x")
+    with pytest.raises(ag.AgHatasi, match="devre açık"):     # hemen yeniden açık
+        d("https://api.worldbank.org/v2/x")
+    d.yari_ac()
+    durumlar["cevap"] = True
+    assert d("https://api.worldbank.org/v2/x") == b"ok"
+    assert d.acik == {} and d("https://api.worldbank.org/v2/y") == b"ok"
+
+
+def test_kesici_butce_dolunca_istek_atmaz():
+    saat, cagri = _Saat(), []
+    d = ag.Devre(lambda u: cagri.append(u) or b"ok", butce=100, saat=saat)
+    assert d("https://stats.bis.org/x") == b"ok"
+    saat.t = 100
+    with pytest.raises(ag.AgHatasi, match="bütçesi doldu"):
+        d("https://stats.bis.org/x")
+    assert len(cagri) == 1
+
+
+def test_kaynak_coktugunde_kosu_sinirli_istekle_biter(tmp_path):
+    """17 Aralık 2026 olayının yeniden üretimi: Dünya Bankası hiç yanıt vermiyor."""
+    import shutil
+
+    from veri import cli, kayit
+    shutil.copytree(kayit.KOK / "yayin", tmp_path, dirs_exist_ok=True)   # önceki veri yerinde
+    wb = [s.id for s in kayit.seriler() if s.kaynak == "world_bank"]
+    assert len(wb) >= 5
+    emsalli = sum(1 for s in kayit.seriler() if s.kaynak == "world_bank" and s.emsal)
+    cagri, bekleme = [], []
+
+    def getirici(url):
+        cagri.append(url)
+        raise ag.AgHatasi("5 denemede alınamadı (HTTP 502)")
+
+    assert cli._guncelle(wb, tmp_path, getirici, uyu=bekleme.append) == 1
+    # İlk turda eşik kadar, ikinci turda tek deneme: seri ve emsal sayısından bağımsız.
+    assert len(cagri) == 3 + 1, (len(cagri), len(wb), emsalli)
+    assert bekleme == [cli.IKINCI_TUR_BEKLEME]
+    r = json.loads((tmp_path / "api/v1/durum.json").read_text(encoding="utf-8"))["seriler"]
+    siniflar = {x["error_class"] for x in r if x["id"] in wb}
+    assert siniflar <= {"upstream_5xx", "circuit_open"} and "circuit_open" in siniflar
+
+
+def test_butce_azsa_ikinci_tur_atlanir(tmp_path):
+    import shutil
+
+    from veri import cli, kayit
+    shutil.copytree(kayit.KOK / "yayin", tmp_path, dirs_exist_ok=True)
+    saat = _Saat()
+
+    def getirici(url):
+        saat.t += 2300
+        raise ag.AgHatasi("5 denemede alınamadı (HTTP 502)")
+
+    bekleme = []
+    d = ag.Devre(getirici, butce=cli.CEKIM_BUTCESI, saat=saat)
+    assert cli._guncelle(["wb-ny-gdp-mktp-cd-tur"], tmp_path, None, uyu=bekleme.append, devre=d) == 1
+    assert bekleme == [] and d.kalan() < cli.IKINCI_TUR_BEKLEME + 120

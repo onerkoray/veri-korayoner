@@ -3,13 +3,17 @@
 - İzinli host listesi (SSRF önlemi): yalnız kayıttaki kaynakların hostları.
 - Zaman aşımı, yanıt boyutu sınırı, üstel geri çekilme + jitter,
   `Retry-After` uyumu, 429/5xx'te yeniden deneme, 4xx'te deneme yok.
+- Kesici (`Devre`): bir host art arda çökünce o koşuda ona istek atılmaz; koşunun toplam
+  çekim bütçesi dolunca yeni istek başlamaz. Böylece tek kaynak düşse de iş zaman aşımına uğramaz.
 - Kimlik bilgisi yok: bu sürümdeki kaynakların hiçbiri anahtar istemiyor.
 """
 
 from __future__ import annotations
 
 import random
+import re
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
@@ -79,6 +83,55 @@ def getir(url: str, *, istemci: httpx.Client | None = None, uyu=time.sleep) -> b
     finally:
         if kendi:
             ist.close()
+
+
+# 17 Aralık 2026: Dünya Bankası API'si 502/ReadTimeout verdi; her seri 5 deneme (150 sn'ye dek),
+# emsal ülkeleri tek tek yeniden denendi ve koşu 55 dakikalık iş sınırında iptal oldu, hiçbir veri
+# yazılmadı. Kesici bunu önler: host başına art arda ESIK geçici hatada devre açılır, o hosttaki
+# kalan istekler ağa çıkmadan düşer; diğer kaynaklar sürer. Başarılı yanıt sayacı sıfırlar.
+GECICI_HATA = re.compile(r"denemede alınamadı|ToplamSüreAşıldı")
+
+
+class Devre:
+    """Getiriciyi saran host başına kesici ve koşu bütçesi."""
+
+    def __init__(self, getirici: Callable[[str], bytes], *, esik: int = 3, butce: float = 40 * 60,
+                 saat: Callable[[], float] = time.monotonic) -> None:
+        self._getirici, self.esik, self._saat = getirici, esik, saat
+        self._bitis = saat() + butce
+        self._ardisik: dict[str, int] = {}
+        self.acik: dict[str, str] = {}          # host → devreyi açan son hata
+        self._deneme_hakki: set[str] = set()    # yarı açık: bir istek hakkı
+
+    def kalan(self) -> float:
+        return self._bitis - self._saat()
+
+    def yari_ac(self) -> None:
+        """İkinci tur öncesi: açık her host bir istekle yeniden sınanır; düşerse hemen kapanır."""
+        self._deneme_hakki = set(self.acik)
+
+    def __call__(self, url: str) -> bytes:
+        host = urlsplit(url).hostname or ""
+        if self.kalan() <= 0:
+            raise AgHatasi("koşu süre bütçesi doldu; istek atılmadı")
+        if host in self.acik:
+            if host not in self._deneme_hakki:
+                raise AgHatasi(f"devre açık: {host} art arda yanıt vermedi ({self.acik[host]}); istek atılmadı")
+            self._deneme_hakki.discard(host)
+        try:
+            veri = self._getirici(url)
+        except AgHatasi as e:
+            if GECICI_HATA.search(str(e)):
+                self._ardisik[host] = self._ardisik.get(host, 0) + 1
+                if host in self.acik or self._ardisik[host] >= self.esik:
+                    if host not in self.acik:
+                        print(f"kesici  {host}: art arda {self._ardisik[host]} hata, devre açıldı ({e})")
+                    self.acik[host] = str(e)
+            raise
+        self._ardisik[host] = 0
+        if self.acik.pop(host, None) is not None:
+            print(f"kesici  {host}: yanıt verdi, devre kapandı")
+        return veri
 
 
 def _retry_after(deger: str | None, simdi: datetime | None = None) -> float | None:

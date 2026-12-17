@@ -21,7 +21,7 @@ from functools import partial
 from pathlib import Path
 
 from . import canli, durum, gol, karsilastirma, manifest, panel
-from .ag import AgHatasi, getir, istemci_ac
+from .ag import AgHatasi, Devre, getir, istemci_ac
 from .baglayicilar import baglayici
 from .kayit import KOK, kaynaklar, seriler
 from .modeller import SeriDosyasi
@@ -38,13 +38,18 @@ def guncelle(secili: list[str] | None, cikti: Path = CIKTI) -> int:
 # İkinci tur: geçici sınıftaki hatalar (zaman aşımı, 5xx, 429, ağ) turun sonunda bir kez daha
 # denenir. Dünya Bankası 23 Kasım 2026'da GitHub koşucusundan 11 seride ReadTimeout/502 verdi;
 # aynı seriler dakikalar sonra yerelden yanıt verdi. Kalıcı hatalar (4xx, şema) yeniden denenmez.
-GECICI = frozenset({"connect_timeout", "read_timeout", "total_timeout", "rate_limited", "upstream_5xx", "transport"})
+# Kesici (ag.Devre) bir hostu art arda düşünce kapatır; ikinci turda o host bir istekle yeniden sınanır.
+# Bütçe dolduysa ikinci tur atlanır: katalog, durum ve commit adımları iş sınırına sığmalı.
+GECICI = frozenset({"connect_timeout", "read_timeout", "total_timeout", "rate_limited", "upstream_5xx", "transport",
+                    "circuit_open"})
 IKINCI_TUR_BEKLEME = 90.0
+CEKIM_BUTCESI = 40 * 60.0     # guncelle işinin sınırı 55 dk; ölçüm ve commit için pay kalır
 
 
-def _guncelle(secili, cikti, getirici, uyu=None):
+def _guncelle(secili, cikti, getirici, uyu=None, devre=None):
     import time
     uyu = uyu or time.sleep
+    getirici = devre or Devre(getirici, butce=CEKIM_BUTCESI)
     ks, ss = kaynaklar(), seriler()
     simdi = datetime.now(UTC)
     gun = simdi.date().isoformat()
@@ -65,7 +70,11 @@ def _guncelle(secili, cikti, getirici, uyu=None):
         _seri_isle(s, ks[s.kaynak], cikti, getirici, bag, simdi, gun, olaylar, sonuc)
         denemeler[s.id] = datetime.now(UTC)
     tekrar = [s for s in hedef if sonuc.get(s.id) and durum.hata_sinifi(sonuc[s.id]) in GECICI]
+    if tekrar and getirici.kalan() < IKINCI_TUR_BEKLEME + 120:
+        print(f"ikinci tur atlandı: {len(tekrar)} seri, çekim bütçesi bitmek üzere")
+        tekrar = []
     if tekrar:
+        getirici.yari_ac()
         print(f"ikinci tur: {len(tekrar)} seri {IKINCI_TUR_BEKLEME:.0f} sn sonra yeniden denenecek")
         uyu(IKINCI_TUR_BEKLEME)
         for s in tekrar:
