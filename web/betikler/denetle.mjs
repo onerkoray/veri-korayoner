@@ -3,7 +3,7 @@
 //  - "NaN", "undefined", "Infinity" yazılmış sayfa yok
 //  - her yayımlanmış seri için sayfa var; API izni olmayan serinin API dosyası yok
 //  - her sayfada tek <h1>, <title>, canonical
-//  - her Dataset düğümünde 50-5000 karakter description ve license var
+//  - her Dataset düğümünde name, 50-5000 karakter description, creator ve license var
 //    (Search Console 18 Kasım 2026: iç içe açıklamasız düğüm ve lisanssız panel)
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -17,11 +17,17 @@ function gez(d, out = []) {
   for (const a of readdirSync(d)) { const y = join(d, a); statSync(y).isDirectory() ? gez(y, out) : out.push(y); }
   return out;
 }
-/* @type'ı Dataset olan her düğüm, iç içe olanlar dahil (@id başvurusu düğüm sayılmaz). */
+// Google, DataCatalog.dataset içindeki yalın @id başvurularını da veri kümesi sayar.
+const anaSeriler = new Map();
+const detaySeriler = new Map();
 function veriKumeleri(x, out = []) {
   if (Array.isArray(x)) { for (const v of x) veriKumeleri(v, out); return out; }
   if (!x || typeof x !== "object") return out;
   const t = x["@type"];
+  if (t === "DataCatalog" && x.dataset != null) {
+    const liste = Array.isArray(x.dataset) ? x.dataset : [x.dataset];
+    if (liste.some((d) => d?.["@type"] !== "Dataset")) hatalar.push("DataCatalog içinde eksik Dataset tanımı");
+  }
   if (t === "Dataset" || (Array.isArray(t) && t.includes("Dataset"))) out.push(x);
   for (const v of Object.values(x)) veriKumeleri(v, out);
   return out;
@@ -33,6 +39,14 @@ for (const y of sayfalar) {
     if (/type="application\/ld\+json"/.test(m[1])) {
       let j; try { j = JSON.parse(m[2]); } catch { hatalar.push(ad + ": geçersiz JSON-LD"); continue; }
       for (const d of veriKumeleri(j)) {
+        if (!d.name?.trim()) hatalar.push(ad + ": Dataset name yok");
+        if (!d.creator?.name?.trim() && !d.creator?.["@id"]) hatalar.push(ad + ": Dataset creator yok");
+        const hedef = ad === "index.html" ? anaSeriler : /^gosterge[\\/]/.test(ad) ? detaySeriler : null;
+        if (hedef) {
+          const id = d["@id"];
+          if (!id || hedef.has(id)) hatalar.push(ad + ": eksik veya yinelenen Dataset kimliği " + id);
+          hedef.set(id, JSON.stringify([d.url, d.name, d.description, d.creator, d.license]));
+        }
         const n = (d.description || "").length;
         if (n < 50 || n > 5000) hatalar.push(ad + ": Dataset description " + n + " karakter (50-5000 olmalı)");
         if (!d.license) hatalar.push(ad + ": Dataset license yok");
@@ -91,6 +105,12 @@ for (const y of sayfalar) {
     if (!katalog.seriler.some((x) => x.id === gomec[1] && x.izin.indirme && x.izin.api)) hatalar.push(ad + ": gömülü grafik için dağıtım izni yok");
   } else if (noindex) hatalar.push(ad + ": noindex");
 }
+for (const seri of katalog.seriler) {
+  const id = `https://veri.korayoner.dev/gosterge/${seri.id}#veri`;
+  if (!anaSeriler.has(id) || anaSeriler.get(id) !== detaySeriler.get(id))
+    hatalar.push("Katalog ve gösterge sayfasında eksik veya farklı Dataset: " + seri.id);
+}
+if (anaSeriler.size !== katalog.seriler.length) hatalar.push("Katalog Dataset sayısı seri sayısıyla uyuşmuyor");
 const harita = existsSync(join(DIST, "sitemap.xml")) ? readFileSync(join(DIST, "sitemap.xml"), "utf8") : "";
 if (!harita) hatalar.push("sitemap.xml yok");
 for (const s of katalog.seriler) if (harita && !harita.includes(`/gosterge/${s.id}</loc>`)) hatalar.push("site haritasında yok: " + s.id);

@@ -10,6 +10,7 @@ import { seriler, degerTuru, kaynaklar, TEMA, TEMA_SIRA, deger, degisim, son, si
 import { donemAdi, tarihselKiyas } from "../lib/okuma.ts";
 import { reelPaket, isaretSuresi, emsalSatirlari } from "../lib/turetilmis";
 import { KISI } from "../lib/kimlik";
+import { seriOzeti } from "../lib/seri-ozeti";
 import { KATALOG } from "../lib/katalog-kimligi";
 
 const ss = seriler();
@@ -53,7 +54,7 @@ const jsonld = {
       description: "Uluslararası kurumların Türkiye serileri, emsal ülke karşılaştırması ve açık API.", inLanguage: "tr",
       author: { "@id": KISI["@id"] }, publisher: { "@id": KISI["@id"] } },
     { ...KATALOG, description: "Türkiye için ekonomik ve toplumsal göstergeler, veri kaynakları ve yeniden kullanım izinleri.",
-      dataset: ss.map((s) => ({ "@id": `https://veri.korayoner.dev/gosterge/${s.id}#veri` })) },
+      dataset: ss.map((s) => seriOzeti(s, new URL(`/gosterge/${s.id}`, Astro.site).href)) },
     KISI,
   ],
 };
