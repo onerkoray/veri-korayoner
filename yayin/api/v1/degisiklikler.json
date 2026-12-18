@@ -2,6 +2,37 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-18",
+   "seri": "wb-nv-ind-manf-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "16.8424801408013",
+   "yeni": "16.8689976692749"
+  },
+  {
+   "gun": "2026-12-18",
+   "seri": "wb-nv-ind-manf-zs-tur",
+   "tur": "yeni-donem",
+   "donem": "2025",
+   "yeni": "15.5822371236284"
+  },
+  {
+   "gun": "2026-12-18",
+   "seri": "wb-ny-gdp-mktp-cd-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "1597293229287",
+   "yeni": "1602859554620.12"
+  },
+  {
+   "gun": "2026-12-18",
+   "seri": "wb-ny-gdp-mktp-cd-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "1359123768774.12",
+   "yeni": "1361829001467.15"
+  },
+  {
    "gun": "2026-12-17",
    "seri": "eurostat-sanayi-uretimi-tr",
    "tur": "revizyon",

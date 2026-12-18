@@ -1,17 +1,17 @@
 {
- "release_id": "2c537263852f9370ee8d8df4e29f08150c0c4c29fcb38b4cef48bf38dcefc216",
+ "release_id": "1f48461d118a5374cd952ecc43e76fadd2628fe7b6ea7a6355a2397e5ac57ce7",
  "series_count": 69,
- "observation_count": 8081,
+ "observation_count": 8082,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 14588,
-   "sha256": "1daee811efd0b7d85340741afad0654db9cd4980455e3d586a2cdc8397299d1f"
+   "bytes": 15250,
+   "sha256": "5af6a6cc06820594b37d178aa0cdb1de27aa3cdd4b1798b5e24a6d412016250c"
   },
   {
    "path": "durum.json",
-   "bytes": 67021,
-   "sha256": "fe31d5a033567aced4d38b92af78ccfe78ea8b0193048e15b42cc74909639aaa"
+   "bytes": 71049,
+   "sha256": "6ea73a27ca6d16b86400cd649641af428057d2009342b7e5f9917a3e7d4a9767"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -175,8 +175,8 @@
   },
   {
    "path": "emsal/wb-nv-ind-manf-zs-tur.json",
-   "bytes": 36592,
-   "sha256": "ae874f6c174c019b1287bf5e4b5a5fc231318ad7fdbe5a26e381782457986de4"
+   "bytes": 36612,
+   "sha256": "f9360ab250f3e24542855d63dfbf150f3a07dae9c4a1d9b2c23fc422412500c4"
   },
   {
    "path": "emsal/wb-ny-gdp-defl-kd-zg-tur.json",
@@ -250,23 +250,23 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65438,
-   "sha256": "e262cdbd5c63e9495f9a92dc98a801ba1fb5cc4fafe2f4ffb339e67b5e314a51"
+   "bytes": 65385,
+   "sha256": "0662f574962ce0c63250804522f407a6526fe4143962b283c38675b1587fc962"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "6933c7c0b202d08cc89fcf8927bd50b7523932f945946d1862dc38bbd3fdf9e6"
+   "sha256": "ddd2c329d35869a20a2f8ae509a3dced46b4c7d024b9b728626b3292f607d075"
   },
   {
    "path": "karsilastirma.json",
-   "bytes": 335533,
-   "sha256": "d87bf105346d92d6dc187f3b14661eb2b036a8a41e2dd53820c01d8c61703624"
+   "bytes": 334595,
+   "sha256": "237fd670216f997994cbb211f8cce7a8fb9d8b85f3a1732cc1e094584eac98d5"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "2c2c9884684691c51012eb19e2846e1df56992f455720c0a222f76504aafa9aa"
+   "sha256": "53245ba80097e689357f2facf609f42db6425edd1a44fcdae28f8fed124b4223"
   },
   {
    "path": "panel/aylik.csv",
@@ -290,13 +290,13 @@
   },
   {
    "path": "panel/yillik.csv",
-   "bytes": 45357,
-   "sha256": "0252cd1d6b97a425c858e7f20ce1f17a0dd3abafeac89a5596fd5ba5ebbf913a"
+   "bytes": 45376,
+   "sha256": "83f6bde55fc20ded0442017c09d6f8f5776dd6eb9eed6a488226a073b22ee6fc"
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166266,
-   "sha256": "378f57a6afa6ef52891e810af9bd5654f1104b2b25ed7a399041150243e658f2"
+   "bytes": 166326,
+   "sha256": "e5001750be897c6f48d77f6b986bd2dcfc08e6637f9d1f69a0b1ccff7c7dd1f3"
   },
   {
    "path": "sema/seri.json",
@@ -406,22 +406,22 @@
   {
    "path": "seri/eurostat-issizlik-aylik-tr.csv",
    "bytes": 39328,
-   "sha256": "5a87e233d2ba3bc6bd793656237ac11752550ccc247e07b78617a1161b79d7fd"
+   "sha256": "46c123039a9b042546ee47cb5cb29cf28235ab124edcf0516730da27427b66c1"
   },
   {
    "path": "seri/eurostat-issizlik-aylik-tr.json",
    "bytes": 19020,
-   "sha256": "6fe3584144f71adc9b60dbf006ff4f5be5e03a793c5bd0885882b6d2cdffee7f"
+   "sha256": "10d8ba18dfc0f093d432f75d1822e166aba00ee4a8b96a1b7aa18a9be45a4a7c"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.csv",
    "bytes": 31828,
-   "sha256": "c8156a7a01d07c84966b6fb138329f15d9656ada72096f701657a07b69bfa6f1"
+   "sha256": "356af53e8db66afd7b3ca9fcd24bdf9b8f885c227c8329bdf56180b4a220655c"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.json",
    "bytes": 15181,
-   "sha256": "a22d9285a985d9bbc1cedc497adc8cce9a4f4f24284edcd95c705aca3f6cc3ce"
+   "sha256": "820686e13b35008213a6a72c8d26c476e49de735fb8a6a6e6b2c9197249921b4"
   },
   {
    "path": "seri/eurostat-sanayi-uretimi-tr.csv",
@@ -606,12 +606,12 @@
   {
    "path": "seri/wb-dt-dod-dect-gn-zs-tur.csv",
    "bytes": 7467,
-   "sha256": "a7e1dff0fcc10803f62c642c92561f0d0684ebcd3b94facaa8a833af9fd7938a"
+   "sha256": "5ece3e3047a02deadd9ae7cb80588be4fa3f2142901670cfcd4d8aa2c64d2ff0"
   },
   {
    "path": "seri/wb-dt-dod-dect-gn-zs-tur.json",
    "bytes": 6010,
-   "sha256": "ee123a136d4dafa4aeae2edb3b1bb84d393d38bafd6611b8d9c375d78f9c3d01"
+   "sha256": "1da7196941ecd21b9bf2aa6c7d51f7e7693fb6fba9adc81690538c6c202e742d"
   },
   {
    "path": "seri/wb-eg-elc-rnew-zs-tur.csv",
@@ -785,13 +785,13 @@
   },
   {
    "path": "seri/wb-nv-ind-manf-zs-tur.csv",
-   "bytes": 7453,
-   "sha256": "c5b2203f2c57106efa22fd9084741622c19b900111e7c26dff15ddd4d2290a89"
+   "bytes": 7567,
+   "sha256": "40ee1be2423abd43afab93bda4108bb21db9e10eb7166167f3bcc3a76c2a8a03"
   },
   {
    "path": "seri/wb-nv-ind-manf-zs-tur.json",
-   "bytes": 6189,
-   "sha256": "f27644b52247bedb1364962286c52377db9ba11a82c03c5108509af920c0a087"
+   "bytes": 6267,
+   "sha256": "02938201f7fc8f1146663505e53368a321fc31b7d7967140d01121b2623e3386"
   },
   {
    "path": "seri/wb-nv-srv-totl-zs-tur.csv",
@@ -815,13 +815,13 @@
   },
   {
    "path": "seri/wb-ny-gdp-mktp-cd-tur.csv",
-   "bytes": 7073,
-   "sha256": "13b2f0d602ad433e6aa8b63fb6f2caf45f2b8280935118fbe99c0140e7221751"
+   "bytes": 7076,
+   "sha256": "26dcc9ad51938738da3a2bb9682f090dc6dd6733c92d4e86f4e5aa69a88323be"
   },
   {
    "path": "seri/wb-ny-gdp-mktp-cd-tur.json",
-   "bytes": 6279,
-   "sha256": "efc2b82233c2e7a9a819cd787001ac3bc6c542004070b3e0202df3ec085956c3"
+   "bytes": 6282,
+   "sha256": "40196043d80c4849aeca054e42a1735c4ab596f199a4ccf39e7bcdef241dd083"
   },
   {
    "path": "seri/wb-ny-gdp-mktp-kd-zg-tur.csv",
@@ -985,10 +985,10 @@
   },
   {
    "path": "seriler.json",
-   "bytes": 62499,
-   "sha256": "fdb48d00c0a3e154756f135f66d603d7aa556b490137afc3136e050430dffcd4"
+   "bytes": 62502,
+   "sha256": "c202869398761bf27b0ca068bc1698793c4d0818f1399800aac6f8d1828fcc29"
   }
  ],
- "generated_at": "2026-12-17T13:15:34.176070+00:00",
- "build_id": "50058097370"
+ "generated_at": "2026-12-18T11:43:26.671832+00:00",
+ "build_id": "50285222483"
 }
