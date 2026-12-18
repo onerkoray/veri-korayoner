@@ -9,6 +9,7 @@ import { seriler, degerTuru, deger, degisim, son, dolu, tarih, birimAdi, siklikA
 import { oku, sirala, siraCumlesi, donemAdi, zaman, tarihselKiyas, yillikDegisimler, type YillikFark } from "../../lib/okuma.ts";
 import { KISI_REF } from "../../lib/kimlik";
 import { SECIM_AZAMI } from "../../lib/gezgin-cekirdek";
+import { seriOzeti } from "../../lib/seri-ozeti";
 import { KATALOG } from "../../lib/katalog-kimligi";
 import { ilgiliYazilar } from "../../lib/temalar";
 
@@ -67,22 +68,17 @@ const isoDonem = (p: string) => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(p) ? p : ne
 const tema = TEMA[s.tema] ?? s.tema;
 const temaYolu = `/tema/${s.tema}`;
 const yazilar = ilgiliYazilar(s.id);
-const model = degerTuru(s);
-const sonBilgi = sn ? `${donemAdi(sn.donem)}: ${deger(s, sn.deger)}${model ? ` (${model.toLocaleLowerCase("tr")})` : ""}. ` : "";
-const aciklama = `${s.baslik}. ${sonBilgi}${s.kaynak.kurum} kaynaklı ${siklikAdi(s.siklik).toLocaleLowerCase("tr")} seri. Grafik ve tablo${csv ? ", CSV" : ""}${api ? ", JSON" : ""}.`;
+const ozet = seriOzeti(s, kanonik);
+const aciklama = ozet.description;
 const kisaBaslik = `${s.baslik} — Türkiye`;
 const donemliBaslik = `${kisaBaslik} (${sn ? donemAdi(sn.donem) : ""})`;
 const baslik = `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik} | Türkiye Verisi`;
 const veriKumesi = {
-  "@type": "Dataset", "@id": `${kanonik}#veri`,
-  name: `${s.baslik} — Türkiye`, description: aciklama,
-  url: kanonik, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
+  ...ozet, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
   ...(sn && d[0] ? { temporalCoverage: `${isoDonem(d[0].donem)}/${isoDonem(sn.donem)}` } : {}),
   spatialCoverage: { "@type": "Country", name: "Türkiye" },
   variableMeasured: { "@type": "PropertyValue", name: s.baslik, unitText: birimAdi(s.birim) },
   keywords: [tema, "Türkiye", s.kaynak_kod],
-  ...(s.kaynak.lisans_kanit ? { license: s.kaynak.lisans_kanit } : {}),
-  creator: { "@type": "Organization", name: s.kaynak.kurum, url: s.kaynak.adres },
   isBasedOn: kaynakAdresi,
   publisher: KISI_REF, maintainer: KISI_REF, includedInDataCatalog: KATALOG,
   ...(s.kaynak_guncelleme ? { dateModified: s.kaynak_guncelleme } : {}),
