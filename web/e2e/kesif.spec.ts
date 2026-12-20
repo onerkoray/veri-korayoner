@@ -94,3 +94,17 @@ test("farklı temalardaki seçimler aramada korunur ve ortak sıklıkta açılı
   await expect(page).toHaveURL(new RegExp("gezgin#g="+a+","+b+"&s=yillik"));
   for (const id of [a,b]) await expect(page.locator(`input[name=g][value="${id}"]`)).toBeChecked();
 });
+
+test("laboratuvar bağlantısı çeyrek sınırlarını ve seçilen serileri taşır", async ({ page }) => {
+  await page.goto("/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr&s=ceyreklik&b=2023&p=2&e=2025&q=3&v=tablo");
+  const lab = page.locator("#g-lab");
+  await expect(lab).toBeVisible();
+  const url = new URL((await lab.getAttribute("href"))!);
+  expect(url.origin + url.pathname).toBe("https://korayoner.dev/araclar/");
+  const args = new URLSearchParams(url.hash.slice(1));
+  expect(args.get("donem")).toBe("2023-04_2025-09");
+  expect(args.get("g")).toBe("bis-tufe-yillik-tr,bis-politika-faizi-tr");
+  expect(args.get("v")).toBe("tablo");
+  await page.locator("#g-b").selectOption("2024");
+  await expect(lab).toHaveAttribute("href", /donem=2024-04_2025-09/);
+});
