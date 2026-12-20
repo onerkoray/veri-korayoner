@@ -154,6 +154,7 @@ const jsonld = {
         <button type="button" class="g-indir" id="g-indir">CSV indir</button>
         <button type="button" class="g-indir ikincil" id="g-json">JSON indir</button>
         <button type="button" class="g-indir ikincil" id="g-meta" title="Her sütunun kaynağı, lisansı ve türetilmiş olup olmadığı">Metaveri (JSON)</button>
+        <a id="g-lab" class="g-indir ikincil" href="https://korayoner.dev/araclar/" hidden>Ekonomik Analiz Laboratuvarı →</a>
         <button type="button" class="g-indir ikincil" id="g-bagla">Bağlantıyı kopyala</button>
       </div>
     </form>
@@ -297,6 +298,7 @@ const jsonld = {
   .g-dugme input:disabled + span { opacity: .4; }
   .g-not.g-olcek-not { margin: -.5rem 0 0; }
   .g-eylem { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; border-top: 1px solid var(--cizgi); padding-top: .85rem; }
+  #g-lab:not([hidden]) { display:flex; align-items:center; justify-content:center; grid-column:1/-1; grid-row:3; }
   .g-eylem .g-indir { padding-inline: .4rem; line-height: 1.35; }
   .g-indir, .g-eylem-d { font: 400 12px/1 var(--font); padding: 0 10px; min-height: 30px; background: var(--kabarik); color: var(--metin); border: 1px solid var(--cizgi); border-radius: 8px; cursor: pointer; }
   .g-indir.ikincil { border-color: var(--cizgi); }

@@ -132,6 +132,13 @@ function baslat(form: HTMLFormElement) {
     emsalSec.disabled = durum.v !== "grafik" || durum.o !== "deger";
     gorunumBaslik.textContent = GORUNUM_BASLIK[durum.v];
     const secim = durum.g.join(",");
+    const lab = document.querySelector<HTMLAnchorElement>("#g-lab")!;
+    const { b, e, p, q, s, d, v, o, m } = durum;
+    const ay = 12 / donemSayisi(s);
+    const tarih = (yil: number, n: number) => yil + "-" + String(n).padStart(2, "0");
+    const donem = tarih(b, (p - 1) * ay + 1) + "_" + tarih(e, q * ay);
+    lab.hash = new URLSearchParams({ donem, g: secim || "none", s, d, v, o, m: m ? "1" : "0" }).toString();
+    lab.hidden = false;
     if (secim !== yazilanSecim) {
       yazilanSecim = secim;
       seciliListe.replaceChildren(...durum.g.map((id, i) => {
