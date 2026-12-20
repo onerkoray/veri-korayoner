@@ -104,6 +104,12 @@ const jsonld = {
         <span id="p-sonuc" role="status"></span>
       </div>
     </div>
+    <div class="secili-seriler" hidden>
+      <span role="status"></span>
+      <a hidden>Grafikte karşılaştır →</a>
+      <button type="button" hidden>Temizle</button>
+      <div></div>
+    </div>
     <div class="tema-sekme" role="tablist" aria-label="Tema" hidden>
       {gruplar.map((g, i) => <button type="button" role="tab" id={`ts-${g.t}`} aria-controls={`tp-${g.t}`} aria-selected={String(i === 0)} tabindex={i === 0 ? 0 : -1}>{g.ad} <span>{g.liste.length}</span></button>)}
     </div>
@@ -124,7 +130,7 @@ const jsonld = {
               const donem = sn ? donemAdi(sn.donem) : "—";
               const kaynak = kisaKurum(s.kaynak.kurum);
               return (
-                <tr data-ara={`${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${kaynak} ${g.ad}`}>
+                <tr data-siklik={s.izin.indirme ? s.siklik : undefined} data-ara={`${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${kaynak} ${g.ad}`}>
                   <th scope="row">
                     <a href={`/gosterge/${s.id}`}>{s.baslik}</a>
                     {(tur || !s.izin.api) && <small>{[tur, !s.izin.api && "Yalnız gösterim"].filter(Boolean).join(" · ")}</small>}
@@ -161,7 +167,58 @@ const jsonld = {
     </div>
   </div>
   <script>
-    import { eslesir } from "../lib/gezgin-cekirdek";
+    import { eslesir, ortakSiklik, SECIM_AZAMI } from "../lib/gezgin-cekirdek";
+    const bar = document.querySelector<HTMLElement>(".secili-seriler")!;
+    const grafik = bar.querySelector("a")!, temizle = bar.querySelector("button")!;
+    const liste = bar.querySelector("div")!;
+    const secimler = new Set<HTMLInputElement>();
+    const kutular = Array.from(document.querySelectorAll<HTMLElement>(".tema tr[data-siklik]"), satir => {
+      const ad = satir.querySelector("a")!;
+      const kutu = document.createElement("input");
+      kutu.type = "checkbox";
+      kutu.value = ad.pathname.split("/").filter(Boolean).at(-1)!;
+      kutu.setAttribute("aria-label", ad.textContent + " karşılaştırmaya ekle");
+      kutu.addEventListener("change", () => {
+        if (kutu.checked) secimler.add(kutu);
+        else secimler.delete(kutu);
+        guncelle();
+      });
+      ad.before(kutu);
+      return kutu;
+    });
+    function guncelle() {
+      const secili = [...secimler], n = secili.length;
+      const siklik = ortakSiklik(secili.map(k => k.closest("tr")!.dataset.siklik!));
+      bar.querySelector("span")!.textContent = n
+        ? n + " / " + SECIM_AZAMI + " seçili · " + ({ aylik: "Aylık", ceyreklik: "Çeyreklik", yillik: "Yıllık" })[siklik]
+        : "Farklı konulardan en çok " + SECIM_AZAMI + " seri seçin.";
+      for (const k of kutular) k.disabled = !k.checked && n >= SECIM_AZAMI;
+      grafik.hidden = n < 2;
+      grafik.href = "/gezgin#g=" + secili.map(k => k.value).join(",") + "&s=" + siklik;
+      temizle.hidden = !n;
+      liste.replaceChildren(...secili.map(k => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const ad = k.nextElementSibling!.textContent;
+        btn.textContent = ad + " ×";
+        btn.setAttribute("aria-label", ad + " seçimini kaldır");
+        btn.onclick = () => { k.checked = false; secimler.delete(k); guncelle(); (liste.querySelector("button") ?? document.getElementById("panorama-ara"))?.focus(); };
+        return btn;
+      }));
+    }
+    temizle.onclick = () => {
+      for (const k of secimler) k.checked = false;
+      secimler.clear();
+      guncelle();
+      document.getElementById("panorama-ara")?.focus();
+    };
+    bar.hidden = false;
+    window.addEventListener("pageshow", () => {
+      secimler.clear();
+      for (const k of kutular) if (k.checked) secimler.add(k);
+      guncelle();
+    });
+    guncelle();
     // Tema sekmeleri: JS yoksa bütün temalar alt alta açık kalır.
     const sekme = document.querySelector<HTMLElement>(".tema-sekme")!;
     const dugmeler = [...sekme.querySelectorAll<HTMLButtonElement>("[role=tab]")];
@@ -258,6 +315,13 @@ const jsonld = {
   .tema-sekme button:focus-visible { outline-offset: -2px; }
   .tema-sekme button[aria-selected="true"] { color: var(--metin); border-bottom-color: var(--metin); }
   .katalog-panel { margin-inline: -16px; }
+  .secili-seriler:not([hidden]), .secili-seriler div:not(:empty) { display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px; }
+  .secili-seriler { font-size:13px; padding-block:10px; color:var(--soluk); }
+  .secili-seriler div { width:100%; }
+  .secili-seriler a { font-weight:600; }
+  .secili-seriler :global(button) { font:inherit; color:var(--metin); background:var(--ustunde); border:1px solid var(--cizgi); padding:5px 9px; border-radius:5px; cursor:pointer; text-align:left; }
+  .katalog-tablosu :global(input[type=checkbox]) { vertical-align:middle; width:21px; height:21px; margin:0 8px 0 0; cursor:pointer; }
+  .katalog-tablosu tr:has(:checked) { background:var(--ustunde); }
   .katalog-tablosu { table-layout: fixed; font-size: 13px; }
   .katalog-tablosu th, .katalog-tablosu td { padding: 7px 16px; vertical-align: middle; overflow-wrap: anywhere; }
   .katalog-tablosu tbody tr:hover, .katalog-tablosu tbody tr:focus-within { background: var(--ustunde); }

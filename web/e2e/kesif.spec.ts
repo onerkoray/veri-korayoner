@@ -79,3 +79,18 @@ test("İngilizce rehber, OpenAPI, hesaplar, kart ve gömülü grafik üretilir",
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://veri.korayoner.dev/gosterge/${seri}`);
   await expect(page.getByRole("link", { name: /Gösterge, tablo ve lisans/ })).toBeVisible();
 });
+
+test("farklı temalardaki seçimler aramada korunur ve ortak sıklıkta açılır", async ({page}) => {
+  await page.goto("/");
+  const sec = async (siklik:string) => {
+    const kutu = page.locator(`tr[data-siklik="${siklik}"] input`).first();
+    const id = await kutu.inputValue();
+    await page.locator("#panorama-ara").fill(id);
+    await kutu.check();
+    return id;
+  };
+  const a = await sec("aylik"), b = await sec("yillik");
+  await page.locator(".secili-seriler a").click();
+  await expect(page).toHaveURL(new RegExp("gezgin#g="+a+","+b+"&s=yillik"));
+  for (const id of [a,b]) await expect(page.locator(`input[name=g][value="${id}"]`)).toBeChecked();
+});
