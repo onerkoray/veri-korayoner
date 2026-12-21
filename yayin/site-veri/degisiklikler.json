@@ -2,6 +2,205 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-rsb-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "-0.235134381841593",
+   "yeni": "-0.252469173773099"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-rsb-gnfs-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "0.537640299510246",
+   "yeni": "0.521614590981119"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-nv-srv-totl-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "59.4243639680082",
+   "yeni": "59.1089913377672"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-nv-srv-totl-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "57.5212773580131",
+   "yeni": "57.4487579248527"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-sl-gdp-pcap-em-kd-tur",
+   "tur": "revizyon",
+   "adet": 29,
+   "ilk": "1994",
+   "son": "2025"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "2023",
+   "onceki": "105.684032912794",
+   "yeni": "105.684032912793"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1999",
+   "onceki": "12.85342716",
+   "yeni": "12.5735798266913"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1998",
+   "onceki": "5.633037995",
+   "yeni": "5.50115469071066"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1997",
+   "onceki": "2.627083259",
+   "yeni": "2.56122996645854"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1996",
+   "onceki": "1.337350088",
+   "yeni": "1.30157262335182"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1995",
+   "onceki": "0.737081845",
+   "yeni": "0.716318820326976"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1994",
+   "onceki": "0.29973978",
+   "yeni": "0.29113415307994"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1993",
+   "onceki": "0.146933448",
+   "yeni": "0.142691845123847"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1992",
+   "onceki": "0.109045788",
+   "yeni": "0.105871486586732"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1991",
+   "onceki": "0.086455146",
+   "yeni": "0.0838942199622322"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "revizyon",
+   "donem": "1990",
+   "onceki": "0.058554077",
+   "yeni": "0.0567859383813389"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-cel-sets-p2-tur",
+   "tur": "yeni-donem",
+   "donem": "2025",
+   "yeni": "113.692052998636"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-con-govt-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "13.8634290925197",
+   "yeni": "13.8610946931268"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-con-govt-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "14.4561600834409",
+   "yeni": "14.42363109629"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-fs-ast-prvt-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "45.7827602523781",
+   "yeni": "45.630551252232"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-fs-ast-prvt-gd-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "42.9671022144839",
+   "yeni": "42.8817493474867"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-it-net-user-zs-tur",
+   "tur": "revizyon",
+   "adet": 16,
+   "ilk": "1993",
+   "son": "2019"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-gb-xpd-rsdv-gd-zs-tur",
+   "tur": "revizyon",
+   "adet": 28,
+   "ilk": "1996",
+   "son": "2023"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-con-prvt-zs-tur",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "54.705088365197",
+   "yeni": "54.7131701283586"
+  },
+  {
+   "gun": "2026-12-21",
+   "seri": "wb-ne-con-prvt-zs-tur",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "54.275043662128",
+   "yeni": "54.3322635959113"
+  },
+  {
    "gun": "2026-12-18",
    "seri": "wb-nv-ind-manf-zs-tur",
    "tur": "revizyon",

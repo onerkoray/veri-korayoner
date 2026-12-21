@@ -22,9 +22,9 @@
  "kaynak_kod": "SP.URB.TOTL.IN.ZS",
  "kaynak_adi": "Urban population (% of total population)",
  "kaynak_not": "World Urbanization Prospects, United Nations (UN), uri: https://population.un.org/wup/, note: United Nations Population Division's World Urbanization Prospects, National definitions, publisher: UN Population Division",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

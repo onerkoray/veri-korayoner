@@ -1,17 +1,17 @@
 {
- "release_id": "1f48461d118a5374cd952ecc43e76fadd2628fe7b6ea7a6355a2397e5ac57ce7",
+ "release_id": "079c666d8ed3024b68b86064afec2b2ea95907dd4752aafdd9e1463f45b69316",
  "series_count": 69,
- "observation_count": 8082,
+ "observation_count": 8083,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 15250,
-   "sha256": "5af6a6cc06820594b37d178aa0cdb1de27aa3cdd4b1798b5e24a6d412016250c"
+   "bytes": 19439,
+   "sha256": "a9bc9144f81c9182f03896a6006c7ba21ccfe8a5cf35d10d141cceeea07c5124"
   },
   {
    "path": "durum.json",
-   "bytes": 71049,
-   "sha256": "6ea73a27ca6d16b86400cd649641af428057d2009342b7e5f9917a3e7d4a9767"
+   "bytes": 67021,
+   "sha256": "0a262b6aaee84aec3e23b895357368a2ca15a2209e34f5824733f0fda62c7997"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -90,8 +90,8 @@
   },
   {
    "path": "emsal/oecd-gsyh-buyume-yillik-tr.json",
-   "bytes": 75799,
-   "sha256": "188702186d45fc651e7ac5a822510df2d5cdcf9f706e267b56125b86cbfdc243"
+   "bytes": 75803,
+   "sha256": "0ec83a9bb79b3f66392476c35d08d725a54b0bff4e785a56f003bfb88bc260b0"
   },
   {
    "path": "emsal/oecd-is-guveni-tr.json",
@@ -135,8 +135,8 @@
   },
   {
    "path": "emsal/wb-gb-xpd-rsdv-gd-zs-tur.json",
-   "bytes": 29646,
-   "sha256": "f6cbcfa8ba351aa0b0158535852538c7053148f946df621277e1833be9ea0391"
+   "bytes": 29754,
+   "sha256": "96bdb6ac4f3ff1d65f818c78fbdaa33a727a775418425ffcd39a191348dad16e"
   },
   {
    "path": "emsal/wb-gc-dod-totl-gd-zs-tur.json",
@@ -150,13 +150,13 @@
   },
   {
    "path": "emsal/wb-it-net-user-zs-tur.json",
-   "bytes": 31855,
-   "sha256": "524b330ae80ca064e8dfd158a4959c37fe040b58266c1d9b71041357d6019867"
+   "bytes": 32289,
+   "sha256": "a7f92757af32a5b12a0787511e19110fad1973748e5075bbf369e6227f4b072c"
   },
   {
    "path": "emsal/wb-ne-con-prvt-zs-tur.json",
-   "bytes": 37388,
-   "sha256": "1c7bd4e717c14c127441f89415ccc832a4b0c5f051b4d512d050c5d1cb3c3df1"
+   "bytes": 37391,
+   "sha256": "912848ab0011d716cf0151c62ac5ac0ca8a8ea07cc6f5387aac86d5eda732cbe"
   },
   {
    "path": "emsal/wb-ne-exp-gnfs-zs-tur.json",
@@ -236,37 +236,37 @@
   {
    "path": "emsal/wb-sp-pop-dpnd-ol-tur.json",
    "bytes": 38308,
-   "sha256": "4b67233f4de40d2cbbca3c699a75e80149c96dd695e4448e609daa330b423c44"
+   "sha256": "f2a9ebdb01c7512d78b118d8e56a5830ef980e226dc41b7d1a3289089317790a"
   },
   {
    "path": "emsal/wb-sp-pop-dpnd-tur.json",
    "bytes": 38312,
-   "sha256": "c3d0d340ee7dc9c49fdbd3a43a4121bf86bbadb054fb60c753c7ce2317fc1d4a"
+   "sha256": "593c1b40f59edbac8a3f790b3e5176b3092a54e0882311ef7f55fac9eec88602"
   },
   {
    "path": "emsal/wb-sp-pop-grow-tur.json",
-   "bytes": 38424,
-   "sha256": "d4455cc7cc414d5e8beeba90c33c2bc28ec90477ca0d9f811a8a6c8a5934be1d"
+   "bytes": 38423,
+   "sha256": "7d446e912008a395e13f074a3315057e9feafef918103c06be61eab687b990bb"
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 65385,
-   "sha256": "0662f574962ce0c63250804522f407a6526fe4143962b283c38675b1587fc962"
+   "bytes": 65283,
+   "sha256": "88b01d155eaf0109f6ff2780b6dbb9e200628bbac7575571770b8f7d26e1e681"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "ddd2c329d35869a20a2f8ae509a3dced46b4c7d024b9b728626b3292f607d075"
+   "sha256": "2ba34cfb04955fd7a956973e16fb73626e512f7005f60cff5f21f1e543c31576"
   },
   {
    "path": "karsilastirma.json",
-   "bytes": 334595,
-   "sha256": "237fd670216f997994cbb211f8cce7a8fb9d8b85f3a1732cc1e094584eac98d5"
+   "bytes": 334718,
+   "sha256": "94caca4001c4193c2697f401e68ae6fc3cd8a46bc5c493320dda20acab9cef5e"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "53245ba80097e689357f2facf609f42db6425edd1a44fcdae28f8fed124b4223"
+   "sha256": "0937e4ed78085508c0d59fd3b416543ed642ebb167c18c9af15b5b37d1c528e9"
   },
   {
    "path": "panel/aylik.csv",
@@ -290,13 +290,13 @@
   },
   {
    "path": "panel/yillik.csv",
-   "bytes": 45376,
-   "sha256": "83f6bde55fc20ded0442017c09d6f8f5776dd6eb9eed6a488226a073b22ee6fc"
+   "bytes": 45466,
+   "sha256": "c7fbddef146e3785f09e955b87ba4b56a2d675a0998ad76c14efa95addf37e30"
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166326,
-   "sha256": "e5001750be897c6f48d77f6b986bd2dcfc08e6637f9d1f69a0b1ccff7c7dd1f3"
+   "bytes": 166528,
+   "sha256": "20f2114f559520714544dcb57c90ded49c57310d477232a24d66ea647308593b"
   },
   {
    "path": "sema/seri.json",
@@ -406,12 +406,12 @@
   {
    "path": "seri/eurostat-issizlik-aylik-tr.csv",
    "bytes": 39328,
-   "sha256": "46c123039a9b042546ee47cb5cb29cf28235ab124edcf0516730da27427b66c1"
+   "sha256": "4c86843af5a947c9c301a72760d344935bf10ead8fdfef9b37de92c357a330f0"
   },
   {
    "path": "seri/eurostat-issizlik-aylik-tr.json",
    "bytes": 19020,
-   "sha256": "10d8ba18dfc0f093d432f75d1822e166aba00ee4a8b96a1b7aa18a9be45a4a7c"
+   "sha256": "1edf7ed4118cea35f7f4e741e6076a8f82d2baae0043ce4adeb528f8c503df83"
   },
   {
    "path": "seri/eurostat-perakende-hacmi-tr.csv",
@@ -616,12 +616,12 @@
   {
    "path": "seri/wb-eg-elc-rnew-zs-tur.csv",
    "bytes": 6324,
-   "sha256": "4b604f6de3bba415beb8e984c25fcf49ea61739711b6e5595e5af1f1843d548a"
+   "sha256": "9523aa8f758650db6187be0971b451db6a53345023898ceb5bc9c3419662291d"
   },
   {
    "path": "seri/wb-eg-elc-rnew-zs-tur.json",
    "bytes": 5656,
-   "sha256": "d02faf70450b1f24e126ceca1b1aa9657f798683e1d5d954c93dc42e3014f0fc"
+   "sha256": "8356ba57411622d060aa2198d7751829a63ae29b9457b8931c12d200b65b60d3"
   },
   {
    "path": "seri/wb-fi-res-totl-cd-tur.csv",
@@ -665,23 +665,23 @@
   },
   {
    "path": "seri/wb-fs-ast-prvt-gd-zs-tur.csv",
-   "bytes": 7201,
-   "sha256": "8560245333116a32d267eb46e265b050a9e4dacf696d83f579cb5b938b76cf53"
+   "bytes": 7200,
+   "sha256": "f883e17198dce1c61a1b2532ec880d44aee36c850729130a712090f7433116ce"
   },
   {
    "path": "seri/wb-fs-ast-prvt-gd-zs-tur.json",
-   "bytes": 5706,
-   "sha256": "d6f571c68b614705e035f5309acd53dd992e9e5e7b8de477e5ddb16e7ba433d0"
+   "bytes": 5705,
+   "sha256": "80adf332f6fd4ad759d1b4f32718f8b469eb2ab8a70743f995f8362159539fb3"
   },
   {
    "path": "seri/wb-gb-xpd-rsdv-gd-zs-tur.csv",
-   "bytes": 6899,
-   "sha256": "e057ae1eabc1fc810b5d82e25352cec91547e48c20d3235b7da7e20fd3811db1"
+   "bytes": 6897,
+   "sha256": "7ce3ee730bd169d21ab92c7affdaaf7265642caae5c315b3a0fd600395c9cecd"
   },
   {
    "path": "seri/wb-gb-xpd-rsdv-gd-zs-tur.json",
-   "bytes": 5470,
-   "sha256": "7ad3c623d0700858f6c51ad9bc3b71d71a40af39f8f0f64a3aa228ed164b6ab7"
+   "bytes": 5468,
+   "sha256": "690078ca7fb1b7bc8f0c6725b2533385d82240c2e3dfec81256f32058ddf0e24"
   },
   {
    "path": "seri/wb-gc-dod-totl-gd-zs-tur.csv",
@@ -705,43 +705,43 @@
   },
   {
    "path": "seri/wb-it-cel-sets-p2-tur.csv",
-   "bytes": 6853,
-   "sha256": "cc8774f81ba72498c1bfd8d7bf7ab8a6b731ad1a492038b7e1ca785de686defd"
+   "bytes": 7023,
+   "sha256": "9b575b7a002b783c48ca27273e353933e9c373a1ac5522e5e7ec80c48452138e"
   },
   {
    "path": "seri/wb-it-cel-sets-p2-tur.json",
-   "bytes": 5695,
-   "sha256": "5d65f683a76d70b7b0cf75792d48b00c8ff0e58dae2af127876d7b0e074fff4a"
+   "bytes": 5831,
+   "sha256": "1a32c226ba4b072371d7ddf4472e11928261cf938f1ea81adee32a29155901f9"
   },
   {
    "path": "seri/wb-it-net-user-zs-tur.csv",
-   "bytes": 6485,
-   "sha256": "d8322b0450edb33d20971e52895b99a8803fa3b6e9030455dca1826afc1167fc"
+   "bytes": 6505,
+   "sha256": "87f2c371a5a6ada0bd3c988a07048de5f28bb1ec73f89be33e59cc434f071ae0"
   },
   {
    "path": "seri/wb-it-net-user-zs-tur.json",
-   "bytes": 5553,
-   "sha256": "af30762b921369281e8be5117a027857dc0e6a4d40e9ed31176c181df480b626"
+   "bytes": 5573,
+   "sha256": "53683949baa971596d030b7eed2a7de484ff77e59e3bdeacf0f4c23ad44f8616"
   },
   {
    "path": "seri/wb-ne-con-govt-zs-tur.csv",
-   "bytes": 7559,
-   "sha256": "0f3af57e3876699f7f514e16868c105403c9c385f96f8779745e23cb420b4d0a"
+   "bytes": 7557,
+   "sha256": "34c0405513542bcf93c8e62d432abcfac3cbea0b992896c67d953566185d322e"
   },
   {
    "path": "seri/wb-ne-con-govt-zs-tur.json",
-   "bytes": 6302,
-   "sha256": "19594ebcb757f43f86ea88ea3eca3f3328a282f3a3e935a221aef8385eaf2ca5"
+   "bytes": 6300,
+   "sha256": "1cdd40a83b7c02825bf28641af395c075e3a75a68b513905e4cfcba015d6db61"
   },
   {
    "path": "seri/wb-ne-con-prvt-zs-tur.csv",
-   "bytes": 7568,
-   "sha256": "bfe5d0a1b2200905e5c68b70c8cefd00ef8135f6119f4d910254784a60d2fef2"
+   "bytes": 7570,
+   "sha256": "5ca6e510f142d93a3623f6c24a7f507739b27d9b67f45f32c6b8340feeef429c"
   },
   {
    "path": "seri/wb-ne-con-prvt-zs-tur.json",
-   "bytes": 6364,
-   "sha256": "bcdc506951793f33d076bfed1de742fe3e406413f8dea5353e7ded19c65132cf"
+   "bytes": 6366,
+   "sha256": "a5fcac7eab763fa740b6d320b197a2d6b0d9751da9fc2d8f8bec7340e94f061f"
   },
   {
    "path": "seri/wb-ne-exp-gnfs-zs-tur.csv",
@@ -776,12 +776,12 @@
   {
    "path": "seri/wb-ne-rsb-gnfs-zs-tur.csv",
    "bytes": 7638,
-   "sha256": "9961b0e3059f873f2322d8a51e295e3551894ddb4c8d2779bf31ec30d73d679b"
+   "sha256": "a0f3d13b4802bdd4e038769cbb615f182a8cd0acbdc73b675ee417e7f3db6bb2"
   },
   {
    "path": "seri/wb-ne-rsb-gnfs-zs-tur.json",
    "bytes": 6424,
-   "sha256": "aed9478e702a9bf3740e11a9fd7a8560d92c76438ca8e901e63e2442c36a52b5"
+   "sha256": "d0844b02c10d5b797f76be43bc9defdaad1f6a0c831a28ca7155def893c2ce41"
   },
   {
    "path": "seri/wb-nv-ind-manf-zs-tur.csv",
@@ -796,12 +796,12 @@
   {
    "path": "seri/wb-nv-srv-totl-zs-tur.csv",
    "bytes": 7566,
-   "sha256": "f7afef9851d197f18eeed6ad5d0a0b3ef3d67988f6b62ae76004a7d559218dec"
+   "sha256": "f162bec56d4561f71db62239a542b567adf8f487062e6d0f7dde1555c74bf22b"
   },
   {
    "path": "seri/wb-nv-srv-totl-zs-tur.json",
    "bytes": 6258,
-   "sha256": "33c155f5e7bd04e34c65da3cbb5e5ea6901586cb7fe6950621f76cb424eb71ce"
+   "sha256": "599a06de19c2df89ea7f9fd2edf01d9612d15cb9a70bb78e8b91d98f71eff911"
   },
   {
    "path": "seri/wb-ny-gdp-defl-kd-zg-tur.csv",
@@ -866,12 +866,12 @@
   {
    "path": "seri/wb-sh-xpd-chex-gd-zs-tur.csv",
    "bytes": 6943,
-   "sha256": "0beb6010b6894b7649b3bfbd9803ad8ccf5f9fcdf53f78ad4ce26e9d5e5c56a8"
+   "sha256": "1bda83c5bf57779328eeecd250e230a5bde0539eef5e86a82e5375fab7d361b3"
   },
   {
    "path": "seri/wb-sh-xpd-chex-gd-zs-tur.json",
    "bytes": 5404,
-   "sha256": "2d607d544f7802d24e411c29e52f756c80052b49790a879d5e200c0ef3c1c2b5"
+   "sha256": "372acd3334b3282807236996d3114f22c538392e1e501725b3788f2db2756184"
   },
   {
    "path": "seri/wb-si-pov-gini-tur.csv",
@@ -885,13 +885,13 @@
   },
   {
    "path": "seri/wb-sl-gdp-pcap-em-kd-tur.csv",
-   "bytes": 7600,
-   "sha256": "736413f39704ab17793fe0124cc756159a6d37c1c0f0763259f18d25504066f8"
+   "bytes": 7599,
+   "sha256": "01fbdd1bef081572880b4d28f68b7bf9dec1026dee3a3857badfedad01f7243d"
   },
   {
    "path": "seri/wb-sl-gdp-pcap-em-kd-tur.json",
-   "bytes": 6221,
-   "sha256": "4b4e6659a700d8a0dbf271cff409ae8b2e6ab6f3e21e9fe88c7054d420ee07cf"
+   "bytes": 6220,
+   "sha256": "e11fd3bd32b0b14d4a249ced9630c0d4b1c17610f43fc7718f710371936fe06a"
   },
   {
    "path": "seri/wb-sl-uem-totl-zs-tur.csv",
@@ -916,52 +916,52 @@
   {
    "path": "seri/wb-sp-dyn-tfrt-in-tur.csv",
    "bytes": 6394,
-   "sha256": "fc27d89871b188db57d5326dfc69c7e6aa87702e7fabcd8973aafb398bcd3350"
+   "sha256": "1a427cc8a39d35190c1d0c1b76b98c281a0b753fce759efe6bd3cf86d0ca3898"
   },
   {
    "path": "seri/wb-sp-dyn-tfrt-in-tur.json",
    "bytes": 5555,
-   "sha256": "17cd39a1d3da958f92821a06407ef870c495da2a3125c83fd64569104ac6c56f"
+   "sha256": "82a1f1346b20f295721305c9c9574ed1e7451dc3ca97d07ce450d095d9d04f3d"
   },
   {
    "path": "seri/wb-sp-pop-1564-to-zs-tur.csv",
    "bytes": 7632,
-   "sha256": "38aecbcd081573c4ff5f7172d01542a6c17c725f4ed5739e0d227436c60ae517"
+   "sha256": "f8c7a969cc4168da7fdc8c3132de2f2a74e2f6129a3390e34abffbefde47103b"
   },
   {
    "path": "seri/wb-sp-pop-1564-to-zs-tur.json",
    "bytes": 6223,
-   "sha256": "f07954f0f85a482131a615cb099c1e774b737fa83e546fef20e92dbd76fd294d"
+   "sha256": "b82403722f597e92565e6335103b6c9600fcfb4d261dc62180c30cc9d052ab90"
   },
   {
    "path": "seri/wb-sp-pop-dpnd-ol-tur.csv",
    "bytes": 7236,
-   "sha256": "c9f627aab783ba614772aa528a3d706cdb0b8f57947fb0a7c24e5ae5bf43b030"
+   "sha256": "78e9c6828d58071e315cdbf711e5b0152b4fc4764b1e5b43ed9d586ac7939caa"
   },
   {
    "path": "seri/wb-sp-pop-dpnd-ol-tur.json",
    "bytes": 6259,
-   "sha256": "5437d289a17f8815073f295d11f6642281024d1ef4dc79ba7615f4ab886b5632"
+   "sha256": "e6433845045cbdcd0f592f35f211cc867a50799a6056517eb6e9d2093060b436"
   },
   {
    "path": "seri/wb-sp-pop-dpnd-tur.csv",
    "bytes": 6839,
-   "sha256": "967348e43140c9f6a3796f1efe345850ed4017b9f51cedca87a45f16d4892dfc"
+   "sha256": "88fcf34dfdc066fefa129758506b9401d18df4ee45abc7994c87635ed168cf7f"
   },
   {
    "path": "seri/wb-sp-pop-dpnd-tur.json",
    "bytes": 6259,
-   "sha256": "4a3b264e3fcf42f98e416289da56a4539787728e1ddf9b6ac4a1ac4545618d3b"
+   "sha256": "f32c161c968739f2d03ed30d62f0c628c05649b56a2a793223a1c9ef0d5484c6"
   },
   {
    "path": "seri/wb-sp-pop-grow-tur.csv",
    "bytes": 6825,
-   "sha256": "a94c24e22f0f9019480f1a2e8c3ef547f2c46f848ac2ff234633ad5fd0dd6e0d"
+   "sha256": "791e89db4ab8d7155b290f2e9a602c12c4adf54c0afedeea925073f8ecec15ce"
   },
   {
    "path": "seri/wb-sp-pop-grow-tur.json",
    "bytes": 6566,
-   "sha256": "df9c9ec9eeccfa7cd88810e8adf70776a9663a59a036a1d22157f336c74db746"
+   "sha256": "cddba4102c60f4845eb34ed4fcb72a7cb47bd13beffe641d15e55208a66f0ebe"
   },
   {
    "path": "seri/wb-sp-pop-totl-tur.csv",
@@ -976,19 +976,19 @@
   {
    "path": "seri/wb-sp-urb-totl-in-zs-tur.csv",
    "bytes": 7633,
-   "sha256": "74ee07077ac7eab3224a420cb21dbbae11251fa0d087e05621b307b924026250"
+   "sha256": "cd3e40f235e1d2902989c705d5d6ef9a2a8391a84c1d1087ee316a51b992b0e4"
   },
   {
    "path": "seri/wb-sp-urb-totl-in-zs-tur.json",
    "bytes": 6335,
-   "sha256": "49efa7bb64f5161b9764cdb49dd58f0762ff7bebda54e093d8b1b5f93752ff8a"
+   "sha256": "7de02a3081d3fcbd639b1600be0f171638407bf0b0a4154892139ed99894fa9a"
   },
   {
    "path": "seriler.json",
    "bytes": 62502,
-   "sha256": "c202869398761bf27b0ca068bc1698793c4d0818f1399800aac6f8d1828fcc29"
+   "sha256": "d25afb5183817129b04930c5cfb9ec71bbccda616aff11056d40fd211d8468cb"
   }
  ],
- "generated_at": "2026-12-18T11:43:26.671832+00:00",
- "build_id": "50285222483"
+ "generated_at": "2026-12-21T05:00:39.709264+00:00",
+ "build_id": "50731505727"
 }

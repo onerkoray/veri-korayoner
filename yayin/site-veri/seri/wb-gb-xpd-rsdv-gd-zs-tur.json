@@ -22,9 +22,9 @@
  "kaynak_kod": "GB.XPD.RSDV.GD.ZS",
  "kaynak_adi": "Research and development expenditure (% of GDP)",
  "kaynak_not": "Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization (UNESCO), uri: https://databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics (UIS), date accessed: 2025-03-26, date published: 2025-02",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -213,142 +213,142 @@
   },
   {
    "donem": "1996",
-   "deger": "0.45159",
+   "deger": "0.32731",
    "durum": null
   },
   {
    "donem": "1997",
-   "deger": "0.49168",
+   "deger": "0.35388",
    "durum": null
   },
   {
    "donem": "1998",
-   "deger": "0.36198",
+   "deger": "0.36185",
    "durum": null
   },
   {
    "donem": "1999",
-   "deger": "0.45557",
+   "deger": "0.45507",
    "durum": null
   },
   {
    "donem": "2000",
-   "deger": "0.46558",
+   "deger": "0.46481",
    "durum": null
   },
   {
    "donem": "2001",
-   "deger": "0.52247",
+   "deger": "0.52133",
    "durum": null
   },
   {
    "donem": "2002",
-   "deger": "0.50904",
+   "deger": "0.50792",
    "durum": null
   },
   {
    "donem": "2003",
-   "deger": "0.46532",
+   "deger": "0.46414",
    "durum": null
   },
   {
    "donem": "2004",
-   "deger": "0.49713",
+   "deger": "0.49556",
    "durum": null
   },
   {
    "donem": "2005",
-   "deger": "0.56381",
+   "deger": "0.56159",
    "durum": null
   },
   {
    "donem": "2006",
-   "deger": "0.55292",
+   "deger": "0.55036",
    "durum": null
   },
   {
    "donem": "2007",
-   "deger": "0.68616",
+   "deger": "0.68225",
    "durum": null
   },
   {
    "donem": "2008",
-   "deger": "0.68741",
+   "deger": "0.68301",
    "durum": null
   },
   {
    "donem": "2009",
-   "deger": "0.80363",
+   "deger": "0.79796",
    "durum": null
   },
   {
    "donem": "2010",
-   "deger": "0.79369",
+   "deger": "0.78803",
    "durum": null
   },
   {
    "donem": "2011",
-   "deger": "0.79393",
+   "deger": "0.78885",
    "durum": null
   },
   {
    "donem": "2012",
-   "deger": "0.82595",
+   "deger": "0.8215",
    "durum": null
   },
   {
    "donem": "2013",
-   "deger": "0.81206",
+   "deger": "0.80837",
    "durum": null
   },
   {
    "donem": "2014",
-   "deger": "0.8564",
+   "deger": "0.8533",
    "durum": null
   },
   {
    "donem": "2015",
-   "deger": "0.96732",
+   "deger": "0.96604",
    "durum": null
   },
   {
    "donem": "2016",
-   "deger": "1.11979",
+   "deger": "1.11833",
    "durum": null
   },
   {
    "donem": "2017",
-   "deger": "1.17632",
+   "deger": "1.16967",
    "durum": null
   },
   {
    "donem": "2018",
-   "deger": "1.27093",
+   "deger": "1.2558",
    "durum": null
   },
   {
    "donem": "2019",
-   "deger": "1.3196",
+   "deger": "1.29434",
    "durum": null
   },
   {
    "donem": "2020",
-   "deger": "1.36748",
+   "deger": "1.34271",
    "durum": null
   },
   {
    "donem": "2021",
-   "deger": "1.40209",
+   "deger": "1.36859",
    "durum": null
   },
   {
    "donem": "2022",
-   "deger": "1.32342",
+   "deger": "1.2963",
    "durum": null
   },
   {
    "donem": "2023",
-   "deger": "1.42224",
+   "deger": "1.39358",
    "durum": null
   }
  ]

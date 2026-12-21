@@ -22,9 +22,9 @@
  "kaynak_kod": "NE.CON.PRVT.ZS",
  "kaynak_adi": "Households and NPISHs final consumption expenditure (% of GDP)",
  "kaynak_not": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -353,12 +353,12 @@
   },
   {
    "donem": "2024",
-   "deger": "54.275043662128",
+   "deger": "54.3322635959113",
    "durum": null
   },
   {
    "donem": "2025",
-   "deger": "54.705088365197",
+   "deger": "54.7131701283586",
    "durum": null
   }
  ]

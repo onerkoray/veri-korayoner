@@ -22,9 +22,9 @@
  "kaynak_kod": "FS.AST.PRVT.GD.ZS",
  "kaynak_adi": "Domestic credit to private sector (% of GDP)",
  "kaynak_not": "International Financial Statistics database, International Monetary Fund (IMF);\nWorld Development Indicators Database, World Bank (WB);\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -353,12 +353,12 @@
   },
   {
    "donem": "2024",
-   "deger": "42.9671022144839",
+   "deger": "42.8817493474867",
    "durum": null
   },
   {
    "donem": "2025",
-   "deger": "45.7827602523781",
+   "deger": "45.630551252232",
    "durum": null
   }
  ]

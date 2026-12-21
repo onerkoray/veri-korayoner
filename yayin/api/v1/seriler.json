@@ -1,6 +1,6 @@
 {
  "surum": 1,
- "uretildi": "2026-12-18T11:24:54.761571Z",
+ "uretildi": "2026-12-21T04:56:39.759648Z",
  "seriler": [
   {
    "id": "wb-ny-gdp-mktp-cd-tur",
@@ -493,8 +493,8 @@
     "deger": "8.4",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-12-17",
-   "cekildi": "2026-12-18T11:24:54.761571Z",
+   "kaynak_guncelleme": "2026-12-18",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1210,11 +1210,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "54.705088365197",
+    "deger": "54.7131701283586",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1243,8 +1243,8 @@
     "deger": "4.27524424",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1270,11 +1270,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2023",
-    "deger": "1.42224",
+    "deger": "1.39358",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1361,8 +1361,8 @@
     "deger": "89.77024003",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1390,8 +1390,8 @@
     "deger": "46.1856736686322",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1420,8 +1420,8 @@
     "deger": "15.4532004859751",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1450,8 +1450,8 @@
     "deger": "68.4061556592084",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1480,8 +1480,8 @@
     "deger": "1.48",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1510,8 +1510,8 @@
     "deger": "0.419954927193433",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1776,11 +1776,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "45.7827602523781",
+    "deger": "45.630551252232",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1802,11 +1802,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "13.8634290925197",
+    "deger": "13.8610946931268",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1831,8 +1831,8 @@
     "deger": "89.494060002186",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1853,12 +1853,12 @@
    "birim": "abonelik",
    "kaynak": "world_bank",
    "son": {
-    "donem": "2024",
-    "deger": "107.826875714392",
+    "donem": "2025",
+    "deger": "113.692052998636",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1883,8 +1883,8 @@
     "deger": "35.4189464124067",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1906,11 +1906,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "94941.9657873127",
+    "deger": "95199.9438941825",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1932,11 +1932,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "59.4243639680082",
+    "deger": "59.1089913377672",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,
@@ -1958,11 +1958,11 @@
    "kaynak": "world_bank",
    "son": {
     "donem": "2025",
-    "deger": "-0.235134381841593",
+    "deger": "-0.252469173773099",
     "durum": null
    },
-   "kaynak_guncelleme": "2026-11-11",
-   "cekildi": "2026-11-30T17:00:11.836746Z",
+   "kaynak_guncelleme": "2026-12-16",
+   "cekildi": "2026-12-21T04:56:39.759648Z",
    "izin": {
     "gosterim": true,
     "indirme": true,

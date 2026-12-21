@@ -22,9 +22,9 @@
  "kaynak_kod": "IT.NET.USER.ZS",
  "kaynak_adi": "Individuals using the Internet (% of population)",
  "kaynak_not": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU), uri: https://datahub.itu.int/",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -198,47 +198,47 @@
   },
   {
    "donem": "1993",
-   "deger": "0.00846",
+   "deger": "0.0084577316",
    "durum": null
   },
   {
    "donem": "1994",
-   "deger": "0.0499",
+   "deger": "0.0498691815",
    "durum": null
   },
   {
    "donem": "1995",
-   "deger": "0.0817",
+   "deger": "0.0816912053",
    "durum": null
   },
   {
    "donem": "1996",
-   "deger": "0.193",
+   "deger": "0.1927249356",
    "durum": null
   },
   {
    "donem": "1997",
-   "deger": "0.474",
+   "deger": "0.4736954321",
    "durum": null
   },
   {
    "donem": "1998",
-   "deger": "0.699",
+   "deger": "0.6988051286",
    "durum": null
   },
   {
    "donem": "1999",
-   "deger": "2.29",
+   "deger": "2.2921176854",
    "durum": null
   },
   {
    "donem": "2000",
-   "deger": "3.761685035075",
+   "deger": "3.7616850351",
    "durum": null
   },
   {
    "donem": "2001",
-   "deger": "5.18948146078506",
+   "deger": "5.1894814608",
    "durum": null
   },
   {
@@ -288,7 +288,7 @@
   },
   {
    "donem": "2011",
-   "deger": "43.065710430925",
+   "deger": "43.0657104309",
    "durum": null
   },
   {
@@ -303,32 +303,32 @@
   },
   {
    "donem": "2014",
-   "deger": "51.0373665521645",
+   "deger": "51.0373665522",
    "durum": null
   },
   {
    "donem": "2015",
-   "deger": "53.7449791423583",
+   "deger": "53.7449791424",
    "durum": null
   },
   {
    "donem": "2016",
-   "deger": "58.3477340145685",
+   "deger": "58.3477340146",
    "durum": null
   },
   {
    "donem": "2017",
-   "deger": "64.6846176835371",
+   "deger": "64.6846176835",
    "durum": null
   },
   {
    "donem": "2018",
-   "deger": "71.0427608433809",
+   "deger": "71.0427608434",
    "durum": null
   },
   {
    "donem": "2019",
-   "deger": "73.9767022871511",
+   "deger": "73.9767022872",
    "durum": null
   },
   {

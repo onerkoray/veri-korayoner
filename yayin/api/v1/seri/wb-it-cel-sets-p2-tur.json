@@ -22,9 +22,9 @@
  "kaynak_kod": "IT.CEL.SETS.P2",
  "kaynak_adi": "Mobile cellular subscriptions (per 100 people)",
  "kaynak_not": "World Telecommunication/ICT Indicators Database, International Telecommunication Union (ITU)",
- "kaynak_guncelleme": "2026-11-11",
+ "kaynak_guncelleme": "2026-12-16",
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-21T04:56:39.759648Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -183,52 +183,52 @@
   },
   {
    "donem": "1990",
-   "deger": "0.058554077",
+   "deger": "0.0567859383813389",
    "durum": null
   },
   {
    "donem": "1991",
-   "deger": "0.086455146",
+   "deger": "0.0838942199622322",
    "durum": null
   },
   {
    "donem": "1992",
-   "deger": "0.109045788",
+   "deger": "0.105871486586732",
    "durum": null
   },
   {
    "donem": "1993",
-   "deger": "0.146933448",
+   "deger": "0.142691845123847",
    "durum": null
   },
   {
    "donem": "1994",
-   "deger": "0.29973978",
+   "deger": "0.29113415307994",
    "durum": null
   },
   {
    "donem": "1995",
-   "deger": "0.737081845",
+   "deger": "0.716318820326976",
    "durum": null
   },
   {
    "donem": "1996",
-   "deger": "1.337350088",
+   "deger": "1.30157262335182",
    "durum": null
   },
   {
    "donem": "1997",
-   "deger": "2.627083259",
+   "deger": "2.56122996645854",
    "durum": null
   },
   {
    "donem": "1998",
-   "deger": "5.633037995",
+   "deger": "5.50115469071066",
    "durum": null
   },
   {
    "donem": "1999",
-   "deger": "12.85342716",
+   "deger": "12.5735798266913",
    "durum": null
   },
   {
@@ -348,12 +348,17 @@
   },
   {
    "donem": "2023",
-   "deger": "105.684032912794",
+   "deger": "105.684032912793",
    "durum": null
   },
   {
    "donem": "2024",
    "deger": "107.826875714392",
+   "durum": null
+  },
+  {
+   "donem": "2025",
+   "deger": "113.692052998636",
    "durum": null
   }
  ]
