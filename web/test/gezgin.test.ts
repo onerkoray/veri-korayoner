@@ -45,6 +45,9 @@ test("arama Türkçe harf ve büyük/küçük duyarsız", () => {
   assert.ok(eslesir("Kadınların işgücüne katılım oranı", "KADIN katılım"));
   assert.ok(eslesir("Gini katsayısı", ""));
   assert.ok(eslesir("Kişi başına gelir, sabit PPP", "SAGP gelir"));
+  assert.ok(eslesir("Türkiye Nüfus artış hızı", "population growth"));
+  assert.ok(eslesir("Türkiye Nüfus", "türkiye nüfusu"));
+  assert.ok(eslesir("Kayıt dışı istihdam oranı", "kayitdisi istihdam"));
   assert.ok(!eslesir("Nüfus", "faiz"));
 });
 

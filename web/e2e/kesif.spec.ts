@@ -108,3 +108,20 @@ test("laboratuvar bağlantısı çeyrek sınırlarını ve seçilen serileri ta�
   await page.locator("#g-b").selectOption("2024");
   await expect(lab).toHaveAttribute("href", /donem=2024-04_2025-09/);
 });
+
+test("yıl araması gözlem satırına gider ve yıl seçimi gerçek değeri gösterir", async ({ page }) => {
+  await page.goto("/");
+  const ara = page.locator("#panorama-ara");
+  const bag = page.locator('tr[data-yillar] th a[href*="/gosterge/wb-sp-pop-totl-tur"]');
+  await ara.fill("1977 türkiye nüfusu");
+  await expect(bag).toHaveAttribute("href", /#yil-1977$/);
+  await ara.fill("");
+  await expect(bag).toHaveAttribute("href", /-tur$/);
+  await ara.fill("population 1977");
+  await bag.click();
+  await expect(page.locator("#gozlem-yili")).toHaveValue("1977");
+  await expect(page.locator(".yil-secimi output")).toContainText("42.773.298 kişi");
+  await page.locator("#gozlem-yili").selectOption("2000");
+  await page.locator(".yil-secimi a").click();
+  await expect(page.locator("#yil-2000")).toBeInViewport();
+});
