@@ -17,6 +17,8 @@ const BAGLAM: Record<string, string> = {
 
 const ANA = "https://korayoner.dev";
 const ILGILI: Record<string, [string, string][]> = {
+  "ilo-kayitdisi-istihdam-tr": [["/makaleler/kayit-disi-istihdam-orani/", "Kayıt dışı istihdamda kadın ve erkek oranları nasıl değişti?"]],
+  "ilo-isgucune-katilim-tr": [["/makaleler/kayit-disi-istihdam-orani/", "İstihdamda kayıt dışılık nasıl ölçülür?"]],
   "bis-tufe-yillik-tr": [["/enflasyon-hesaplama/", "Enflasyon hesaplama"], ["/makaleler/enflasyon-duserken-fiyatlar-neden-dusmuyor/", "Enflasyon düşerken fiyatlar neden düşmüyor?"]],
   "bis-politika-faizi-tr": [["/makaleler/mevduat-faizi-enflasyon-reel-getiri/", "Mevduat faizi ve enflasyon: reel getiri"]],
   "wb-ny-gds-totl-zs-tur": [["/makaleler/tasarruf-kimde-finansman-kimde/", "Tasarruf kimde, finansman ihtiyacı kimde?"]],

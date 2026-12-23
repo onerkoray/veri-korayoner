@@ -1,0 +1,44 @@
+<section aria-labelledby="katilim-nasil">
+  <h2 id="katilim-nasil">İşgücüne katılım oranı nasıl hesaplanır?</h2>
+  <p>Çalışanlarla işsizleri toplayın. Bu toplamı aynı kapsamdaki 15 yaş ve üzeri nüfusa bölüp 100 ile çarpın. İş aramayan ve işsiz tanımına girmeyen kişiler işgücünün dışında kalır.</p>
+  <p>Örneğin 1.000 kişilik bir grupta 480 çalışan ve 50 işsiz varsa işgücü 530 kişi, katılım oranı %53 olur. Aynı grubun istihdam oranı %48’dir.</p>
+  <div id="katilim-dene" hidden>
+    <div class="alanlar">
+      <label>15 yaş ve üzeri nüfus<input type="number" min="1" step="1" value="1000" inputmode="numeric" id="nufus" /></label>
+      <label>Çalışan sayısı<input type="number" min="0" step="1" value="480" inputmode="numeric" id="calisan" /></label>
+      <label>İşsiz sayısı<input type="number" min="0" step="1" value="50" inputmode="numeric" id="issiz" /></label>
+    </div>
+    <output for="nufus calisan issiz" aria-live="polite" class="sayi"></output>
+    <p class="kucuk">Örnek değerleri değiştirerek deneyin. Hesap tarayıcınızda yapılır, yukarıdaki ILO serisi değişmez.</p>
+  </div>
+  <p><a href="https://veriportali.tuik.gov.tr/Bulten/Index?dil=1&amp;p=Isgucu-Istatistikleri-2025-57996">TÜİK’in işgücü tanımları</a> · <a href="/gosterge/ilo-kayitdisi-istihdam-tr">Kayıt dışı istihdam oranı</a></p>
+</section>
+<script>
+  const kutu = document.querySelector<HTMLElement>("#katilim-dene");
+  if (kutu) {
+    const sayi = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
+    const sonuc = kutu.querySelector("output")!;
+    function hesapla() {
+      const [nufus, calisan, issiz] = Array.from(kutu!.querySelectorAll("input"), x => x.valueAsNumber);
+      const toplam = calisan + issiz;
+      if (![nufus, calisan, issiz].every(Number.isSafeInteger) || calisan < 0 || issiz < 0 || nufus < 1)
+        sonuc.value = "Pozitif bir nüfus ve sıfır veya daha büyük tam kişi sayıları girin.";
+      else if (toplam > nufus)
+        sonuc.value = "Çalışan ve işsiz toplamı nüfusu aşamaz.";
+      else
+        sonuc.value = `İşgücü ${sayi.format(toplam)} kişi · Katılım %${sayi.format(toplam / nufus * 100)} · İstihdam %${sayi.format(calisan / nufus * 100)}`;
+    }
+    kutu.addEventListener("input", hesapla);
+    hesapla();
+    kutu.hidden = false;
+  }
+</script>
+<style>
+  section { display: grid; gap: .6rem; max-width: 72ch; margin-block: 1.5rem; font-size: .9rem; }
+  h2 { margin: 0; font-size: 1rem; }
+  p { margin: 0; }
+  .alanlar { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  label { display: grid; gap: .4rem; font-size: 13px; }
+  input { width: 100%; box-sizing: border-box; min-width: 0; min-height: 42px; padding: .55rem; border: 1px solid var(--cizgi); border-radius: 6px; color: var(--metin); background: var(--yuzey); font-size: 16px; }
+  output { display: block; margin-block: .8rem .3rem; font-weight: 600; }
+</style>
