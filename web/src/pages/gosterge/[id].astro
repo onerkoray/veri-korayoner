@@ -76,7 +76,7 @@ const baslik = `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik}
 const veriKumesi = {
   ...ozet, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
   ...(sn && d[0] ? { temporalCoverage: `${isoDonem(d[0].donem)}/${isoDonem(sn.donem)}` } : {}),
-  spatialCoverage: { "@type": "Country", name: "Türkiye" },
+  spatialCoverage: { "@type": "Place", name: "Türkiye" },
   variableMeasured: { "@type": "PropertyValue", name: s.baslik, unitText: birimAdi(s.birim) },
   keywords: [tema, "Türkiye", s.kaynak_kod],
   isBasedOn: kaynakAdresi,

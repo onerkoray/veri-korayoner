@@ -50,6 +50,13 @@ for (const y of sayfalar) {
         const n = (d.description || "").length;
         if (n < 50 || n > 5000) hatalar.push(ad + ": Dataset description " + n + " karakter (50-5000 olmalı)");
         if (!d.license) hatalar.push(ad + ": Dataset license yok");
+        // Google Dataset: spatialCoverage metin veya Place olmalı.
+        if ("spatialCoverage" in d) {
+          const yerler = Array.isArray(d.spatialCoverage) ? d.spatialCoverage : [d.spatialCoverage];
+          if (!yerler.length || yerler.some((yer) =>
+            typeof yer === "string" ? !yer.trim() : yer?.["@type"] !== "Place"
+          )) hatalar.push(ad + ": Dataset spatialCoverage metin veya Place olmalı");
+        }
         for (const dagitim of d.distribution ?? []) {
           const url = new URL(dagitim.contentUrl);
           if (url.origin === "https://veri.korayoner.dev" && !existsSync(join(DIST, url.pathname))) {
