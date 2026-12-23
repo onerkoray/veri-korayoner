@@ -99,7 +99,7 @@ const jsonld = {
         <label for="panorama-ara">Gösterge, seri kodu veya kurum ara</label>
         <div class="arama-kutu">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.25"/><path d="m12.4 12.4 4.1 4.1"/></svg>
-          <input id="panorama-ara" type="search" autocomplete="off" placeholder="Örn. enflasyon, NY.GDP, OECD" />
+          <input id="panorama-ara" type="search" autocomplete="off" placeholder="Örn. nüfus 1977, enflasyon, OECD" />
         </div>
         <span id="p-sonuc" role="status"></span>
       </div>
@@ -130,7 +130,7 @@ const jsonld = {
               const donem = sn ? donemAdi(sn.donem) : "—";
               const kaynak = kisaKurum(s.kaynak.kurum);
               return (
-                <tr data-siklik={s.izin.indirme ? s.siklik : undefined} data-ara={`${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${kaynak} ${g.ad}`}>
+                <tr data-siklik={s.izin.indirme ? s.siklik : undefined} data-yillar={s.siklik === "yillik" ? s.gozlemler.filter(g => g.deger != null).map(g => g.donem).join(" ") : undefined} data-ara={`Türkiye Turkey ${s.baslik} ${s.id} ${s.kaynak_kod} ${s.kaynak.kurum} ${kaynak} ${g.t === "toplum" ? "toplum" : g.ad}`}>
                   <th scope="row">
                     <a href={`/gosterge/${s.id}`}>{s.baslik}</a>
                     {(tur || !s.izin.api) && <small>{[tur, !s.izin.api && "Yalnız gösterim"].filter(Boolean).join(" · ")}</small>}
@@ -242,6 +242,11 @@ const jsonld = {
     const ara = document.querySelector<HTMLInputElement>("#panorama-ara")!;
     ara.closest<HTMLElement>(".p-arama")!.hidden = false;
     ara.addEventListener("input", () => {
+      const yil = ara.value.match(/(?:^|\s)((?:19|20)\d{2})(?=\s|$)/)?.[1];
+      const metin = yil ? ara.value.replace(yil, "").trim() : ara.value;
+      for (const bag of document.querySelectorAll<HTMLAnchorElement>("tr[data-yillar] th a")) {
+        bag.hash = "";
+      }
       if (!ara.value.trim()) {
         sekme.hidden = false;
         paneller.forEach((p) => p.querySelectorAll<HTMLTableRowElement>("[data-ara]").forEach((satir) => { satir.hidden = false; }));
@@ -254,8 +259,12 @@ const jsonld = {
       for (const bolum of paneller) {
         let adet = 0;
         for (const satir of bolum.querySelectorAll<HTMLTableRowElement>("[data-ara]")) {
-          satir.hidden = !eslesir(satir.dataset.ara!, ara.value);
-          if (!satir.hidden) adet++;
+          const uygunYil = !yil || satir.dataset.yillar?.split(" ").includes(yil);
+          satir.hidden = !(eslesir(satir.dataset.ara!, metin) && uygunYil);
+          if (!satir.hidden) {
+            adet++;
+            if (yil) satir.querySelector<HTMLAnchorElement>("th a")!.hash = "yil-" + yil;
+          }
         }
         bolum.hidden = !adet;
         toplam += adet;
@@ -263,11 +272,23 @@ const jsonld = {
       const sonuc = document.getElementById("p-sonuc")!;
       sonuc.replaceChildren(document.createTextNode(ara.value ? toplam + " gösterge eşleşti. " : ""));
       const ilk = document.querySelector<HTMLElement>("section.tema:not([hidden]) h3");
-      if (ara.value && ilk) {
+      if (yil && toplam > 1) {
+        sonuc.append("Yalnızca " + yil + " gözlemi olan yıllık seriler.");
+      } else if (toplam === 1) {
+        const tek = document.querySelector<HTMLAnchorElement>("section.tema:not([hidden]) tr[data-ara]:not([hidden]) th a");
+        if (tek) {
+          const bag = document.createElement("a");
+          bag.href = tek.href;
+          bag.textContent = tek.textContent + (yil ? " · " + yil : "");
+          sonuc.append(bag);
+        }
+      } else if (ara.value && ilk) {
         const git = document.createElement("a");
         git.href = "#" + ilk.id;
         git.textContent = "Sonuçlara git";
         sonuc.append(git);
+      } else if (!toplam) {
+        sonuc.textContent = yil ? "O yıl için yıllık gözlem bulunamadı. Yılı kaldırarak arayın." : "Sonuç bulunamadı. Nüfus, TÜFE veya kurum adıyla arayın.";
       }
     });
   </script>

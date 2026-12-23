@@ -117,9 +117,9 @@ export function anahtar(s: string): string {
   return s.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i");
 }
 export function eslesir(metin: string, sorgu: string): boolean {
-  const q = anahtar(sorgu).trim();
-  const m = anahtar(metin);
-  const es: Record<string, string> = { tufe: "enflasyon", enflasyon: "tufe", gsyih: "gsyh", issizlik: "issiz", sagp: "ppp", ppp: "sagp" };
+  const q = anahtar(sorgu).trim().replace(/\bkayitdisi\b/g, "kayit disi");
+  const m = anahtar(metin).replace(/\bkayitdisi\b/g, "kayit disi");
+  const es: Record<string, string> = { population: "nufus", growth: "artis", nufusu: "nufus", tufe: "enflasyon", enflasyon: "tufe", gsyih: "gsyh", issizlik: "issiz", sagp: "ppp", ppp: "sagp" };
   return !q || q.split(/\s+/).every((p) => m.includes(p) || (Object.hasOwn(es, p) && m.includes(es[p])));
 }
 

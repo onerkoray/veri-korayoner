@@ -35,6 +35,10 @@ const kaynakAdresi = ({
   eurostat: `https://ec.europa.eu/eurostat/databrowser/view/${akis}/default/table`,
 } as Record<string, string>)[s.kaynak.id] ?? s.kaynak.adres;
 const gunluk = s.siklik === "gunluk";
+const yilSecimi = s.siklik === "yillik" && d.length > 1;
+const yilDegeri = (ham: string | null) => s.birim === "kisi" && ham != null
+  ? (Number(ham) * (s.carpan || 1)).toLocaleString("tr-TR") + " kişi"
+  : deger(s, ham);
 const tablo = s.gozlemler.slice().reverse().slice(0, gunluk ? 90 : undefined);
 // Değer çubuğu: tablodaki değer aralığında sıfır merkezli (negatif sola). Yüzde birimiyle.
 const tv = tablo.filter((g) => g.deger != null).map((g) => Number(g.deger));
@@ -72,7 +76,9 @@ const ozet = seriOzeti(s, kanonik);
 const aciklama = ozet.description;
 const kisaBaslik = `${s.baslik} — Türkiye`;
 const donemliBaslik = `${kisaBaslik} (${sn ? donemAdi(sn.donem) : ""})`;
-const baslik = `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik} | Türkiye Verisi`;
+const baslik = s.id === "wb-sp-pop-totl-tur" && sn
+  ? `Türkiye nüfusu (${d[0].donem}–${sn.donem}) | Yıllara göre nüfus`
+  : `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik} | Türkiye Verisi`;
 const veriKumesi = {
   ...ozet, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
   ...(sn && d[0] ? { temporalCoverage: `${isoDonem(d[0].donem)}/${isoDonem(sn.donem)}` } : {}),
@@ -107,6 +113,16 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
         {dg && <div><dt>Önceki döneme göre</dt><dd class="buyuk sayi">{dg.metin}</dd><dd class="seri-alt">{siklikAdi(s.siklik)}</dd></div>}
         <div><dt>Gözlem sayısı</dt><dd class="buyuk sayi">{d.length.toLocaleString("tr-TR")}</dd>{d.length > 0 && <dd class="seri-alt">{donemAdi(d[0].donem)} – {donemAdi(d.at(-1)!.donem)}</dd>}</div>
       </dl>
+      {yilSecimi && <div class="yil-secimi" hidden>
+        <label for="gozlem-yili">Yıla göre değer</label>
+        <select id="gozlem-yili">
+          {tablo.filter(g => g.deger != null).map(g => (
+            <option value={g.donem} data-deger={yilDegeri(g.deger)} data-etiket={gozlemEtiketi(s,g) || undefined}>{g.donem}</option>
+          ))}
+        </select>
+        <output for="gozlem-yili" class="sayi" aria-live="polite"></output>
+        <a href="#tb">Tabloda göster ↓</a>
+      </div>}
       <p class="guncellik">
         <span>Kaynağın son güncellemesi: {s.kaynak_guncelleme ? tarih(s.kaynak_guncelleme) : "bilinmiyor"}</span>
         {sd && <span>Son başarılı kontrol: {sd.son_basarili_kontrol ? tarih(sd.son_basarili_kontrol) : "bilinmiyor"}</span>}
@@ -249,15 +265,45 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
           <thead><tr><th scope="col">Dönem</th><th scope="col" class="n">Değer</th>{yillik.size > 0 && <th scope="col" class="n">Bir yıl önceye göre</th>}<th scope="col" class="n">Kaynaktaki ham değer</th></tr></thead>
           <tbody>
             {tablo.map((g) => (
-              <tr><th scope="row">{g.donem}{gozlemEtiketi(s, g) && <small class="bayrak"> · {gozlemEtiketi(s, g)}</small>}</th><td class="n cubuklu" style={cubuk(g.deger)} data-eksi={g.deger != null && Number(g.deger) < 0 ? "" : undefined}>{deger(s, g.deger)}</td>{yillik.size > 0 && <td class="n">{yillik.has(g.donem) ? <span class="yon" data-yon={Math.sign(Number(yillik.get(g.donem)!.fark.toFixed(1)))}>{yfYaz(yillik.get(g.donem)!)}</span> : "—"}</td>}<td class="n ham">{g.deger ?? "yayımlanmadı"}{g.durum && g.durum !== "A" && <span class="bayrak" title="Kaynağın gözlem bayrağı"> {g.durum}</span>}</td></tr>
+              <tr id={yilSecimi ? `yil-${g.donem}` : undefined}><th scope="row">{g.donem}{gozlemEtiketi(s, g) && <small class="bayrak"> · {gozlemEtiketi(s, g)}</small>}</th><td class="n cubuklu" style={cubuk(g.deger)} data-eksi={g.deger != null && Number(g.deger) < 0 ? "" : undefined}>{deger(s, g.deger)}</td>{yillik.size > 0 && <td class="n">{yillik.has(g.donem) ? <span class="yon" data-yon={Math.sign(Number(yillik.get(g.donem)!.fark.toFixed(1)))}>{yfYaz(yillik.get(g.donem)!)}</span> : "—"}</td>}<td class="n ham">{g.deger ?? "yayımlanmadı"}{g.durum && g.durum !== "A" && <span class="bayrak" title="Kaynağın gözlem bayrağı"> {g.durum}</span>}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
     </section>
   </article>
+  <script>
+    const secim = document.querySelector<HTMLSelectElement>("#gozlem-yili");
+    if (secim) {
+      const kutu = secim.closest<HTMLElement>(".yil-secimi")!;
+      const sonuc = kutu.querySelector("output")!;
+      const bag = kutu.querySelector("a")!;
+      const goster = () => {
+        const { deger, etiket } = secim.selectedOptions[0].dataset;
+        sonuc.value = [deger, etiket].filter(Boolean).join(" · ");
+        bag.hash = "yil-" + secim.value;
+      };
+      const adrestenOku = () => {
+        const yil = /^#yil-(\d{4})$/.exec(location.hash)?.[1];
+        if (yil && [...secim.options].some(o => o.value === yil)) secim.value = yil;
+        goster();
+      };
+      secim.addEventListener("change", goster);
+      window.addEventListener("hashchange", adrestenOku);
+      window.addEventListener("pageshow", adrestenOku);
+      adrestenOku();
+      kutu.hidden = false;
+    }
+  </script>
 </Taban>
 <style>
+  .yil-secimi:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; font-size: 13px; margin: .7rem 0; }
+  .yil-secimi select { font: inherit; color: var(--metin); padding: .4rem .6rem; border: 1px solid var(--cizgi); border-radius: 6px; background: var(--yuzey); min-height: 38px; }
+  .yil-secimi output { font-size: 16px; font-weight: 600; }
+  .yil-secimi a { color: var(--metin); padding-block: .5rem; text-underline-offset: .2em; }
+  .gozlem-kutu tr[id] { scroll-margin-block-start: 5rem; }
+  .gozlem-kutu tr:target > * { box-shadow: inset 0 -2px var(--vurgu); background-color: color-mix(in srgb, var(--vurgu) 12%, var(--yuzey)); }
+
   .gom summary { cursor: pointer; font-weight: 500; }
   .gom { padding: .75rem 1rem; margin: 1rem 0; }
   .seri-ozet > div, .gom, .okuma, .seri-grafik, .iki > section { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--panel-radius); }
