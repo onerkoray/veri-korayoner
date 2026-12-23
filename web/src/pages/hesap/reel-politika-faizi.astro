@@ -26,7 +26,7 @@ const jsonld = {
   url: new URL("/hesap/reel-politika-faizi", Astro.site).href,
   // Hesap BIS verisinden türüyor; yeniden yayımlama BIS şartlarına bağlı.
   license: kaynaklar().find((k) => k.id === "bis")!.lisans_kanit!, inLanguage: "tr", isAccessibleForFree: true,
-  temporalCoverage: `${p.r[0].donem}/${son.donem}`, spatialCoverage: { "@type": "Country", name: "Türkiye" },
+  temporalCoverage: `${p.r[0].donem}/${son.donem}`, spatialCoverage: { "@type": "Place", name: "Türkiye" },
   isBasedOn: ["https://data.bis.org/topics/CBPOL", "https://data.bis.org/topics/LONG_CPI"],
   creator: KISI_REF,
 };
