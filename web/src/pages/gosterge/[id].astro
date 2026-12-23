@@ -1,4 +1,5 @@
 ---
+import KatilimHesabi from "../../components/KatilimHesabi.astro";
 import Taban from "../../layouts/Taban.astro";
 import SeriGrafik from "../../components/SeriGrafik.astro";
 import Atif from "../../components/Atif.astro";
@@ -73,11 +74,40 @@ const tema = TEMA[s.tema] ?? s.tema;
 const temaYolu = `/tema/${s.tema}`;
 const yazilar = ilgiliYazilar(s.id);
 const ozet = seriOzeti(s, kanonik);
-const aciklama = ozet.description;
+const nufus = s.id === "wb-sp-pop-totl-tur";
+const buyume = s.id === "wb-sp-pop-grow-tur";
+const katilim = s.id === "ilo-isgucune-katilim-tr";
+const kayitDisi = s.id === "ilo-kayitdisi-istihdam-tr";
+const kisi = (v: number) => v.toLocaleString("tr-TR");
+const nufusDizisi = nufus ? s : buyume ? tum.find(x => x.id === "wb-sp-pop-totl-tur") : undefined;
+const toplamlar = new Map(nufusDizisi ? noktalar(nufusDizisi).map(g => [g.donem, g.v] as const) : []);
+function yillikFark(yil: string) {
+  const simdi = toplamlar.get(yil), once = toplamlar.get(String(Number(yil)-1));
+  if (simdi == null || once == null) return "";
+  const fark = simdi - once;
+  if (!fark) return "Önceki yılla aynı";
+  return "Önceki yıla göre " + kisi(Math.abs(fark)) + " kişi " + (fark > 0 ? "artış" : "azalış");
+}
+const ornekler = nufus ? d.filter(g=>["1977","2000",sn?.donem].includes(g.donem)) : [];
+const sonNufus = sn && toplamlar.get(sn.donem);
+const basliklar: Record<string, string> = {
+  "wb-sp-pop-totl-tur": "Türkiye nüfusu",
+  "wb-sp-pop-grow-tur": "Türkiye nüfus artış hızı",
+  "ilo-isgucune-katilim-tr": "Türkiye’de işgücüne katılım oranı (15 yaş ve üstü)",
+  "ilo-kayitdisi-istihdam-tr": "Türkiye’de kayıt dışı istihdam oranı",
+};
+const aciklama = nufus && sn
+  ? `Türkiye nüfusu ${sn.donem} yılında ${kisi(Number(sn.deger))} kişi. Dünya Bankası verileriyle ${d[0].donem} yılından itibaren nüfusu ve yıllık farkı karşılaştırın.`
+  : katilim && sn ? `Türkiye’de 15 yaş ve üstü işgücüne katılım oranı ${sn.donem} yılında ${yaz(Number(sn.deger))}. ILO serisini inceleyin, çalışan ve işsiz sayısıyla oranı hesaplayın.`
+  : buyume && sn ? `Türkiye’nin ${sn.donem} nüfus artış hızı ${yaz(Number(sn.deger))}. Dünya Bankası serisiyle kişi sayısındaki farkı ve yıllık büyüme oranını karşılaştırın.`
+  : kayitDisi && sn ? `ILO verilerine göre Türkiye’de kayıt dışı istihdam oranı ${sn.donem} yılında ${yaz(Number(sn.deger))}. Yıllara göre oranlar, tanım ve kadın-erkek karşılaştırması.`
+  : ozet.description;
 const kisaBaslik = `${s.baslik} — Türkiye`;
 const donemliBaslik = `${kisaBaslik} (${sn ? donemAdi(sn.donem) : ""})`;
-const baslik = s.id === "wb-sp-pop-totl-tur" && sn
+const baslik = nufus && sn
   ? `Türkiye nüfusu (${d[0].donem}–${sn.donem}) | Yıllara göre nüfus`
+  : katilim ? "İşgücüne katılım oranı nasıl hesaplanır? | Türkiye"
+  : (buyume || kayitDisi) && sn ? `${basliklar[s.id]} (${sn.donem}) | Yıllık seri`
   : `${sn && donemliBaslik.length <= 90 ? donemliBaslik : kisaBaslik} | Türkiye Verisi`;
 const veriKumesi = {
   ...ozet, identifier: [s.id, s.kaynak_kod], isAccessibleForFree: true, inLanguage: "tr",
@@ -105,7 +135,7 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
     <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › <a href={temaYolu}>{tema}</a></nav>
     <header class="bas">
       <p class="etiket">{s.kaynak.kurum} · {s.kaynak_kod} · {siklikAdi(s.siklik)}</p>
-      <h1>{s.baslik}</h1>
+      <h1>{basliklar[s.id] ?? s.baslik}</h1>
       {degerTuru(s) && <p class="hap hap--bilgi" title="Kaynak bu seriyi kendi modeliyle tahmin ediyor; içinde bulunulan yılın değeri projeksiyondur.">{degerTuru(s)} ({s.kaynak.kurum.replace(/\s*\(.*\)$/, "")})</p>}
       {s.birim === "yuzde-puan" && <p class="kucuk">Değer iki oranın farkıdır; yüzde değil yüzde puan olarak okunur.</p>}
       <dl class="seri-ozet">
@@ -117,7 +147,7 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
         <label for="gozlem-yili">Yıla göre değer</label>
         <select id="gozlem-yili">
           {tablo.filter(g => g.deger != null).map(g => (
-            <option value={g.donem} data-deger={yilDegeri(g.deger)} data-etiket={gozlemEtiketi(s,g) || undefined}>{g.donem}</option>
+            <option value={g.donem} data-deger={yilDegeri(g.deger)} data-fark={nufus ? yillikFark(g.donem) : undefined} data-etiket={gozlemEtiketi(s,g) || undefined}>{g.donem}</option>
           ))}
         </select>
         <output for="gozlem-yili" class="sayi" aria-live="polite"></output>
@@ -147,6 +177,34 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
         <h2 id="ok">Veri ne söylüyor</h2>
         <ul>{okuma.map((c) => <li>{c}</li>)}</ul>
         <p class="kucuk">Bu cümleler her güncellemede serinin kendisinden yeniden hesaplanır; yorum değil, konum bilgisidir. <a href="/yontem#okuma">Nasıl hesaplanıyor</a></p>
+      </section>
+    )}
+
+    {nufus && ornekler.length > 0 && (
+      <section class="baglam" aria-labelledby="nufus-yillari">
+        <h2 id="nufus-yillari">Türkiye nüfusu yıllara göre nasıl değişti?</h2>
+        <p>Dünya Bankası yıl ortası nüfusunu tahmin eder. Yıl sonu adres kayıtlarıyla karşılaştırırken ölçüm tarihini dikkate alın.</p>
+        <ul class="yil-listesi">
+          {ornekler.map(g => <li><a href={`#yil-${g.donem}`}>{g.donem} Türkiye nüfusu</a>
+            <strong class="sayi">{kisi(Number(g.deger))} kişi</strong>
+            <span class="kucuk">{yillikFark(g.donem)}</span></li>)}
+        </ul>
+        <p><a href="/gosterge/wb-sp-pop-grow-tur">Nüfus artış hızını yüzde olarak inceleyin</a></p>
+      </section>
+    )}
+    {buyume && sn && (
+      <section class="baglam" aria-labelledby="hiz-hesabi">
+        <h2 id="hiz-hesabi">Nüfus artış hızı nasıl hesaplanır?</h2>
+        <p><a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.GROW">Dünya Bankası</a>, ardışık iki yılın yıl ortası nüfuslarını kullanır. Son yılı önceki yıla bölüp doğal logaritmasını alır ve 100 ile çarpar. Bu yüzden sonuç basit yüzde değişimden biraz farklı olabilir.</p>
+        {sonNufus && yillikFark(sn.donem) && <p><a href={`/gosterge/wb-sp-pop-totl-tur#yil-${sn.donem}`}>{sn.donem} Türkiye nüfusu</a> {kisi(sonNufus)} kişi. {yillikFark(sn.donem)}. Aynı yılın yayımlanmış artış hızı {yaz(Number(sn.deger))}.</p>}
+      </section>
+    )}
+    {katilim && <KatilimHesabi />}
+    {kayitDisi && (
+      <section class="baglam" aria-labelledby="kayit-oran">
+        <h2 id="kayit-oran">Kayıt dışı istihdam oranının paydası nedir?</h2>
+        <p>Kayıt dışı istihdam edilen kişi sayısı toplam istihdama bölünür ve 100 ile çarpılır. İşsizler paydaya girmez. Kadın ve erkek oranlarının basit ortalaması, iki grubun istihdamdaki ağırlıkları farklıysa toplam oranı vermez.</p>
+        <p><a href="/gosterge/ilo-isgucune-katilim-tr">İşgücüne katılımda payda nasıl değişiyor?</a></p>
       </section>
     )}
 
@@ -279,8 +337,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
       const sonuc = kutu.querySelector("output")!;
       const bag = kutu.querySelector("a")!;
       const goster = () => {
-        const { deger, etiket } = secim.selectedOptions[0].dataset;
-        sonuc.value = [deger, etiket].filter(Boolean).join(" · ");
+        const { deger, etiket, fark } = secim.selectedOptions[0].dataset;
+        sonuc.value = [deger, etiket, fark].filter(Boolean).join(" · ");
         bag.hash = "yil-" + secim.value;
       };
       const adrestenOku = () => {
@@ -327,6 +385,8 @@ const jsonld = { "@context": "https://schema.org", "@graph": [veriKumesi, {
   .eylem a:hover { border-color: var(--cizgi-2); }
   .revizyon { display: grid; gap: .6rem; padding-top: 2rem; }
   .baglam { display: grid; gap: 6px; padding-block: 16px 4px; max-width: 84ch; font-size: 13px; }
+  .yil-listesi { display: grid; gap: .65rem; padding: 0; margin: .35rem 0; list-style: none; }
+  .yil-listesi li { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
   .baglam p { margin: 0; }
   .baglam h3 { font-size: 1rem; margin-top: .4rem; }
   .iliskili { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--cizgi); }

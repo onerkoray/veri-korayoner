@@ -31,7 +31,7 @@ const jsonld = {
   creator: KISI_REF,
 };
 ---
-<Taban baslik={`${baslik} | Türkiye Verisi`} aciklama={aciklama} yol="/hesap/reel-politika-faizi" jsonld={jsonld}>
+<Taban baslik="Reel faiz nedir? Türkiye’nin reel politika faizi ve hesabı" aciklama={aciklama} yol="/hesap/reel-politika-faizi" jsonld={jsonld}>
   <article class="sar">
     <nav class="iz" aria-label="Konum"><a href="/">Panorama</a> › Hesaplar</nav>
     <header class="bas">
@@ -55,9 +55,10 @@ const jsonld = {
     )}
 
     <section class="metin" aria-labelledby="yt">
-      <h2 id="yt">Nasıl hesaplanıyor</h2>
+      <h2 id="yt">Reel faiz nedir ve nasıl hesaplanır?</h2>
       <p>Reel faiz, nominal faizin enflasyondan arındırılmış hâlidir. Basit yaklaşım iki oranın farkını alır. Enflasyon yüksekken bu fark yanıltır: %50 faiz ve %75 enflasyonda fark −25 puandır, ama paranın satın alma gücündeki gerçek değişim 1,50 ÷ 1,75 − 1, yani −%14,3'tür. Bu sayfa Fisher formülünü kullanır; basit fark yalnız karşılaştırma için yazılır.</p>
       <p><strong>Bu bir ex post (gerçekleşen) reel faizdir.</strong> Formüldeki enflasyon, ayın yıllık TÜFE'si, yani geçmiş on iki ayın gerçekleşmesidir; faiz ise o ayın politika faizi. Sonuç, "bugünkü faiz geçen yılın enflasyonuna göre ne kadar yüksek ya da düşük" sorusunu cevaplar. Para politikasının duruşunu değerlendirmede kullanılan ileriye dönük (ex ante) reel faiz aynı Fisher formülüyle ama önümüzdeki on iki ay için <em>beklenen</em> enflasyonla hesaplanır. Beklenti anketi verisi bu sitede yayımlanmadığı için o hesap burada yapılmaz; enflasyon düşerken ex post reel faiz ileriye dönük olandan düşük, yükselirken yüksek görünür.</p>
+      <p>Buradaki oran bir mevduat hesabının net getirisini göstermez. Kendi hesabınız için aynı vadedeki net faiz ve enflasyonu kullanın. <a href="https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/">Mevduatın reel getiri hesabına bakın.</a></p>
       <p>Seri her derlemede iki BIS serisinden yeniden hesaplanır; iki serinin de değeri olan aylar kullanılır. Son veri çekimi: {tarih(p.seri.cekildi)}. Hesaplanmış seri olduğu için API'de yayımlanmaz; iki kaynak seri JSON ve CSV olarak indirilebilir.</p>
     </section>
   </article>

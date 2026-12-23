@@ -125,3 +125,29 @@ test("yıl araması gözlem satırına gider ve yıl seçimi gerçek değeri gö
   await page.locator(".yil-secimi a").click();
   await expect(page.locator("#yil-2000")).toBeInViewport();
 });
+
+test("nüfusta yıl farkı, ilk yıl ve kayıt dışı istihdam bağlantısı", async ({page}) => {
+  await page.goto("/gosterge/wb-sp-pop-totl-tur#yil-1977");
+  const sonuc = page.locator(".yil-secimi output");
+  await expect(sonuc).toContainText("873.314 kişi artış");
+  await page.locator("#gozlem-yili").selectOption("1960");
+  await expect(sonuc).not.toContainText("Önceki yıla göre");
+  await page.goto("/gosterge/ilo-kayitdisi-istihdam-tr");
+  await expect(page.locator('a[href="https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/"]')).toBeVisible();
+});
+
+test("işgücü hesabı paydaları ayırır ve geçersiz girdiyi reddeder", async ({page}) => {
+  await page.goto("/gosterge/ilo-isgucune-katilim-tr");
+  const sonuc=page.locator("#katilim-dene output");
+  await expect(sonuc).toContainText("Katılım %53 · İstihdam %48");
+  await page.locator("#issiz").fill("0");
+  await expect(sonuc).toContainText("Katılım %48 · İstihdam %48");
+  await page.locator("#nufus").fill("479");
+  await expect(sonuc).toContainText("aşamaz");
+  for (const v of ["0", "", "65.5", "-1"]) {
+    await page.locator("#nufus").fill(v);
+    await expect(sonuc).toContainText("tam kişi");
+  }
+  await page.locator("#nufus").fill("480");
+  await expect(sonuc).toContainText("Katılım %100");
+});
