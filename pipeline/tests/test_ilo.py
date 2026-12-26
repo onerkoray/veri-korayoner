@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from veri.ag import AgHatasi
 from veri.baglayicilar.eurostat import Eurostat
 from veri.baglayicilar.ilo import ILO
 from veri.baglayicilar.sdmx import KaynakUyusmazligi
@@ -58,3 +59,17 @@ def test_yariyillik_asgari_ucret_ve_yilliga_toplama():
     satir = topla([{"donem": g.donem, "deger": format(g.deger, "f")} for g in h.gozlemler], "yariyillik", "yillik")
     assert satir[0] == ["2024", "1014", "1014", 2, True]
     assert topla([{"donem": "2024-S1", "deger": "1"}], "yariyillik", "ceyreklik") == []   # yarıyıldan çeyrek üretilmez
+
+
+def test_ilo_yedek_ayni_boyut_ve_yil():
+    def getir(url):
+        if "sdmx.ilo.org" in url:
+            raise AgHatasi("HTTP 403")
+        assert "id=EAP_DWAP_SEX_AGE_RT_A&ref_area=TUR" in url
+        return b"""ref_area,indicator,sex,classif1,time,obs_value,obs_status
+TUR,EAP_DWAP_SEX_AGE_RT,SEX_F,AGE_YTHADULT_YGE15,2022,35.114,
+TUR,EAP_DWAP_SEX_AGE_RT,SEX_T,AGE_YTHADULT_YGE15,2022,50,
+TUR,EAP_DWAP_SEX_AGE_RT,SEX_F,AGE_YTHADULT_YGE15,1970,12,
+"""
+    h = ILO(getir).cek(_ilo(baslangic="1980"))
+    assert [(g.donem, g.deger) for g in h.gozlemler] == [("2022", Decimal("35.114"))]
