@@ -24,10 +24,10 @@
  },
  "kaynak_kod": "DF_EMP_NIFL_SEX_RT/TUR.A..SEX_T",
  "kaynak_adi": "DF_EMP_NIFL_SEX_RT",
- "kaynak_not": null,
+ "kaynak_not": "ILOSTAT (rplumber.ilo.org), yıllık gösterge dosyası. SDMX ile son basamakta fark olabilir.",
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-11-30T17:00:11.836746Z",
+ "cekildi": "2026-12-26T05:21:50.417883Z",
  "izin": {
   "gosterim": true,
   "indirme": true,
@@ -91,7 +91,7 @@
   },
   {
    "donem": "2011",
-   "deger": "43.201",
+   "deger": "43.2",
    "durum": null
   },
   {
@@ -136,7 +136,7 @@
   },
   {
    "donem": "2020",
-   "deger": "31.42",
+   "deger": "31.419",
    "durum": null
   },
   {
@@ -156,7 +156,7 @@
   },
   {
    "donem": "2024",
-   "deger": "27.711",
+   "deger": "27.71",
    "durum": null
   },
   {

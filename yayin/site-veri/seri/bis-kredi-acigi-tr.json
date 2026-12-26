@@ -26,10 +26,10 @@
  },
  "kaynak_kod": "WS_CREDIT_GAP/1.0/Q.TR.P.A.C",
  "kaynak_adi": null,
- "kaynak_not": null,
+ "kaynak_not": "BIS Data Portal, WS_CREDIT_GAP (1.0), toplu CSV.",
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-12-07T17:07:25.710200Z",
+ "cekildi": "2026-12-26T05:21:50.417883Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

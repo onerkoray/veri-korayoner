@@ -25,11 +25,11 @@
   ]
  },
  "kaynak_kod": "WS_TC/2.0/Q.TR.P.A.M.770.A",
- "kaynak_adi": "Türkiye - Credit to Private non-financial sector from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
- "kaynak_not": null,
+ "kaynak_adi": null,
+ "kaynak_not": "BIS Data Portal, WS_TC (2.0), toplu CSV.",
  "kaynak_guncelleme": null,
  "deger_turu": "gozlem",
- "cekildi": "2026-12-07T17:07:25.710200Z",
+ "cekildi": "2026-12-26T05:21:50.417883Z",
  "izin": {
   "gosterim": true,
   "indirme": true,

@@ -2,6 +2,60 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-26",
+   "seri": "ilo-kayitdisi-istihdam-tr",
+   "tur": "revizyon",
+   "donem": "2024",
+   "onceki": "27.711",
+   "yeni": "27.71"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "ilo-kayitdisi-istihdam-tr",
+   "tur": "revizyon",
+   "donem": "2020",
+   "onceki": "31.42",
+   "yeni": "31.419"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "ilo-kayitdisi-istihdam-tr",
+   "tur": "revizyon",
+   "donem": "2011",
+   "onceki": "43.201",
+   "yeni": "43.2"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "ilo-kadin-isgucune-katilim-tr",
+   "tur": "revizyon",
+   "donem": "2011",
+   "onceki": "28.815",
+   "yeni": "28.814"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "ilo-issizlik-tr",
+   "tur": "revizyon",
+   "donem": "2025",
+   "onceki": "8.349",
+   "yeni": "8.348"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "bis-reel-konut-fiyat-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-Q3",
+   "yeni": "209.6623"
+  },
+  {
+   "gun": "2026-12-26",
+   "seri": "bis-tufe-yillik-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-11",
+   "yeni": "30.0815998138"
+  },
+  {
    "gun": "2026-12-23",
    "seri": "oecd-perakende-hacmi-tr",
    "tur": "revizyon",
