@@ -14,7 +14,10 @@ başına istek atılır. Aynı yıl için iki kaynak satırı gelirse seri yazı
 
 from __future__ import annotations
 
-from ..ag import getir
+import csv
+import io
+
+from ..ag import AgHatasi, getir
 from ..modeller import SeriTanimi
 from ..ulkeler import anahtar_ulke
 from .sdmx import HamSeri, KaynakUyusmazligi, ayristir
@@ -35,8 +38,39 @@ class ILO:
         if seri.ulke != "TUR":
             anahtar = anahtar_ulke(anahtar, "TUR", seri.ulke)
         url = f"{TABAN},{akis}/{anahtar}?format=csvfile" + (f"&startPeriod={seri.baslangic}" if seri.baslangic else "")
-        h = ayristir(self._getir(url), seri, seri.ulke, varsayilan_ad=akis)
+        yedek = False
+        try:
+            veri = self._getir(url)
+        except AgHatasi as hata:
+            if not any(x in str(hata) for x in ("HTTP 403", "HTTP 50", "Timeout")):
+                raise
+            yedek = True
+            veri = self._yillik(akis, anahtar, seri)
+        h = ayristir(veri, seri, seri.ulke, varsayilan_ad=akis)
+        if yedek:
+            h.kaynak_not = "ILOSTAT (rplumber.ilo.org), yıllık gösterge dosyası. SDMX ile son basamakta fark olabilir."
+            print(f"{seri.id} {seri.ulke}: ILOSTAT yıllık gösterge dosyası")
         donemler = [g.donem for g in h.gozlemler]
         if len(set(donemler)) != len(donemler):
             raise KaynakUyusmazligi(f"{seri.kod}: aynı dönem için birden fazla kaynak satırı")
         return h
+
+    def _yillik(self, akis, anahtar, seri):
+        ulke, frekans, olcu, *boyutlar = anahtar.split(".")
+        if frekans != "A" or olcu or len(boyutlar) > 2 or not akis.startswith("DF_"):
+            raise KaynakUyusmazligi("Desteklenmeyen ILO boyutları")
+        kod = akis.removeprefix("DF_")
+        adres = f"https://rplumber.ilo.org/data/indicator/?id={kod}_A&ref_area={ulke}&format=csv"
+        satirlar = csv.DictReader(io.StringIO(self._getir(adres).decode("utf-8-sig")))
+        buf = io.StringIO()
+        yaz = csv.writer(buf)
+        yaz.writerow(["FREQ", "REF_AREA", "TIME_PERIOD", "OBS_VALUE", "OBS_STATUS"])
+        for r in satirlar:
+            if r["ref_area"] != ulke or r["indicator"] != kod or r["time"] < (seri.baslangic or ""):
+                continue
+            if [r.get(k, "") for k in ("sex", "classif1")] != boyutlar + [""] * (2 - len(boyutlar)):
+                continue
+            if r.get("classif2") or r.get("obs_status") == "C":
+                continue
+            yaz.writerow(["A", ulke, r["time"], r["obs_value"], r["obs_status"]])
+        return buf.getvalue().encode()

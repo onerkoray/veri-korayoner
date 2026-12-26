@@ -21,8 +21,8 @@ from urllib.parse import urlsplit
 import httpx
 
 KULLANICI = "veri.korayoner.dev/0.1 (+https://veri.korayoner.dev/koray-oner)"
-IZINLI_HOSTLAR = frozenset({"api.worldbank.org", "stats.bis.org", "sdmx.oecd.org", "data-api.ecb.europa.eu",
-                            "ec.europa.eu", "sdmx.ilo.org", "api.uis.unesco.org"})
+IZINLI_HOSTLAR = frozenset({"api.worldbank.org", "stats.bis.org", "data.bis.org", "sdmx.oecd.org", "data-api.ecb.europa.eu",
+                            "ec.europa.eu", "sdmx.ilo.org", "rplumber.ilo.org", "api.uis.unesco.org"})
 AZAMI_BOYUT = 20 * 1024 * 1024
 DENEME = 5
 

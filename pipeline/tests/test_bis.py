@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import io
+import zipfile
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
+from veri.ag import AgHatasi
 from veri.baglayicilar.bis import BIS, KaynakUyusmazligi, ayristir
 from veri.modeller import SeriTanimi
 
@@ -79,3 +82,25 @@ def test_oecd_cli_alfa3_ve_adres():
         OECD(getirici=lambda u: b"NoRecordsFound").cek(seri)
     with pytest.raises(KaynakUyusmazligi):
         OECD(getirici=lambda u: b).cek(seri.model_copy(update={"kod": "DF_CLI/TUR"}))
+
+
+def test_toplu_dosyada_tam_anahtar_ve_gizlilik():
+    hedef = io.BytesIO()
+    with zipfile.ZipFile(hedef, "w") as z:
+        z.writestr("seri.csv", """STRUCTURE,STRUCTURE_ID,ACTION,FREQ,REF_AREA,TIME_PERIOD,OBS_VALUE,OBS_CONF,OBS_STATUS
+dataflow,BIS:WS_CBPOL(1.0): Rates,I,M: Monthly,TR: Türkiye,2026-01,37,F: Free,A: Normal
+dataflow,BIS:WS_CBPOL(1.0): Rates,I,M,TR,2026-02,40,C,A
+dataflow,BIS:WS_CBPOL(1.0): Rates,I,M,US,2026-01,5,F,A
+""")
+
+    def getir(url):
+        if "stats.bis.org" in url:
+            raise AgHatasi("HTTP 503")
+        assert url == "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip"
+        return hedef.getvalue()
+
+    b = BIS(getir)
+    h = b.cek(_seri("WS_CBPOL/1.0/M.TR", "aylik"))
+    assert [(g.donem, g.deger) for g in h.gozlemler] == [("2026-01", Decimal("37"))]
+    with pytest.raises(KaynakUyusmazligi):
+        b.cek(_seri("WS_CBPOL/2.0/M.TR", "aylik"))
