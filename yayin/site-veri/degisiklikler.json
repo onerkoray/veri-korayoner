@@ -2,6 +2,21 @@
  "surum": 1,
  "kayitlar": [
   {
+   "gun": "2026-12-28",
+   "seri": "oecd-sanayi-uretimi-tr",
+   "tur": "revizyon",
+   "adet": 18,
+   "ilk": "2023-06",
+   "son": "2026-08"
+  },
+  {
+   "gun": "2026-12-28",
+   "seri": "oecd-sanayi-uretimi-tr",
+   "tur": "yeni-donem",
+   "donem": "2026-10",
+   "yeni": "148.6177"
+  },
+  {
    "gun": "2026-12-26",
    "seri": "ilo-kayitdisi-istihdam-tr",
    "tur": "revizyon",

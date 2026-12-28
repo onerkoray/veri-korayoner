@@ -1,17 +1,17 @@
 {
- "release_id": "891b9c241330e4e4f81e586031694f0564a2ab25e09e9bcb7c03a76715e00d4e",
+ "release_id": "ad5c553efe40860374f3356158d295eed379205c9541e29fe39358f5f7421b2e",
  "series_count": 69,
- "observation_count": 8086,
+ "observation_count": 8087,
  "files": [
   {
    "path": "degisiklikler.json",
-   "bytes": 20785,
-   "sha256": "b3ebc0106e35fe49cd2764c89b8cf09b00d1b7aa5b840a04f464d43b9a6279ce"
+   "bytes": 21072,
+   "sha256": "75613dfae8708617a6470226dce98fc1a9e6c28e1908a8f06dd2b61ff96fe678"
   },
   {
    "path": "durum.json",
    "bytes": 67021,
-   "sha256": "35d14285153dbed7b56dcea8ed74b726c9cf52f4ffe70f676d78848e65aa57a0"
+   "sha256": "7625760b3a50bb747be97f3ac7a4ad37dd411e18e9aae3baf6c6528ac13e4282"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -250,13 +250,13 @@
   },
   {
    "path": "gozlemler.parquet",
-   "bytes": 64773,
-   "sha256": "1ec58e937f27a849b75d20926817aa5fa887f7628612a0179a166054462852c4"
+   "bytes": 64870,
+   "sha256": "c3ce9c596a4b7a5c471db088a754c8e075889035db96a4772b58c55928d7d7ee"
   },
   {
    "path": "gozlemler.parquet.sha256",
    "bytes": 84,
-   "sha256": "152e88183db3106be2819a64506339a6aad85662aa3137e2eab6408481e14da2"
+   "sha256": "5c7a1d297d6856d6c1ec0b79377ca528f26170f30004c3e2e9236b72edbd7774"
   },
   {
    "path": "karsilastirma.json",
@@ -266,37 +266,37 @@
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "f57a948dfde3c786bee32294db7fa01c33b253dfe07ca52021d5498fa992b36b"
+   "sha256": "8d6134da308eed6085ffa00b93921ac2f6b01cae94f48927eb6d9637753dbe6d"
   },
   {
    "path": "panel/aylik.csv",
-   "bytes": 49405,
-   "sha256": "1dcb42585d735beae555e4691551c3a7453368dd883cacd1f36c5e88aa5fd158"
+   "bytes": 49416,
+   "sha256": "77a66e8b99987ce12e0d44805d71da8c3610a52eb7913489b6c7401f6639b27a"
   },
   {
    "path": "panel/aylik.json",
-   "bytes": 193771,
-   "sha256": "0002ee134237be0dd9a1c28ddafaed40cfb79ce252b4e440e6e1b7d658aea1ec"
+   "bytes": 193818,
+   "sha256": "3f0f9bf56b8e1b5569eb41d31472bfc6c143190b42aad394c43f858a230064a3"
   },
   {
    "path": "panel/ceyreklik.csv",
-   "bytes": 29443,
-   "sha256": "eb3c7812e62e50b1118420e5e2b23f49bc5791d5f858efe6873f5f21353d2b0b"
+   "bytes": 29420,
+   "sha256": "1f3190ec75e70c5d58f958485f04008ad7a7eb2898521e27e6eee413618fd824"
   },
   {
    "path": "panel/ceyreklik.json",
-   "bytes": 104315,
-   "sha256": "0304297d04b22c474b9a2780ca0e5109749177922e3e9f0ce402fc7fa4a86cd1"
+   "bytes": 104335,
+   "sha256": "5cd75605351ca411e63bbe0644a9d8408223ce250c8bc89140183677207188e5"
   },
   {
    "path": "panel/yillik.csv",
    "bytes": 45463,
-   "sha256": "e639d6485098ab7ecfded05e4a15902afd0164bada0cbd0852de8d93214c4491"
+   "sha256": "02549cb40404861b03423d463adde4ef919a46db1ed74f442e9429a284721309"
   },
   {
    "path": "panel/yillik.json",
-   "bytes": 166522,
-   "sha256": "6adc05c1ffe97ebdfdd83b83bbd8e8af7be671f636556d4dedff5e50e8a7f638"
+   "bytes": 166519,
+   "sha256": "e29811eefdc6a9c7baed10a198bb275a4c95a79e5f54537eb98da9e98e6558c7"
   },
   {
    "path": "sema/seri.json",
@@ -545,13 +545,13 @@
   },
   {
    "path": "seri/oecd-sanayi-uretimi-tr.csv",
-   "bytes": 72643,
-   "sha256": "c0637aec5847490925e82ee6caa119739ddca9e4eb513bca4d45eea991cd3aa6"
+   "bytes": 72791,
+   "sha256": "769028293d9ac4a2d56d6c100ddd6306fd13924c1bf0dab868b5bf65d0955ea8"
   },
   {
    "path": "seri/oecd-sanayi-uretimi-tr.json",
-   "bytes": 37006,
-   "sha256": "b2a67cb44f8c407aab9bfb08e58d4c0dfb5fdf296598ecc95cce04c4ee8f356e"
+   "bytes": 37081,
+   "sha256": "d18887ceb33074cbde97c9eefe9aa6fc72517073ef33194e38a84cae5c6e2d96"
   },
   {
    "path": "seri/oecd-tuketici-guveni-tr.csv",
@@ -986,9 +986,9 @@
   {
    "path": "seriler.json",
    "bytes": 62501,
-   "sha256": "9a5bd9b9014addf13f757aab0d91767b8ecdc0a76b56ffc13742813437bc6829"
+   "sha256": "135bdb6943542bdd7bc7fea905e45ffe7b4eed7d5b4b445678021d7a691e865c"
   }
  ],
- "generated_at": "2026-12-26T05:42:57.235598+00:00",
- "build_id": "51902002835"
+ "generated_at": "2026-12-28T14:52:56.237712+00:00",
+ "build_id": "52314852853"
 }
