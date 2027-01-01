@@ -1,5 +1,5 @@
 {
- "release_id": "1c5884fc939039fbe9462adfc81914ce6eafa14b3ec5a059071473d644102e92",
+ "release_id": "bb528a6d81009ba60747ae25a6d2cf45b5de4501d8c91347150aa3bad524aba7",
  "series_count": 69,
  "observation_count": 8087,
  "files": [
@@ -10,8 +10,8 @@
   },
   {
    "path": "durum.json",
-   "bytes": 67021,
-   "sha256": "8750991af6d2bf313a57f4265ef6cea533df187234ac193f86face49fa823866"
+   "bytes": 67059,
+   "sha256": "6e0c50704679151425d080598df516b832e966dffe0b2f5e96b01ac4f225f6fe"
   },
   {
    "path": "emsal/bis-borc-servis-orani-tr.json",
@@ -90,8 +90,8 @@
   },
   {
    "path": "emsal/oecd-gsyh-buyume-yillik-tr.json",
-   "bytes": 75803,
-   "sha256": "0ec83a9bb79b3f66392476c35d08d725a54b0bff4e785a56f003bfb88bc260b0"
+   "bytes": 75799,
+   "sha256": "188702186d45fc651e7ac5a822510df2d5cdcf9f706e267b56125b86cbfdc243"
   },
   {
    "path": "emsal/oecd-is-guveni-tr.json",
@@ -260,13 +260,13 @@
   },
   {
    "path": "karsilastirma.json",
-   "bytes": 334790,
-   "sha256": "65e41cd3d83640fdad8b5c6f52a15ea824caa18fa5393839ef00d797dc8deba1"
+   "bytes": 334786,
+   "sha256": "88d99e5293cee7a9032f1952163bfc072c03d674fde2a6f7ddaded44beb6c15b"
   },
   {
    "path": "kaynaklar.json",
    "bytes": 7533,
-   "sha256": "f1e82d9571dc169eac6658bbf5f9e23de1860fb1c38397a2b0dced24f6bafe37"
+   "sha256": "f87b5019049bc53a1c7056a0a2b2ff5c64d6e729f1620efad3f736212399b408"
   },
   {
    "path": "panel/aylik.csv",
@@ -986,9 +986,9 @@
   {
    "path": "seriler.json",
    "bytes": 62501,
-   "sha256": "257c79f8afa91a7ed6c5659b5fe10cd7480f157c26fb39bd76b5510c85f1ab05"
+   "sha256": "2b913617c021a091ea6105d78ea12744795f4ba9685b4f5a10fab4151dc43722"
   }
  ],
- "generated_at": "2026-12-31T13:27:15.044864+00:00",
- "build_id": "52970761271"
+ "generated_at": "2027-01-01T14:03:02.519441+00:00",
+ "build_id": "53146782843"
 }
