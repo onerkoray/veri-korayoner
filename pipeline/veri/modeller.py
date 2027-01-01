@@ -1,6 +1,6 @@
 """Veri modeli: kayıt (kaynak, seri) ve yayımlanan seri dosyası.
 
-Kurallar (CLAUDE.md §2, §11):
+Veri bütünlüğü kuralları
 - Değer `Decimal`'dır; kaynak metninden kayıpsız okunur, float'a çevrilmez.
 - Bilinmeyen alan `None`dır, asla 0 değildir.
 - Gözlemin ait olduğu dönem (`donem`), sistemin çektiği zaman (`cekildi`) ve

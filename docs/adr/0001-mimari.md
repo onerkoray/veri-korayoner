@@ -8,7 +8,7 @@ veri.korayoner.dev, uluslararası kurumların (Dünya Bankası, IMF, BIS, OECD,
 Eurostat, ECB) ve TCMB'nin Türkiye verilerini kaynağıyla, birimiyle,
 çekilme zamanıyla ve revizyon geçmişiyle yayımlar.
 
-Başlangıç önerisi (CLAUDE_MASTER_PROMPT.md) Next.js + FastAPI + PostgreSQL +
+Başlangıç önerisi Next.js + FastAPI + PostgreSQL +
 Celery + Redis + Docker + Caddy idi. Bu yedi servis 7/24 çalışan bir sunucu,
 yama, yedek, şifreli yönetim paneli ve nöbet ister. Sitenin sahibi tek kişi;
 ana sitedeki temel sorun zaten bakım yükü.
